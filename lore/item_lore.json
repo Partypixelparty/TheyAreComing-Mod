@@ -2,52 +2,52 @@
   "items/tacvortex": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #06",
-    "desc": "[TAC Pod #06] Site-09's suppressed OD carbine. Built with a green holo-sight and 30-round AP mag for quiet perimeter sweeps."
+    "desc": "[TAC Pod #06] Site-09's suppressed OD carbine from the orphanage bunker. Emerald optic and 30-round AP mags built for quiet sweeps."
   },
   "items/tacbreach": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #01",
-    "desc": "[TAC Pod #01] Convoy breacher firing 4-gauge flak hulls. Engineered to shred barricaded corridors in one crimson blast."
+    "desc": "[TAC Pod #01] Vault containment breacher firing 4-gauge flak hulls. Built to stop cellar breaches before they reached the stairs."
   },
   "items/tacaegis": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #09",
-    "desc": "[TAC Pod #09] Titanium suppression SAW pulled from Site-09's blast gate. Feeds a 160-round amber tracer belt at 940 RPM."
+    "desc": "[TAC Pod #09] Titanium suppression SAW unbolted from Site-09's blast gate. Feeds a 160-round amber tracer belt at 940 RPM."
   },
   "items/tacrail": {
     "faction": "TAC Vault",
-    "origin": "Drop-Pod #04",
-    "desc": "[TAC Pod #04] Dr. Reedham's electromagnetic railgun. Built when 7.62mm bounced off Riot Husks; fires hyper-velocity tungsten slugs."
+    "origin": "Drop-Pod #04 // Anomaly-00",
+    "desc": "[TAC Pod #04] Reedham's off-world capacitor railgun. Taps an Anomaly-00 shard to hurl tungsten slugs straight through Riot Husks."
   },
   "items/tacspectre": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #03",
-    "desc": "[TAC Pod #03] Linked to Operator SPECTER's recon squad. Graphite 1150 RPM PDW with an integrated whisper suppressor."
+    "desc": "[TAC Pod #03] Linked to Operator SPECTER's perimeter squad. Whisper-suppressed 1150 RPM graphite PDW with arctic-teal top mag."
   },
   "items/tacwraith": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #02",
-    "desc": "[TAC Pod #02] Issued to Site-09 tunnel guards. Desert-FDE counter-recoil SMG dumping 45 rounds in a controlled blink."
+    "desc": "[TAC Pod #02] Issued to Site-09 cellar guards beneath the orphanage. Counter-recoil desert SMG dumping 45 rounds in a blink."
   },
   "items/tactitan": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #07",
-    "desc": "[TAC Pod #07] Salvaged from Convoy RE-TACCED's overturned lead truck. Anti-materiel cannon built to crack Dreadnought armor."
+    "desc": "[TAC Pod #07] Pulled from Convoy RE-TACCED's overturned lead truck. The only ballistic cannon rated to crack Overlord armor."
   },
   "items/tacphantom": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #05",
-    "desc": "[TAC Pod #05] Subsonic night-watch DMR from Reedham's vault. Drops toxic spitters silently without waking the whole street."
+    "desc": "[TAC Pod #05] Subsonic night-watch DMR from Reedham's vault. Silences mutated sump spitters before their shrieks draw a horde."
   },
   "items/tacnova": {
     "faction": "TAC Vault",
     "origin": "Drop-Pod #08",
-    "desc": "[TAC Pod #08] Hazard-trimmed auto-shotgun built for flooded decontamination halls. 24-shell drum chews through swarms."
+    "desc": "[TAC Pod #08] Hazard-trimmed auto-shotgun built to clear flooded decontamination tunnels beneath the locked orphanage basement."
   },
   "items/tachyperion": {
     "faction": "TAC Vault",
-    "origin": "Drop-Pod #10",
-    "desc": "[TAC Pod #10] Reedham's battery-fed plasma carbine. Built from cloning-reactor cells when brass ammo plants went dark."
+    "origin": "Drop-Pod #10 // Anomaly-00",
+    "desc": "[TAC Pod #10] Reverse-engineered from the meteorite core in Site-09. Fires unstable violet energy pulses—no earthly brass required."
   },
   "items/exprangersix": {
     "faction": "Ironwood",
@@ -422,7 +422,7 @@
   "items/expgilded": {
     "faction": "Nightwatch",
     "origin": "Site-09 Annex",
-    "desc": "[Nightwatch] Tempered gold-hilted broadsword with a resonance-channeled blade. Reedham's ceremonial answer to energy sabers."
+    "desc": "[Nightwatch] Tempered gold-hilted broadsword laced with trace Anomaly-00 ore. Hums faintly whenever infected step near."
   },
   "items/expobsidian": {
     "faction": "Nightwatch",
@@ -482,7 +482,7 @@
   "items/exptitanexo": {
     "faction": "TAC Vault",
     "origin": "Site-09 Prototype",
-    "desc": "[TAC Vault] Graphite powered exosuit with burnt-orange hydraulic struts. Boosts carry strength for heavy late-game cannons."
+    "desc": "[TAC Vault] Graphite powered exosuit running off a shielded Anomaly-00 micro-cell. Boosts carry strength for heavy cannons."
   },
   "items/expnightwatch": {
     "faction": "Nightwatch",
@@ -656,13 +656,13 @@
   },
   "zombies/expbilespitter": {
     "faction": "Sector-07 Threat",
-    "origin": "Quarantine Sump",
-    "desc": "Mutated sump walker drenched in corrosive olive bile. Lobs caustic globs across barricades from afar."
+    "origin": "Orphanage Sump",
+    "desc": "Sump walker mutated by off-world spore runoff beneath the orphanage. Lobs violently caustic bile across barricades."
   },
   "zombies/expferalrunner": {
     "faction": "Sector-07 Threat",
     "origin": "Red-Zone Pack",
-    "desc": "Crimson-stained hyper-adrenal runner. Closes distance at terrifying speed before turrets can track."
+    "desc": "Hyper-accelerated runner rewired by Anomaly-00's cellular strain. Closes distance faster than turrets can track."
   },
   "zombies/expbikerrusher": {
     "faction": "Sector-07 Threat",
@@ -711,7 +711,7 @@
   },
   "zombies/expoverlord": {
     "faction": "Sector-07 Apex",
-    "origin": "Subject-00 // Convoy RE-TACCED",
-    "desc": "Commander Vance, fused inside crimson Site-09 dreadnought armor. Towering apex boss (2.5x HP, 4x bounty) stalking waves past Day 10."
+    "origin": "Subject-00 // Anomaly-00 Breach",
+    "desc": "Commander Vance, fused to crimson Site-09 armor after a live Anomaly-00 shard ruptured in his truck. Apex boss (2.5x HP, 4x bounty)."
   }
 }

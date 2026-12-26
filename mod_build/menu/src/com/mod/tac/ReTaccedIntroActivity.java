@@ -325,10 +325,10 @@ public class ReTaccedIntroActivity extends Activity {
         private final float[] blipDist = {0.82f, 0.70f, 0.60f, 0.88f, 0.50f, 0.76f, 0.42f, 0.90f, 0.34f};
 
         private final String[] logLines = {
-                "> UPLINKING VAULT SITE-09 RELAY...",
-                "> CONVOY RE-TACCED // HIGHWAY 9 SIGNAL LOCK",
-                "> DECRYPTING 10 DROP-PODS + 133 SECTOR ASSETS [OK]",
-                "> WARNING: APEX SIGNATURE 'OVERLORD' DETECTED"
+                "> ORPHANAGE SUB-LEVEL // VAULT SITE-09 UPLINK...",
+                "> ANOMALY-00: NON-TERRESTRIAL SIGNAL ACTIVE",
+                "> CONVOY RE-TACCED // 10 DROP-PODS DECRYPTED [OK]",
+                "> BREACH ALERT: SUBJECT-00 'OVERLORD' DETECTED"
         };
 
         private final String[] statPills = {
@@ -596,7 +596,15 @@ public class ReTaccedIntroActivity extends Activity {
             textPaint.setTextAlign(Paint.Align.LEFT);
             textPaint.setTextSize(minDim * 0.044f);
             textPaint.setColor(Color.argb(a, 240, 176, 80));
-            c.drawText("SECTOR-07 // EMERGENCY ARCHIVE", tx, ty, textPaint);
+            c.drawText("SITE-09 // ANOMALY-00 ARCHIVE", tx, ty, textPaint);
+
+            // Subtle off-world violet-cyan anomalous pulse at radar center
+            float anomPulse = 0.5f + 0.5f * (float) Math.sin(t * 7.5f);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(Color.argb((int) (a * 0.32f * anomPulse), 168, 96, 255));
+            c.drawCircle(rcx, rcy, minDim * 0.032f, paint);
+            paint.setColor(Color.argb((int) (a * 0.90f), 110, 238, 255));
+            c.drawCircle(rcx, rcy, minDim * 0.011f, paint);
 
             textPaint.setTextSize(minDim * 0.032f);
             float lineH = minDim * 0.056f;
@@ -770,7 +778,7 @@ public class ReTaccedIntroActivity extends Activity {
                 textPaint.setTypeface(Typeface.MONOSPACE);
                 textPaint.setTextSize(minDim * 0.030f);
                 textPaint.setColor(Color.argb((int) (subA * 235), 214, 224, 236));
-                c.drawText("143 NEW ENTITIES   •   68 RUNTIME PATCHES   •   SITE-09 LORE",
+                c.drawText("143 ENTITIES   •   68 PATCHES   •   ORIGIN: UNKNOWN",
                         0, minDim * 0.155f, textPaint);
             }
 

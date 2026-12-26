@@ -498,17 +498,19 @@ Launching the game now plays a custom **60 FPS hardware-accelerated cinematic in
 
 ---
 
-## World Lore: Project RE-TACCED
+## World Lore: Project RE-TACCED (Origin: Unknown)
 
-> Read the complete narrative and faction breakdown in **[lore/LORE_BIBLE.md](lore/LORE_BIBLE.md)** or directly in-game via the **Lore** button inside the mod menu.
+> Read the complete archive in **[lore/LORE_BIBLE.md](lore/LORE_BIBLE.md)** or directly in-game via the **Lore** button inside the mod menu.
 
-Long before the barricade went up, **Dr. Reedham** — the eccentric scientist behind the basement cloning lab and *Reedham's Fury* — ran **Vault Site-09** beneath his workshop for **Tactical Arsenal Command (TAC)**. When the city's outer ring fell, **Convoy RE-TACCED** (*Recovered Tactical Arsenal & Containment Cache — Emergency Directive*) attempted to evacuate **10 sealed biometric drop-pods** down Highway 9, escorted by Precinct-9 riot squads and Nightwatch contractors.
+Neither the pathogen nor the energy powering Dr. Reedham's experimental arsenal came from Earth.
 
-The convoy was wiped out when its own commander, **Commander Vance**, mutated inside his sealed crimson juggernaut suit — becoming the **Overlord Dreadnought**.
+Years before Day 1, a cold, blackened meteorite — designated **Anomaly-00** — fell north of Sector-07. No ships, no invasion: just a dead, faintly humming stone veined with pale violet-cyan filaments. **Dr. Reedham** quietly sealed it inside the locked cellar beneath the abandoned **St. Jude Orphanage** (**Vault Site-09**). When its containment glass cracked, dormant non-terrestrial spores embedded in the rock triggered the outbreak — while its unstable energy fueled Reedham's basement cloning lab and ten classified weapon prototypes.
 
-- **Why experimental & energy weapons exist:** Every day you survive, Site-09's relay decrypts another drop-pod along Highway 9 (Day 5–16). The **Helios-50 Railgun** (Pod #04) was built to punch through armored Riot Husks when 7.62mm bounced off; the **Hyperion-X Pulse** (Pod #10) was wired from Reedham's cloning-reactor cells after brass ammo factories went dark.
-- **Four Supply Lines:** Every new item in the shop belongs to one of four cohesive factions — **TAC Vault**, **Ironwood Militia**, **Precinct-9 & Foundry**, and **Nightwatch Perimeter Ops** — each with its own integrated in-game shop lore.
-- **Sector-07 Infected Evolution:** The outbreak swallowed the defenders themselves: highway bikers, Foundry firefighters, Precinct-9 riot police, CBRN troopers, and the towering **Overlord Dreadnought** boss past Day 10.
+During Week 1, **Convoy RE-TACCED** (*Recovered Tactical Arsenal & Containment Cache — Emergency Directive*) tried to evacuate those **10 sealed biometric drop-pods** down Highway 9. The convoy collapsed when a live shard ruptured inside the lead armored truck, fusing **Commander Vance** inside his crimson juggernaut rig into the **Overlord Dreadnought**.
+
+- **Why experimental & energy weapons exist:** Every morning you hold the barricade, the orphanage relay decrypts another drop-pod along Highway 9 (Days 5–16). The **Helios-50 Railgun** (Pod #04) taps a stabilized Anomaly-00 capacitor cell to punch straight through armored Riot Husks; the **Hyperion-X Pulse** (Pod #10) channels raw violet discharge from the stone's core with no earthly brass required.
+- **Four Supply Lines:** Every item in the shop belongs to one of four grounded factions — **TAC Vault**, **Ironwood Militia**, **Precinct-9 & Foundry**, and **Nightwatch Perimeter Ops** — each with integrated in-game lore.
+- **Off-World Mutation:** The non-terrestrial strain adapts to its fallen hosts across Highway 9, the Orphanage Sump, Foundry District, and Precinct-9 — culminating in **Subject-00 (Overlord Dreadnought)** past Day 10.
 
 ---
 

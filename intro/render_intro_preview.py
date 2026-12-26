@@ -72,12 +72,15 @@ def render_act1(W, H):
         d.ellipse([bx - 6, by - 6, bx + 6, by + 6], fill=(248, 90, 90, 90))
         d.ellipse([bx - 3, by - 3, bx + 3, by + 3], fill=RED)
     tx, ty = 34, 88
-    d.text((tx, ty), "SECTOR-07 // EMERGENCY ARCHIVE", font=font(17), fill=AMBER)
+    d.text((tx, ty), "SITE-09 // ANOMALY-00 ARCHIVE", font=font(17), fill=AMBER)
+    # Subtle off-world violet-cyan core glint at radar center
+    d.ellipse([rcx - 10, rcy - 10, rcx + 10, rcy + 10], fill=(168, 96, 255, 85))
+    d.ellipse([rcx - 4, rcy - 4, rcx + 4, rcy + 4], fill=CYAN)
     lines = [
-        ("> UPLINKING VAULT SITE-09 RELAY...", MINT),
-        ("> CONVOY RE-TACCED // HIGHWAY 9 LOCK", MINT),
-        ("> DECRYPTING 143 TACTICAL ASSETS [OK]", MINT),
-        ("> WARNING: APEX 'OVERLORD' DETECTED", RED),
+        ("> ORPHANAGE SUB-LEVEL // SITE-09 UPLINK...", MINT),
+        ("> ANOMALY-00: NON-TERRESTRIAL SIGNAL ACTIVE", (186, 138, 255, 255)),
+        ("> CONVOY RE-TACCED // 10 DROP-PODS [OK]", MINT),
+        ("> BREACH ALERT: SUBJECT-00 'OVERLORD'", RED),
     ]
     for i, (s, col) in enumerate(lines):
         d.text((tx, ty + 32 + i * 26), s, font=font(13), fill=col)
@@ -138,7 +141,7 @@ def render_act3(W, H):
         d.line([(bx, cy - bh), (bx, cy + bh)], fill=EMERALD, width=3)
         d.line([(bx, cy - bh), (bx - sx * hk, cy - bh)], fill=EMERALD, width=3)
         d.line([(bx, cy + bh), (bx - sx * hk, cy + bh)], fill=EMERALD, width=3)
-    sub = "143 NEW ENTITIES  •  68 RUNTIME PATCHES  •  SITE-09 LORE"
+    sub = "143 ENTITIES  •  68 PATCHES  •  ORIGIN: UNKNOWN"
     d.text((cx - d.textlength(sub, font=font(13)) / 2, cy + 54), sub, font=font(13), fill=(214, 224, 236, 235))
     add_scanlines(im)
     return im

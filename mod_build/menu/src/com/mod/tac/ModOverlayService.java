@@ -2111,35 +2111,32 @@ public class ModOverlayService extends Service {
     }
 
     private void buildCodexContent() {
-        addSectionLabel("VAULT SITE-09 // DECLASSIFIED ARCHIVE");
+        addSectionLabel("ORPHANAGE SUB-LEVEL // VAULT SITE-09 ARCHIVE");
 
         addCodexCard(
-                "FILE 01 // DIRECTIVE RE-TACCED",
-                "The Ambush of Convoy RE-TACCED",
-                "Beneath Dr. Reedham's basement sat Vault Site-09, a covert Tactical Arsenal Command (TAC) R&D bunker. During Week 1, Convoy RE-TACCED attempted to evacuate 10 sealed biometric drop-pods down Highway 9, escorted by Nightwatch contractors and Precinct-9 riot teams. The convoy fell when Commander Vance mutated inside his experimental crimson juggernaut rig—creating the Overlord Dreadnought.",
-                ACCENT_TEXT
+                "FILE 01 // ANOMALY-00 (ORIGIN: UNKNOWN)",
+                "The Locked Orphanage Basement",
+                "Neither the pathogen nor the power behind Dr. Reedham's prototypes came from Earth. Years before Day 1, a blackened, whistling meteorite—designated Anomaly-00—fell north of Sector-07. Reedham sealed it beneath the old St. Jude Orphanage (Vault Site-09). When its containment glass cracked, dormant off-world spores triggered the outbreak; meanwhile, its unstable violet-cyan charge powered Reedham's cloning lab and his 10 TAC Vault weapons.",
+                0xFFC084FC
         );
 
         addCodexCard(
-                "FILE 02 // EXPERIMENTAL WEAPONS",
-                "The 10 Biometric Drop-Pods (Day 5–16)",
-                "As you survive each day, Site-09's relay decrypts another drop-pod along Highway 9:\n"
-                        + "• Pod #01 (D5): Riot-X12 Flak Cannon — 4-gauge hallway breacher\n"
-                        + "• Pod #02 (D6): Wraith-44 Vector — Site-09 tunnel SMG\n"
-                        + "• Pod #03 (D7): Spectre-9K PDW — Operator SPECTER's whisper PDW\n"
-                        + "• Pod #05 (D8): Phantom-VSS Blackout — subsonic night DMR\n"
-                        + "• Pod #06/#08 (D9): MK-9 Viper & Nova-12 Drum Auto\n"
-                        + "• Pod #04 (D10): Helios-50 Railgun — Reedham's tungsten capacitor rifle\n"
-                        + "• Pod #09 (D11): Vulcan-7 SAW — 160-round blast-door LMG\n"
-                        + "• Pod #10 (D12): Hyperion-X Pulse — cloning-cell plasma repeater\n"
-                        + "• Pod #07 (D16): Titan-108 AMR — anti-Dreadnought cannon",
+                "FILE 02 // CONVOY RE-TACCED & DROP-PODS",
+                "10 Biometric Drop-Pods (Day 5–16)",
+                "During Week 1, Convoy RE-TACCED tried to evacuate the 10 pods down Highway 9—until a live shard ruptured inside Commander Vance's truck, fusing him into the Overlord Dreadnought. Each day, Site-09's relay decrypts another pod:\n"
+                        + "• Pod #01–03 (D5–D7): Riot-X12, Wraith-44, Spectre-9K\n"
+                        + "• Pod #05/#06/#08 (D8–D9): Phantom-VSS, MK-9 Viper, Nova-12\n"
+                        + "• Pod #04 (D10): Helios-50 Railgun — Anomaly-00 tungsten capacitor rifle\n"
+                        + "• Pod #09 (D11): Vulcan-7 SAW — Site-09 blast-door LMG\n"
+                        + "• Pod #10 (D12): Hyperion-X Pulse — raw off-world crystal pulse repeater\n"
+                        + "• Pod #07 (D16): Titan-108 AMR — anti-Overlord cannon",
                 0xFF60E5FF
         );
 
         addCodexCard(
                 "FILE 03 // SUPPLY LINES",
                 "The 4 Factions Supplying Your Barricade",
-                "• TAC VAULT: Drop-pod prototypes, Titan Exo, Bastion EOD, Hawkeye Drone, Rosie Mk2 & Longbow Mortar.\n"
+                "• TAC VAULT: Orphanage drop-pod prototypes, Anomaly-00 powered exo-frames, Hawkeye Drone, Rosie Mk2 & Longbow Mortar.\n"
                         + "• IRONWOOD MILITIA: Frontier rifles, WWII museum vaults, hunting bows, and loyal strays (Rex, Nugget, Sabre, Shadow, Grizzly).\n"
                         + "• PRECINCT-9 & FOUNDRY: Police shotguns, riot & lineman gear, pry bars, buzzsaw traps & thermite.\n"
                         + "• NIGHTWATCH OPS: Spec-ops carbines, DMRs, martial blades from District-4 & heavy explosives.",
@@ -2148,8 +2145,8 @@ public class ModOverlayService extends Service {
 
         addCodexCard(
                 "FILE 04 // THREAT ASSESSMENT",
-                "Sector-07 Infected & Overlord Dreadnought",
-                "The outbreak swallowed the crews sent to stop it: Highway Road Ghouls & Biker Rushers, Foundry Charred Firemen, Sump Bile Spitters & Bloated Tanks, Precinct-9 Patrol Walkers & Riot Shield Husks, Nightwatch Sprinter Soldiers, Toxic Troopers, and after Day 10—the towering Overlord Dreadnought (2.5x HP, 4x bounty).",
+                "Off-World Mutations & Overlord Dreadnought",
+                "The non-terrestrial strain adapts to its hosts: Highway Road Ghouls & Biker Rushers, Orphanage Sump Bile Spitters & Bloated Tanks, Foundry Charred Firemen, Precinct-9 Riot Shield Husks, Nightwatch Sprinter Soldiers, Toxic Troopers, and past Day 10—Subject-00, the Overlord Dreadnought (2.5x HP, 4x bounty).",
                 DANGER_TEXT
         );
 
