@@ -618,13 +618,13 @@ def build_all():
         "ggggwwwwwwwwwwwwwwwwwwwwwwwwwwgggg",
     ], p_bow, (34, 2))
     S["expravenbow_arrow"] = make([
-        "..gggg.......................................ss.....",
-        ".ghhhh.......................................ssss...",
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasssssss",
-        "ccccccccccccccccccccccccccccccccccccccccccccctttttts",
-        ".ghhhh.......................................tttt...",
-        "..gggg.......................................tt.....",
-    ], p_bow, (52, 6))
+        "..gggg...................................ss.....",
+        ".ghhhh...................................ssss...",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaasssssss",
+        "ccccccccccccccccccccccccccccccccccccccccctttttts",
+        ".ghhhh...................................tttt...",
+        "..gggg...................................tt.....",
+    ], p_bow, (48, 6))
     S["expravenbow_icon"] = make([
         ".gg............................................................gg.",
         ".ghhwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwhhg.",

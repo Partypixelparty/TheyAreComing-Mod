@@ -58,7 +58,7 @@ ELITE_WEAPON_PARTS = {
     "items/expmarauder": ["expmarauder_body", "expmarauder_cock", "expmarauder_shell"],
     "items/expural":     ["expural_body", "expural_mag", "expural_shell"],
     "items/expironwall": ["expironwall_body", "expironwall_mag", "expironwall_shell"],
-    "items/expravenbow": ["expravenbow_icon", "expravenbow_arrow", "expravenbow_shell"],
+    "items/expravenbow": ["expravenbow_icon", "expravenbow_arrow"],
     "items/expironclad": ["expironclad_body", "expironclad_mag", "expironclad_shell"],
     "items/expdragon":   ["expdragon_body", "expdragon_head", "expdragon_mag"],
 }

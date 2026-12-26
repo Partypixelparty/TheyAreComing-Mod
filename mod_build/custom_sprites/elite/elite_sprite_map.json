@@ -94,13 +94,12 @@
  "items/expravenbow": {
   "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
   "sprites": {
-   "57": "expravenbow_top.png",
-   "92": "expravenbow_bottom.png",
-   "75": "expravenbow_main.png",
-   "65": "expravenbow_string.png",
-   "68": "expravenbow_arrow.png",
-   "100": "expravenbow_icon.png",
-   "163": "expravenbow_shell.png"
+   "60": "expravenbow_top.png",
+   "81": "expravenbow_bottom.png",
+   "61": "expravenbow_main.png",
+   "87": "expravenbow_string.png",
+   "79": "expravenbow_arrow.png",
+   "74": "expravenbow_icon.png"
   }
  },
  "items/exppryking": {

@@ -895,7 +895,7 @@ def main():
         "items/expironwall": (C.WEAPON_ATLAS_ORIG, {174: "expironwall_body.png", 139: "expironwall_cock.png", 11: "expironwall_mag.png", 138: "expironwall_shell.png"}),
         "items/expironclad": (C.WEAPON_ATLAS_ORIG, {97: "expironclad_body.png", 8: "expironclad_mag.png", 78: "expironclad_shell.png"}),
         "items/expdragon":   (C.WEAPON_ATLAS_ORIG, {63: "expdragon_body.png", 116: "expdragon_head.png", 121: "expdragon_mag.png"}),
-        "items/expravenbow": (C.WEAPON_ATLAS_ORIG, {57: "expravenbow_top.png", 92: "expravenbow_bottom.png", 75: "expravenbow_main.png", 65: "expravenbow_string.png", 68: "expravenbow_arrow.png", 100: "expravenbow_icon.png", 163: "expravenbow_shell.png"}),
+        "items/expravenbow": (C.WEAPON_ATLAS_ORIG, {60: "expravenbow_top.png", 81: "expravenbow_bottom.png", 61: "expravenbow_main.png", 87: "expravenbow_string.png", 79: "expravenbow_arrow.png", 74: "expravenbow_icon.png"}),
     }
     for rk, (atl, sps) in W_FILES.items():
         smap[rk] = {"atlas_orig": atl, "sprites": {str(k): v for k, v in sps.items()}}
