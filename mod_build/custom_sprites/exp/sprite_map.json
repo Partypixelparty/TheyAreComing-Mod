@@ -1,0 +1,1759 @@
+{
+ "items/exp_kestrelp9": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "164": "items_exp_kestrelp9_164.png",
+   "31": "items_exp_kestrelp9_31.png",
+   "22": "items_exp_kestrelp9_22.png"
+  },
+  "referenced": [
+   22,
+   31,
+   34,
+   164
+  ],
+  "title": "Kestrel P9",
+  "kind": "weapon",
+  "roles": {
+   "164": "Sprite",
+   "31": "Cock",
+   "22": "Magazine"
+  }
+ },
+ "items/exp_kestrellong": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "164": "items_exp_kestrellong_164.png",
+   "31": "items_exp_kestrellong_31.png",
+   "154": "items_exp_kestrellong_154.png"
+  },
+  "referenced": [
+   31,
+   34,
+   154,
+   164
+  ],
+  "title": "Kestrel P9 Long",
+  "kind": "weapon",
+  "roles": {
+   "164": "Sprite",
+   "31": "Cock",
+   "154": "Magazine"
+  }
+ },
+ "items/exp_hornetdrum": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "164": "items_exp_hornetdrum_164.png",
+   "31": "items_exp_hornetdrum_31.png",
+   "117": "items_exp_hornetdrum_117.png"
+  },
+  "referenced": [
+   31,
+   34,
+   117,
+   164
+  ],
+  "title": "Hornet Drum",
+  "kind": "weapon",
+  "roles": {
+   "164": "Sprite",
+   "31": "Cock",
+   "117": "Magazine"
+  }
+ },
+ "items/exp_warden45": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "108": "items_exp_warden45_108.png",
+   "101": "items_exp_warden45_101.png",
+   "22": "items_exp_warden45_22.png"
+  },
+  "referenced": [
+   22,
+   34,
+   101,
+   108
+  ],
+  "title": "Warden .45",
+  "kind": "weapon",
+  "roles": {
+   "108": "Sprite",
+   "101": "Cock",
+   "22": "Magazine"
+  }
+ },
+ "items/exp_wardencustom": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "108": "items_exp_wardencustom_108.png",
+   "101": "items_exp_wardencustom_101.png",
+   "22": "items_exp_wardencustom_22.png",
+   "64": "items_exp_wardencustom_64.png"
+  },
+  "referenced": [
+   22,
+   34,
+   64,
+   101,
+   108
+  ],
+  "title": "Warden .45 Custom",
+  "kind": "weapon",
+  "roles": {
+   "108": "Sprite",
+   "101": "Cock",
+   "22": "Magazine",
+   "64": "Icon"
+  }
+ },
+ "items/exp_basilisk50": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "134": "items_exp_basilisk50_134.png",
+   "19": "items_exp_basilisk50_19.png",
+   "16": "items_exp_basilisk50_16.png"
+  },
+  "referenced": [
+   16,
+   19,
+   34,
+   134
+  ],
+  "title": "Basilisk .50",
+  "kind": "weapon",
+  "roles": {
+   "134": "Sprite",
+   "19": "Cock",
+   "16": "Magazine"
+  }
+ },
+ "items/exp_rangersix": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "32": "items_exp_rangersix_32.png",
+   "31": "items_exp_rangersix_31.png",
+   "22": "items_exp_rangersix_22.png"
+  },
+  "referenced": [
+   22,
+   31,
+   32,
+   34
+  ],
+  "title": "Ranger Six",
+  "kind": "weapon",
+  "roles": {
+   "32": "Sprite",
+   "31": "Cock",
+   "22": "Magazine"
+  }
+ },
+ "items/exp_goliath500": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "42": "items_exp_goliath500_42.png",
+   "31": "items_exp_goliath500_31.png",
+   "22": "items_exp_goliath500_22.png"
+  },
+  "referenced": [
+   22,
+   31,
+   42,
+   138
+  ],
+  "title": "Goliath .500",
+  "kind": "weapon",
+  "roles": {
+   "42": "Sprite",
+   "31": "Cock",
+   "22": "Magazine"
+  }
+ },
+ "items/exp_tempest50": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "104": "items_exp_tempest50_104.png",
+   "31": "items_exp_tempest50_31.png",
+   "22": "items_exp_tempest50_22.png"
+  },
+  "referenced": [
+   22,
+   31,
+   104,
+   151
+  ],
+  "title": "Tempest .50",
+  "kind": "weapon",
+  "roles": {
+   "104": "Sprite",
+   "31": "Cock",
+   "22": "Magazine"
+  }
+ },
+ "items/exp_kestrelauto": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "164": "items_exp_kestrelauto_164.png",
+   "31": "items_exp_kestrelauto_31.png",
+   "22": "items_exp_kestrelauto_22.png"
+  },
+  "referenced": [
+   22,
+   31,
+   34,
+   164
+  ],
+  "title": "Kestrel Auto",
+  "kind": "weapon",
+  "roles": {
+   "164": "Sprite",
+   "31": "Cock",
+   "22": "Magazine"
+  }
+ },
+ "items/exp_viperk": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "127": "items_exp_viperk_127.png",
+   "52": "items_exp_viperk_52.png"
+  },
+  "referenced": [
+   34,
+   52,
+   127
+  ],
+  "title": "Viper-K",
+  "kind": "weapon",
+  "roles": {
+   "127": "Sprite",
+   "52": "Magazine"
+  }
+ },
+ "items/exp_grenadiermp": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "132": "items_exp_grenadiermp_132.png",
+   "9": "items_exp_grenadiermp_9.png"
+  },
+  "referenced": [
+   9,
+   34,
+   132
+  ],
+  "title": "Grenadier MP",
+  "kind": "weapon",
+  "roles": {
+   "132": "Sprite",
+   "9": "Magazine"
+  }
+ },
+ "items/exp_chicagodrum": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "18": "items_exp_chicagodrum_18.png",
+   "20": "items_exp_chicagodrum_20.png"
+  },
+  "referenced": [
+   18,
+   20,
+   34
+  ],
+  "title": "Chicago Drum",
+  "kind": "weapon",
+  "roles": {
+   "18": "Sprite",
+   "20": "Magazine"
+  }
+ },
+ "items/exp_chicagoxl": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "18": "items_exp_chicagoxl_18.png",
+   "113": "items_exp_chicagoxl_113.png"
+  },
+  "referenced": [
+   18,
+   34,
+   113
+  ],
+  "title": "Chicago XL",
+  "kind": "weapon",
+  "roles": {
+   "18": "Sprite",
+   "113": "Magazine"
+  }
+ },
+ "items/exp_foxhound": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "35": "items_exp_foxhound_35.png",
+   "166": "items_exp_foxhound_166.png"
+  },
+  "referenced": [
+   34,
+   35,
+   166
+  ],
+  "title": "Foxhound L2",
+  "kind": "weapon",
+  "roles": {
+   "35": "Sprite",
+   "166": "Magazine"
+  }
+ },
+ "items/exp_harrowbar": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "71": "items_exp_harrowbar_71.png",
+   "59": "items_exp_harrowbar_59.png"
+  },
+  "referenced": [
+   59,
+   71,
+   138
+  ],
+  "title": "Harrow BAR",
+  "kind": "weapon",
+  "roles": {
+   "71": "Sprite",
+   "59": "Magazine"
+  }
+ },
+ "items/exp_harrowdrum": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "119": "items_exp_harrowdrum_119.png",
+   "76": "items_exp_harrowdrum_76.png"
+  },
+  "referenced": [
+   76,
+   119,
+   138
+  ],
+  "title": "Harrow Drum",
+  "kind": "weapon",
+  "roles": {
+   "119": "Sprite",
+   "76": "Magazine"
+  }
+ },
+ "items/exp_falconc4": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "53": "items_exp_falconc4_53.png",
+   "21": "items_exp_falconc4_21.png"
+  },
+  "referenced": [
+   21,
+   53,
+   138
+  ],
+  "title": "Falcon C4",
+  "kind": "weapon",
+  "roles": {
+   "53": "Sprite",
+   "21": "Magazine"
+  }
+ },
+ "items/exp_ural7": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "155": "items_exp_ural7_155.png",
+   "46": "items_exp_ural7_46.png"
+  },
+  "referenced": [
+   46,
+   138,
+   155
+  ],
+  "title": "Ural-7",
+  "kind": "weapon",
+  "roles": {
+   "155": "Sprite",
+   "46": "Magazine"
+  }
+ },
+ "items/exp_delta16": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "109": "items_exp_delta16_109.png",
+   "120": "items_exp_delta16_120.png"
+  },
+  "referenced": [
+   109,
+   120,
+   138
+  ],
+  "title": "Delta-16",
+  "kind": "weapon",
+  "roles": {
+   "109": "Sprite",
+   "120": "Magazine"
+  }
+ },
+ "items/exp_brigand": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "66": "items_exp_brigand_66.png",
+   "98": "items_exp_brigand_98.png"
+  },
+  "referenced": [
+   66,
+   98,
+   138
+  ],
+  "title": "Brigand Drum",
+  "kind": "weapon",
+  "roles": {
+   "66": "Sprite",
+   "98": "Magazine"
+  }
+ },
+ "items/exp_pioneer": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "133": "items_exp_pioneer_133.png",
+   "160": "items_exp_pioneer_160.png",
+   "33": "items_exp_pioneer_33.png",
+   "143": "items_exp_pioneer_143.png"
+  },
+  "referenced": [
+   33,
+   133,
+   138,
+   143,
+   160
+  ],
+  "title": "Pioneer Lever",
+  "kind": "weapon",
+  "roles": {
+   "133": "Sprite",
+   "160": "Top",
+   "33": "Cock",
+   "143": "Magazine"
+  }
+ },
+ "items/exp_huntsman": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "159": "items_exp_huntsman_159.png",
+   "17": "items_exp_huntsman_17.png",
+   "41": "items_exp_huntsman_41.png",
+   "43": "items_exp_huntsman_43.png"
+  },
+  "referenced": [
+   17,
+   41,
+   43,
+   138,
+   159
+  ],
+  "title": "Huntsman 30-06",
+  "kind": "weapon",
+  "roles": {
+   "159": "Sprite",
+   "17": "Top",
+   "41": "Cock",
+   "43": "Magazine"
+  }
+ },
+ "items/exp_liberator": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "37": "items_exp_liberator_37.png",
+   "173": "items_exp_liberator_173.png",
+   "142": "items_exp_liberator_142.png"
+  },
+  "referenced": [
+   37,
+   138,
+   142,
+   170,
+   173
+  ],
+  "title": "Liberator",
+  "kind": "weapon",
+  "roles": {
+   "37": "Sprite",
+   "173": "Cock",
+   "142": "Magazine"
+  }
+ },
+ "items/exp_ironclad1": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "97": "items_exp_ironclad1_97.png",
+   "8": "items_exp_ironclad1_8.png"
+  },
+  "referenced": [
+   8,
+   78,
+   97
+  ],
+  "title": "Ironclad MK1",
+  "kind": "weapon",
+  "roles": {
+   "97": "Sprite",
+   "8": "Magazine"
+  }
+ },
+ "items/exp_ironclad2": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "97": "items_exp_ironclad2_97.png",
+   "8": "items_exp_ironclad2_8.png"
+  },
+  "referenced": [
+   8,
+   78,
+   97
+  ],
+  "title": "Ironclad MK2",
+  "kind": "weapon",
+  "roles": {
+   "97": "Sprite",
+   "8": "Magazine"
+  }
+ },
+ "items/exp_falconnight": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "53": "items_exp_falconnight_53.png",
+   "21": "items_exp_falconnight_21.png"
+  },
+  "referenced": [
+   21,
+   53,
+   138
+  ],
+  "title": "Falcon Night",
+  "kind": "weapon",
+  "roles": {
+   "53": "Sprite",
+   "21": "Magazine"
+  }
+ },
+ "items/exp_gamekeeper": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "175": "items_exp_gamekeeper_175.png",
+   "14": "items_exp_gamekeeper_14.png"
+  },
+  "referenced": [
+   14,
+   136,
+   175
+  ],
+  "title": "Gamekeeper O/U",
+  "kind": "weapon",
+  "roles": {
+   "175": "Sprite",
+   "14": "Cock"
+  }
+ },
+ "items/exp_sheriff870": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "54": "items_exp_sheriff870_54.png",
+   "158": "items_exp_sheriff870_158.png"
+  },
+  "referenced": [
+   26,
+   54,
+   158
+  ],
+  "title": "Sheriff 870",
+  "kind": "weapon",
+  "roles": {
+   "54": "Sprite",
+   "158": "Cock"
+  }
+ },
+ "items/exp_bulldog590": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "51": "items_exp_bulldog590_51.png",
+   "173": "items_exp_bulldog590_173.png",
+   "13": "items_exp_bulldog590_13.png"
+  },
+  "referenced": [
+   13,
+   26,
+   51,
+   173
+  ],
+  "title": "Bulldog 590",
+  "kind": "weapon",
+  "roles": {
+   "51": "Sprite",
+   "173": "Cock",
+   "13": "Magazine"
+  }
+ },
+ "items/exp_marauder": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "110": "items_exp_marauder_110.png",
+   "173": "items_exp_marauder_173.png"
+  },
+  "referenced": [
+   67,
+   110,
+   173
+  ],
+  "title": "Marauder Semi-12",
+  "kind": "weapon",
+  "roles": {
+   "110": "Sprite",
+   "173": "Cock"
+  }
+ },
+ "items/exp_maraudertac": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "110": "items_exp_maraudertac_110.png",
+   "173": "items_exp_maraudertac_173.png"
+  },
+  "referenced": [
+   67,
+   110,
+   173
+  ],
+  "title": "Marauder Tactical",
+  "kind": "weapon",
+  "roles": {
+   "110": "Sprite",
+   "173": "Cock"
+  }
+ },
+ "items/exp_taiga12": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "25": "items_exp_taiga12_25.png",
+   "173": "items_exp_taiga12_173.png",
+   "2": "items_exp_taiga12_2.png"
+  },
+  "referenced": [
+   2,
+   25,
+   26,
+   173
+  ],
+  "title": "Taiga-12",
+  "kind": "weapon",
+  "roles": {
+   "25": "Sprite",
+   "173": "Cock",
+   "2": "Magazine"
+  }
+ },
+ "items/exp_breacherbp": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "27": "items_exp_breacherbp_27.png",
+   "173": "items_exp_breacherbp_173.png",
+   "162": "items_exp_breacherbp_162.png"
+  },
+  "referenced": [
+   27,
+   136,
+   162,
+   173
+  ],
+  "title": "Breacher BP",
+  "kind": "weapon",
+  "roles": {
+   "27": "Sprite",
+   "173": "Cock",
+   "162": "Magazine"
+  }
+ },
+ "items/exp_breacherlong": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "27": "items_exp_breacherlong_27.png",
+   "173": "items_exp_breacherlong_173.png",
+   "147": "items_exp_breacherlong_147.png"
+  },
+  "referenced": [
+   27,
+   136,
+   147,
+   173
+  ],
+  "title": "Breacher Long",
+  "kind": "weapon",
+  "roles": {
+   "27": "Sprite",
+   "173": "Cock",
+   "147": "Magazine"
+  }
+ },
+ "items/exp_stubby": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "157": "items_exp_stubby_157.png",
+   "144": "items_exp_stubby_144.png"
+  },
+  "referenced": [
+   26,
+   144,
+   157
+  ],
+  "title": "Stubby",
+  "kind": "weapon",
+  "roles": {
+   "157": "Sprite",
+   "144": "Cock"
+  }
+ },
+ "items/exp_volga": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "3": "items_exp_volga_3.png",
+   "10": "items_exp_volga_10.png",
+   "146": "items_exp_volga_146.png"
+  },
+  "referenced": [
+   3,
+   10,
+   138,
+   146
+  ],
+  "title": "Volga GPMG",
+  "kind": "weapon",
+  "roles": {
+   "3": "Sprite",
+   "10": "Cock",
+   "146": "Magazine"
+  }
+ },
+ "items/exp_ironwall": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "174": "items_exp_ironwall_174.png",
+   "139": "items_exp_ironwall_139.png",
+   "11": "items_exp_ironwall_11.png"
+  },
+  "referenced": [
+   11,
+   138,
+   139,
+   174
+  ],
+  "title": "Ironwall 240",
+  "kind": "weapon",
+  "roles": {
+   "174": "Sprite",
+   "139": "Cock",
+   "11": "Magazine"
+  }
+ },
+ "items/exp_bonesaw": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "84": "items_exp_bonesaw_84.png",
+   "96": "items_exp_bonesaw_96.png",
+   "115": "items_exp_bonesaw_115.png",
+   "93": "items_exp_bonesaw_93.png"
+  },
+  "referenced": [
+   84,
+   93,
+   96,
+   115,
+   138
+  ],
+  "title": "Bonesaw 42",
+  "kind": "weapon",
+  "roles": {
+   "84": "Sprite",
+   "96": "Cock",
+   "115": "Barrel",
+   "93": "Magazine"
+  }
+ },
+ "items/exp_madeuce": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "69": "items_exp_madeuce_69.png",
+   "10": "items_exp_madeuce_10.png",
+   "122": "items_exp_madeuce_122.png",
+   "95": "items_exp_madeuce_95.png"
+  },
+  "referenced": [
+   10,
+   69,
+   95,
+   122,
+   151
+  ],
+  "title": "Ma Deuce",
+  "kind": "weapon",
+  "roles": {
+   "69": "Sprite",
+   "10": "Cock",
+   "122": "Barrel",
+   "95": "Magazine"
+  }
+ },
+ "items/exp_gatling": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "153": "items_exp_gatling_153.png",
+   "10": "items_exp_gatling_10.png",
+   "23": "items_exp_gatling_23.png"
+  },
+  "referenced": [
+   10,
+   23,
+   138,
+   153
+  ],
+  "title": "Gatling Storm",
+  "kind": "weapon",
+  "roles": {
+   "153": "Sprite",
+   "10": "Cock",
+   "23": "Magazine"
+  }
+ },
+ "items/exp_rattler": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "86": "items_exp_rattler_86.png",
+   "56": "items_exp_rattler_56.png"
+  },
+  "referenced": [
+   56,
+   86,
+   138
+  ],
+  "title": "Rattler Drum MG",
+  "kind": "weapon",
+  "roles": {
+   "86": "Sprite",
+   "56": "Magazine"
+  }
+ },
+ "items/exp_rattlerbelt": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "86": "items_exp_rattlerbelt_86.png",
+   "11": "items_exp_rattlerbelt_11.png"
+  },
+  "referenced": [
+   11,
+   86,
+   138
+  ],
+  "title": "Rattler Belt MG",
+  "kind": "weapon",
+  "roles": {
+   "86": "Sprite",
+   "11": "Magazine"
+  }
+ },
+ "items/exp_ironwallarctic": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "174": "items_exp_ironwallarctic_174.png",
+   "139": "items_exp_ironwallarctic_139.png",
+   "11": "items_exp_ironwallarctic_11.png"
+  },
+  "referenced": [
+   11,
+   138,
+   139,
+   174
+  ],
+  "title": "Ironwall Arctic",
+  "kind": "weapon",
+  "roles": {
+   "174": "Sprite",
+   "139": "Cock",
+   "11": "Magazine"
+  }
+ },
+ "items/exp_longshot": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "149": "items_exp_longshot_149.png",
+   "173": "items_exp_longshot_173.png",
+   "99": "items_exp_longshot_99.png"
+  },
+  "referenced": [
+   99,
+   138,
+   149,
+   173
+  ],
+  "title": "Longshot SR",
+  "kind": "weapon",
+  "roles": {
+   "149": "Sprite",
+   "173": "Cock",
+   "99": "Magazine"
+  }
+ },
+ "items/exp_deltadmr": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "109": "items_exp_deltadmr_109.png",
+   "120": "items_exp_deltadmr_120.png"
+  },
+  "referenced": [
+   109,
+   120,
+   138
+  ],
+  "title": "Delta DMR",
+  "kind": "weapon",
+  "roles": {
+   "109": "Sprite",
+   "120": "Magazine"
+  }
+ },
+ "items/exp_uralmarksman": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "155": "items_exp_uralmarksman_155.png",
+   "46": "items_exp_uralmarksman_46.png"
+  },
+  "referenced": [
+   46,
+   138,
+   155
+  ],
+  "title": "Ural Marksman",
+  "kind": "weapon",
+  "roles": {
+   "155": "Sprite",
+   "46": "Magazine"
+  }
+ },
+ "items/exp_thumper40": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "169": "items_exp_thumper40_169.png",
+   "168": "items_exp_thumper40_168.png",
+   "163": "items_exp_thumper40_163.png"
+  },
+  "referenced": [
+   163,
+   168,
+   169
+  ],
+  "title": "Thumper 40",
+  "kind": "weapon",
+  "roles": {
+   "169": "Sprite",
+   "168": "Cock",
+   "163": "ProjectileObject"
+  }
+ },
+ "items/exp_hailstorm": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "24": "items_exp_hailstorm_24.png",
+   "163": "items_exp_hailstorm_163.png"
+  },
+  "referenced": [
+   24,
+   163
+  ],
+  "title": "Hailstorm Six",
+  "kind": "weapon",
+  "roles": {
+   "24": "Sprite",
+   "163": "ProjectileObject"
+  }
+ },
+ "items/exp_sledge": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "130": "items_exp_sledge_130.png",
+   "55": "items_exp_sledge_55.png"
+  },
+  "referenced": [
+   34,
+   55,
+   130
+  ],
+  "title": "Sledge RPG",
+  "kind": "weapon",
+  "roles": {
+   "130": "Sprite",
+   "55": "ProjectileObject"
+  }
+ },
+ "items/exp_infernof1": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "83": "items_exp_infernof1_83.png",
+   "111": "items_exp_infernof1_111.png"
+  },
+  "referenced": [
+   44,
+   83,
+   111
+  ],
+  "title": "Inferno F1",
+  "kind": "weapon",
+  "roles": {
+   "83": "Sprite",
+   "111": "Magazine"
+  }
+ },
+ "items/exp_dragonbreath": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "116": "items_exp_dragonbreath_116.png",
+   "63": "items_exp_dragonbreath_63.png",
+   "121": "items_exp_dragonbreath_121.png"
+  },
+  "referenced": [
+   44,
+   63,
+   116,
+   121
+  ],
+  "title": "Dragon's Breath",
+  "kind": "weapon",
+  "roles": {
+   "116": "Head",
+   "63": "Sprite",
+   "121": "Magazine"
+  }
+ },
+ "items/exp_hunterrecurve": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "81": "items_exp_hunterrecurve_81.png",
+   "87": "items_exp_hunterrecurve_87.png",
+   "61": "items_exp_hunterrecurve_61.png",
+   "60": "items_exp_hunterrecurve_60.png",
+   "79": "items_exp_hunterrecurve_79.png",
+   "74": "items_exp_hunterrecurve_74.png"
+  },
+  "referenced": [
+   60,
+   61,
+   74,
+   79,
+   81,
+   87,
+   163
+  ],
+  "title": "Hunter Recurve",
+  "kind": "weapon",
+  "roles": {
+   "81": "Bottom",
+   "87": "String",
+   "61": "Main",
+   "60": "Top",
+   "79": "Arrow",
+   "74": "Icon"
+  }
+ },
+ "items/exp_ravencomposite": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "92": "items_exp_ravencomposite_92.png",
+   "65": "items_exp_ravencomposite_65.png",
+   "75": "items_exp_ravencomposite_75.png",
+   "57": "items_exp_ravencomposite_57.png",
+   "68": "items_exp_ravencomposite_68.png",
+   "100": "items_exp_ravencomposite_100.png"
+  },
+  "referenced": [
+   57,
+   65,
+   68,
+   75,
+   92,
+   100,
+   163
+  ],
+  "title": "Raven Composite",
+  "kind": "weapon",
+  "roles": {
+   "92": "Bottom",
+   "65": "String",
+   "75": "Main",
+   "57": "Top",
+   "68": "Arrow",
+   "100": "Icon"
+  }
+ },
+ "items/exp_wardenlongbow": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "77": "items_exp_wardenlongbow_77.png",
+   "103": "items_exp_wardenlongbow_103.png",
+   "89": "items_exp_wardenlongbow_89.png",
+   "82": "items_exp_wardenlongbow_82.png",
+   "107": "items_exp_wardenlongbow_107.png",
+   "94": "items_exp_wardenlongbow_94.png"
+  },
+  "referenced": [
+   77,
+   82,
+   89,
+   94,
+   103,
+   107,
+   163
+  ],
+  "title": "Warden Longbow",
+  "kind": "weapon",
+  "roles": {
+   "77": "Bottom",
+   "103": "String",
+   "89": "Main",
+   "82": "Top",
+   "107": "Arrow",
+   "94": "Icon"
+  }
+ },
+ "items/exp_splitter": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "167": "items_exp_splitter_167.png"
+  },
+  "referenced": [
+   167
+  ],
+  "title": "Lumberjack Splitter",
+  "kind": "melee",
+  "roles": {
+   "167": "Body"
+  }
+ },
+ "items/exp_slugger": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "6": "items_exp_slugger_6.png"
+  },
+  "referenced": [
+   6
+  ],
+  "title": "Spiked Slugger",
+  "kind": "melee",
+  "roles": {
+   "6": "Body"
+  }
+ },
+ "items/exp_ripper": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "48": "items_exp_ripper_48.png"
+  },
+  "referenced": [
+   48
+  ],
+  "title": "Ripper Saw",
+  "kind": "melee",
+  "roles": {
+   "48": "Body"
+  }
+ },
+ "items/exp_framer": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "70": "items_exp_framer_70.png"
+  },
+  "referenced": [
+   70
+  ],
+  "title": "Framer's Claw",
+  "kind": "melee",
+  "roles": {
+   "70": "Body"
+  }
+ },
+ "items/exp_bowie": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "148": "items_exp_bowie_148.png"
+  },
+  "referenced": [
+   148
+  ],
+  "title": "Ranger Bowie",
+  "kind": "melee",
+  "roles": {
+   "148": "Body"
+  }
+ },
+ "items/exp_pryking": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "129": "items_exp_pryking_129.png"
+  },
+  "referenced": [
+   129
+  ],
+  "title": "Pry King",
+  "kind": "melee",
+  "roles": {
+   "129": "Body"
+  }
+ },
+ "items/exp_obsidian": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "128": "items_exp_obsidian_128.png"
+  },
+  "referenced": [
+   128
+  ],
+  "title": "Obsidian Katana",
+  "kind": "melee",
+  "roles": {
+   "128": "Body"
+  }
+ },
+ "items/exp_bleacher": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "156": "items_exp_bleacher_156.png"
+  },
+  "referenced": [
+   156
+  ],
+  "title": "Bleacher Stool",
+  "kind": "melee",
+  "roles": {
+   "156": "Body"
+  }
+ },
+ "items/exp_boxcutter": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "50": "items_exp_boxcutter_50.png"
+  },
+  "referenced": [
+   50
+  ],
+  "title": "Box Cutter",
+  "kind": "melee",
+  "roles": {
+   "50": "Body"
+  }
+ },
+ "items/exp_colossus": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "135": "items_exp_colossus_135.png"
+  },
+  "referenced": [
+   135
+  ],
+  "title": "Colossus Greatsword",
+  "kind": "melee",
+  "roles": {
+   "135": "Body"
+  }
+ },
+ "items/exp_forgemaul": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "140": "items_exp_forgemaul_140.png"
+  },
+  "referenced": [
+   140
+  ],
+  "title": "Forge Maul",
+  "kind": "melee",
+  "roles": {
+   "140": "Body"
+  }
+ },
+ "items/exp_ronin": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "125": "items_exp_ronin_125.png"
+  },
+  "referenced": [
+   125
+  ],
+  "title": "Ronin Blade",
+  "kind": "melee",
+  "roles": {
+   "125": "Body"
+  }
+ },
+ "items/exp_gilded": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "152": "items_exp_gilded_152.png"
+  },
+  "referenced": [
+   152
+  ],
+  "title": "Gilded Broadsword",
+  "kind": "melee",
+  "roles": {
+   "152": "Body"
+  }
+ },
+ "items/exp_barbedbat": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "39": "items_exp_barbedbat_39.png"
+  },
+  "referenced": [
+   39
+  ],
+  "title": "Barbed Wire Bat",
+  "kind": "melee",
+  "roles": {
+   "39": "Body"
+  }
+ },
+ "items/exp_odachi": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "165": "items_exp_odachi_165.png"
+  },
+  "referenced": [
+   165
+  ],
+  "title": "Crimson Odachi",
+  "kind": "melee",
+  "roles": {
+   "165": "Body"
+  }
+ },
+ "items/exp_minerspick": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "40": "items_exp_minerspick_40.png"
+  },
+  "referenced": [
+   40
+  ],
+  "title": "Miner's Pick",
+  "kind": "melee",
+  "roles": {
+   "40": "Body"
+  }
+ },
+ "items/exp_hedgesnap": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "38": "items_exp_hedgesnap_38.png",
+   "131": "items_exp_hedgesnap_131.png"
+  },
+  "referenced": [
+   38,
+   131
+  ],
+  "title": "Hedge Snapper",
+  "kind": "melee",
+  "roles": {
+   "38": "BodyLeft",
+   "131": "BodyRight"
+  }
+ },
+ "items/exp_twinreapers": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "118": "items_exp_twinreapers_118.png",
+   "102": "items_exp_twinreapers_102.png"
+  },
+  "referenced": [
+   102,
+   118
+  ],
+  "title": "Twin Reapers",
+  "kind": "melee",
+  "roles": {
+   "118": "BodyLeft",
+   "102": "BodyRight"
+  }
+ },
+ "items/exp_pike": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "137": "items_exp_pike_137.png"
+  },
+  "referenced": [
+   137
+  ],
+  "title": "Pike",
+  "kind": "melee",
+  "roles": {
+   "137": "Body"
+  }
+ },
+ "items/exp_halberd": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "88": "items_exp_halberd_88.png"
+  },
+  "referenced": [
+   88
+  ],
+  "title": "Halberd",
+  "kind": "melee",
+  "roles": {
+   "88": "Body"
+  }
+ },
+ "items/exp_trenchshovel": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "91": "items_exp_trenchshovel_91.png"
+  },
+  "referenced": [
+   91
+  ],
+  "title": "Trench Shovel",
+  "kind": "melee",
+  "roles": {
+   "91": "Body"
+  }
+ },
+ "items/exp_bearded": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "141": "items_exp_bearded_141.png"
+  },
+  "referenced": [
+   141
+  ],
+  "title": "Bearded Axe",
+  "kind": "melee",
+  "roles": {
+   "141": "Body"
+  }
+ },
+ "items/exp_executioner": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "28": "items_exp_executioner_28.png"
+  },
+  "referenced": [
+   28
+  ],
+  "title": "Executioner",
+  "kind": "melee",
+  "roles": {
+   "28": "Body"
+  }
+ },
+ "items/exp_smokeflare": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "2": "items_exp_smokeflare_2.png",
+   "30": "items_exp_smokeflare_30.png"
+  },
+  "referenced": [
+   2,
+   25,
+   30
+  ],
+  "title": "Smoke Flare Strike",
+  "kind": "tool",
+  "roles": {
+   "2": "Object",
+   "30": "Icon"
+  }
+ },
+ "items/exp_jawtrap": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "22": "items_exp_jawtrap_22.png",
+   "18": "items_exp_jawtrap_18.png"
+  },
+  "referenced": [
+   18,
+   22
+  ],
+  "title": "Jaw Trap",
+  "kind": "tool",
+  "roles": {
+   "22": "GameObject",
+   "18": "Open"
+  }
+ },
+ "items/exp_caltrops": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "8": "items_exp_caltrops_8.png",
+   "19": "items_exp_caltrops_19.png",
+   "9": "items_exp_caltrops_9.png"
+  },
+  "referenced": [
+   8,
+   9,
+   19
+  ],
+  "title": "Caltrop Pouch",
+  "kind": "tool",
+  "roles": {
+   "8": "Banana",
+   "19": "Object",
+   "9": "Icon"
+  }
+ },
+ "items/exp_radiobeacon": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "15": "items_exp_radiobeacon_15.png"
+  },
+  "referenced": [
+   15,
+   25
+  ],
+  "title": "Radio Beacon",
+  "kind": "tool",
+  "roles": {
+   "15": "Object"
+  }
+ },
+ "items/exp_rallyflag": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "27": "items_exp_rallyflag_27.png",
+   "5": "items_exp_rallyflag_5.png"
+  },
+  "referenced": [
+   5,
+   27
+  ],
+  "title": "Rally Flag",
+  "kind": "tool",
+  "roles": {
+   "27": "Sprite",
+   "5": "New Sprite"
+  }
+ },
+ "items/exp_fragmine": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "31": "items_exp_fragmine_31.png"
+  },
+  "referenced": [
+   31
+  ],
+  "title": "Fragment Mine",
+  "kind": "tool",
+  "roles": {
+   "31": "Sprite"
+  }
+ },
+ "items/exp_decoy": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "11": "items_exp_decoy_11.png"
+  },
+  "referenced": [
+   11
+  ],
+  "title": "Decoy Grenade",
+  "kind": "tool",
+  "roles": {
+   "11": "Object"
+  }
+ },
+ "items/exp_stuncan": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "16": "items_exp_stuncan_16.png"
+  },
+  "referenced": [
+   16,
+   25
+  ],
+  "title": "Stun Canister",
+  "kind": "tool",
+  "roles": {
+   "16": "Object"
+  }
+ },
+ "items/exp_pineapple": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "6": "items_exp_pineapple_6.png"
+  },
+  "referenced": [
+   6,
+   25
+  ],
+  "title": "Pineapple Frag",
+  "kind": "tool",
+  "roles": {
+   "6": "Object"
+  }
+ },
+ "items/exp_buzzsaw": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "35": "items_exp_buzzsaw_35.png",
+   "34": "items_exp_buzzsaw_34.png",
+   "28": "items_exp_buzzsaw_28.png"
+  },
+  "referenced": [
+   28,
+   34,
+   35
+  ],
+  "title": "Buzzsaw Trap",
+  "kind": "tool",
+  "roles": {
+   "35": "Saw",
+   "34": "SawBase",
+   "28": "Icon"
+  }
+ },
+ "items/exp_contact": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "23": "items_exp_contact_23.png"
+  },
+  "referenced": [
+   23,
+   25
+  ],
+  "title": "Contact Grenade",
+  "kind": "tool",
+  "roles": {
+   "23": "Object"
+  }
+ },
+ "items/exp_ration": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "17": "items_exp_ration_17.png"
+  },
+  "referenced": [
+   17
+  ],
+  "title": "Field Ration",
+  "kind": "tool",
+  "roles": {
+   "17": "Sprite"
+  }
+ },
+ "items/exp_firebottle": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "20": "items_exp_firebottle_20.png"
+  },
+  "referenced": [
+   20,
+   25
+  ],
+  "title": "Firebottle",
+  "kind": "tool",
+  "roles": {
+   "20": "Object"
+  }
+ },
+ "items/exp_napalmjar": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "13": "items_exp_napalmjar_13.png"
+  },
+  "referenced": [
+   13,
+   25
+  ],
+  "title": "Napalm Jar",
+  "kind": "tool",
+  "roles": {
+   "13": "Object"
+  }
+ },
+ "items/exp_tripwire": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "3": "items_exp_tripwire_3.png"
+  },
+  "referenced": [
+   3,
+   24
+  ],
+  "title": "Tripwire Mine",
+  "kind": "tool",
+  "roles": {
+   "3": "Sprite"
+  }
+ },
+ "items/exp_wristpad": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "10": "items_exp_wristpad_10.png"
+  },
+  "referenced": [
+   10
+  ],
+  "title": "Tactical Wristpad",
+  "kind": "tool",
+  "roles": {
+   "10": "Icon"
+  }
+ },
+ "items/exp_spikestrip": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "4": "items_exp_spikestrip_4.png"
+  },
+  "referenced": [
+   4
+  ],
+  "title": "Spike Strip",
+  "kind": "tool",
+  "roles": {
+   "4": "Sprite"
+  }
+ },
+ "items/exp_clusterfrag": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "6": "items_exp_clusterfrag_6.png"
+  },
+  "referenced": [
+   6,
+   25
+  ],
+  "title": "Cluster Frag",
+  "kind": "tool",
+  "roles": {
+   "6": "Object"
+  }
+ },
+ "items/exp_thermite": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "20": "items_exp_thermite_20.png"
+  },
+  "referenced": [
+   20,
+   25
+  ],
+  "title": "Thermite Canister",
+  "kind": "tool",
+  "roles": {
+   "20": "Object"
+  }
+ },
+ "items/exp_breachermine": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "31": "items_exp_breachermine_31.png"
+  },
+  "referenced": [
+   31
+  ],
+  "title": "Breacher Mine",
+  "kind": "tool",
+  "roles": {
+   "31": "Sprite"
+  }
+ }
+}

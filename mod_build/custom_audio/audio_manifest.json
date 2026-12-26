@@ -1,0 +1,202 @@
+{
+  "viper": {
+    "file": "viper.resource",
+    "size": 10660,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.24,
+    "fmod_ms": 240
+  },
+  "riot": {
+    "file": "riot.resource",
+    "size": 21236,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.48,
+    "fmod_ms": 480
+  },
+  "vulcan": {
+    "file": "vulcan.resource",
+    "size": 11540,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.26,
+    "fmod_ms": 260
+  },
+  "helios": {
+    "file": "helios.resource",
+    "size": 18596,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.42,
+    "fmod_ms": 420
+  },
+  "spectre": {
+    "file": "spectre.resource",
+    "size": 7124,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.16,
+    "fmod_ms": 160
+  },
+  "wraith": {
+    "file": "wraith.resource",
+    "size": 8020,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.18,
+    "fmod_ms": 180
+  },
+  "titan": {
+    "file": "titan.resource",
+    "size": 27412,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.62,
+    "fmod_ms": 620
+  },
+  "phantom": {
+    "file": "phantom.resource",
+    "size": 12420,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.28,
+    "fmod_ms": 280
+  },
+  "nova": {
+    "file": "nova.resource",
+    "size": 15076,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.34,
+    "fmod_ms": 340
+  },
+  "hyperion": {
+    "file": "hyperion.resource",
+    "size": 12420,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.28,
+    "fmod_ms": 280
+  },
+  "revolver": {
+    "file": "revolver.resource",
+    "size": 15956,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.36,
+    "fmod_ms": 360
+  },
+  "pistol": {
+    "file": "pistol.resource",
+    "size": 7572,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.17,
+    "fmod_ms": 169
+  },
+  "smg": {
+    "file": "smg.resource",
+    "size": 6244,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.14,
+    "fmod_ms": 140
+  },
+  "carbine": {
+    "file": "carbine.resource",
+    "size": 9780,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.22,
+    "fmod_ms": 220
+  },
+  "battlerifle": {
+    "file": "battlerifle.resource",
+    "size": 13300,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.3,
+    "fmod_ms": 300
+  },
+  "ww2rifle": {
+    "file": "ww2rifle.resource",
+    "size": 17716,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.4,
+    "fmod_ms": 400
+  },
+  "pump": {
+    "file": "pump.resource",
+    "size": 16836,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.38,
+    "fmod_ms": 380
+  },
+  "doublebarrel": {
+    "file": "doublebarrel.resource",
+    "size": 19476,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.44,
+    "fmod_ms": 440
+  },
+  "lmg": {
+    "file": "lmg.resource",
+    "size": 10660,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.24,
+    "fmod_ms": 240
+  },
+  "minigun": {
+    "file": "minigun.resource",
+    "size": 6692,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.15,
+    "fmod_ms": 149
+  },
+  "heavy50": {
+    "file": "heavy50.resource",
+    "size": 21236,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.48,
+    "fmod_ms": 480
+  },
+  "sniper": {
+    "file": "sniper.resource",
+    "size": 18596,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.42,
+    "fmod_ms": 420
+  },
+  "launcher": {
+    "file": "launcher.resource",
+    "size": 17716,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.4,
+    "fmod_ms": 400
+  },
+  "rocket": {
+    "file": "rocket.resource",
+    "size": 23012,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.52,
+    "fmod_ms": 520
+  },
+  "flamer": {
+    "file": "flamer.resource",
+    "size": 15076,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.34,
+    "fmod_ms": 340
+  }
+}

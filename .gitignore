@@ -1,0 +1,61 @@
+# Binaries, packages, signing keys
+*.apk
+*.apkm
+*.so
+*.zip
+*.pkl
+*.keystore
+*.jks
+*.jar
+*.dex
+*.class
+*.o
+*.resource
+
+# Game assets & build intermediates
+mod_build/orig/
+mod_build/custom_assets/
+mod_build/tools/
+mod_build/menu/base_dec/
+mod_build/menu/standalone_dec/
+mod_build/menu/classes/
+mod_build/menu/dex/
+mod_build/menu/native/libmodtac.so
+mod_build/menu/*.apk
+mod_build/menu_work/
+mod_build/out_static/
+mod_build/work/
+mod_build/build_log.txt
+mod_out/*
+!mod_out/README.md
+Install_APK/
+
+# Reverse-engineering dumps & scratch
+analysis/Il2CppDumper/
+analysis/il2cppdumper_src/
+analysis/arm64/
+analysis/asm/
+analysis/asm2/
+analysis/asm3/
+analysis/asm4/
+analysis/assets43/
+analysis/meta/
+analysis/orig_sprites/
+analysis/x/
+analysis/game_classes_summary.txt
+analysis/ac_classes_dump.txt
+analysis/patch_audit.txt
+analysis/sel1.txt
+analysis/capabilities_dump.txt
+analysis/exp_sprite_meta.json
+
+# Internal workspace notes
+AGENT_PROMPT.md
+RULES.md
+CHECKLIST.md
+
+# OS / Python
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
