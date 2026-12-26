@@ -199,6 +199,25 @@ def build_java_and_base():
 
 
 CUSTOM_DATA_DIR = os.path.join(BUILD, "custom_assets", "assets", "bin", "Data")
+INTRO_ASSETS_DIR = os.path.join(ROOT, "intro", "assets")
+
+
+def load_intro_assets():
+    """Load Re-TACCED cinematic intro audio (.wav stored uncompressed) and pixel-art sprites."""
+    additions = {}
+    if not os.path.isdir(INTRO_ASSETS_DIR):
+        print("  (no intro/assets directory; skipping intro assets)")
+        return additions
+    for fn in sorted(os.listdir(INTRO_ASSETS_DIR)):
+        fp = os.path.join(INTRO_ASSETS_DIR, fn)
+        if not os.path.isfile(fp):
+            continue
+        zip_name = f"assets/intro/{fn}"
+        data = open(fp, "rb").read()
+        ctype = zipfile.ZIP_STORED if fn.endswith((".wav", ".ogg", ".mp3")) else zipfile.ZIP_DEFLATED
+        additions[zip_name] = (data, ctype)
+        print(f"  + add intro asset:      {zip_name} ({len(data)} bytes, {'stored' if ctype == 0 else 'deflated'})")
+    return additions
 
 
 def load_custom_assets():
@@ -241,8 +260,10 @@ def main():
         if not os.path.exists(p):
             raise SystemExit(f"missing build input: {p}")
 
-    print("=== 0c. load custom item assets (Tactical Arsenal Pack) ===")
+    print("=== 0c. load custom item assets (Tactical Arsenal Pack) + Re-TACCED intro ===")
     custom_repl, custom_add = load_custom_assets()
+    intro_add = load_intro_assets()
+    custom_add.update(intro_add)
 
     print("=== 1. repack base with classes3.dex + custom items ===")
     with open(dex_path, "rb") as f:

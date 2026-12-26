@@ -95,6 +95,22 @@
     "length_sec": 0.17,
     "fmod_ms": 169
   },
+  "pistol_45": {
+    "file": "pistol_45.resource",
+    "size": 9780,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.22,
+    "fmod_ms": 220
+  },
+  "magnum": {
+    "file": "magnum.resource",
+    "size": 18596,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.42,
+    "fmod_ms": 420
+  },
   "smg": {
     "file": "smg.resource",
     "size": 6244,
@@ -102,6 +118,22 @@
     "channels": 1,
     "length_sec": 0.14,
     "fmod_ms": 140
+  },
+  "smg_fast": {
+    "file": "smg_fast.resource",
+    "size": 5364,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.12,
+    "fmod_ms": 120
+  },
+  "smg_sub": {
+    "file": "smg_sub.resource",
+    "size": 8020,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.18,
+    "fmod_ms": 180
   },
   "carbine": {
     "file": "carbine.resource",
@@ -198,5 +230,301 @@
     "channels": 1,
     "length_sec": 0.34,
     "fmod_ms": 340
+  },
+  "bow_light": {
+    "file": "bow_light.resource",
+    "size": 10660,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.24,
+    "fmod_ms": 240
+  },
+  "bow_med": {
+    "file": "bow_med.resource",
+    "size": 12420,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.28,
+    "fmod_ms": 280
+  },
+  "bow_heavy": {
+    "file": "bow_heavy.resource",
+    "size": 15076,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.34,
+    "fmod_ms": 340
+  },
+  "mag_click": {
+    "file": "mag_click.resource",
+    "size": 7124,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.16,
+    "fmod_ms": 160
+  },
+  "melee_slash": {
+    "file": "melee_slash.resource",
+    "size": 8900,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.2,
+    "fmod_ms": 200
+  },
+  "melee_chop": {
+    "file": "melee_chop.resource",
+    "size": 11540,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.26,
+    "fmod_ms": 260
+  },
+  "melee_blunt": {
+    "file": "melee_blunt.resource",
+    "size": 10660,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.24,
+    "fmod_ms": 240
+  },
+  "melee_metal": {
+    "file": "melee_metal.resource",
+    "size": 13300,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.3,
+    "fmod_ms": 300
+  },
+  "melee_shear": {
+    "file": "melee_shear.resource",
+    "size": 7124,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.16,
+    "fmod_ms": 160
+  },
+  "melee_saw": {
+    "file": "melee_saw.resource",
+    "size": 20356,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.46,
+    "fmod_ms": 460
+  },
+  "melee_energy": {
+    "file": "melee_energy.resource",
+    "size": 12420,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.28,
+    "fmod_ms": 280
+  },
+  "melee_pickup": {
+    "file": "melee_pickup.resource",
+    "size": 6244,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.14,
+    "fmod_ms": 140
+  },
+  "step_light": {
+    "file": "step_light.resource",
+    "size": 4484,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.1,
+    "fmod_ms": 100
+  },
+  "step_tac": {
+    "file": "step_tac.resource",
+    "size": 5812,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.13,
+    "fmod_ms": 129
+  },
+  "step_heavy": {
+    "file": "step_heavy.resource",
+    "size": 8020,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.18,
+    "fmod_ms": 180
+  },
+  "tool_blast": {
+    "file": "tool_blast.resource",
+    "size": 28740,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.65,
+    "fmod_ms": 649
+  },
+  "tool_stun": {
+    "file": "tool_stun.resource",
+    "size": 21236,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.48,
+    "fmod_ms": 480
+  },
+  "tool_flame": {
+    "file": "tool_flame.resource",
+    "size": 20356,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.46,
+    "fmod_ms": 460
+  },
+  "tool_metal": {
+    "file": "tool_metal.resource",
+    "size": 9780,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.22,
+    "fmod_ms": 220
+  },
+  "tool_saw": {
+    "file": "tool_saw.resource",
+    "size": 18596,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.42,
+    "fmod_ms": 420
+  },
+  "tool_strike": {
+    "file": "tool_strike.resource",
+    "size": 31828,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.72,
+    "fmod_ms": 720
+  },
+  "tool_beep": {
+    "file": "tool_beep.resource",
+    "size": 10660,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.24,
+    "fmod_ms": 240
+  },
+  "tool_pop": {
+    "file": "tool_pop.resource",
+    "size": 7124,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.16,
+    "fmod_ms": 160
+  },
+  "pet_dog": {
+    "file": "pet_dog.resource",
+    "size": 10660,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.24,
+    "fmod_ms": 240
+  },
+  "pet_chick": {
+    "file": "pet_chick.resource",
+    "size": 8900,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.2,
+    "fmod_ms": 200
+  },
+  "pet_tiger": {
+    "file": "pet_tiger.resource",
+    "size": 18596,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.42,
+    "fmod_ms": 420
+  },
+  "pet_drone": {
+    "file": "pet_drone.resource",
+    "size": 8900,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.2,
+    "fmod_ms": 200
+  },
+  "pet_cat": {
+    "file": "pet_cat.resource",
+    "size": 11540,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.26,
+    "fmod_ms": 260
+  },
+  "pet_penny": {
+    "file": "pet_penny.resource",
+    "size": 15076,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.34,
+    "fmod_ms": 340
+  },
+  "pet_mortar": {
+    "file": "pet_mortar.resource",
+    "size": 21236,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.48,
+    "fmod_ms": 480
+  },
+  "pet_bear": {
+    "file": "pet_bear.resource",
+    "size": 22132,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.5,
+    "fmod_ms": 500
+  },
+  "zmb_groan": {
+    "file": "zmb_groan.resource",
+    "size": 19476,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.44,
+    "fmod_ms": 440
+  },
+  "zmb_spit": {
+    "file": "zmb_spit.resource",
+    "size": 13300,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.3,
+    "fmod_ms": 300
+  },
+  "zmb_rush": {
+    "file": "zmb_rush.resource",
+    "size": 14180,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.32,
+    "fmod_ms": 320
+  },
+  "zmb_heavy": {
+    "file": "zmb_heavy.resource",
+    "size": 23892,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.54,
+    "fmod_ms": 540
+  },
+  "zmb_dog": {
+    "file": "zmb_dog.resource",
+    "size": 11540,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.26,
+    "fmod_ms": 260
+  },
+  "zmb_armor": {
+    "file": "zmb_armor.resource",
+    "size": 9780,
+    "sr": 22050,
+    "channels": 1,
+    "length_sec": 0.22,
+    "fmod_ms": 220
   }
 }

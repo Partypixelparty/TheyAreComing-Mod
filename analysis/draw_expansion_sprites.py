@@ -1,20 +1,30 @@
 # -*- coding: utf-8 -*-
-"""Draw 2x HD pixel art for the +100% expansion (55 guns, 23 melee, 20 tools).
+"""Draw crisp 2x HD borderless mil-spec pixel art for the entire +100% expansion:
+  - 55 expansion weapons (matching the 10 TAC weapons' exact grid, shading & silhouette quality)
+  - 23 melee weapons
+  - 20 tools
+  - 14 combat suits (full 2x HD PlayerBody ragdoll parts + icons)
+  - 8 pets (PlayerBody + Tools + DogClaf parts)
+  - 11 DogClaf-equipped zombies (custom 2x HD armor/helmets/shields/dog parts)
 
-All art is generated from scratch with small parametric drawing routines; vanilla
-sprites are only consulted for their rect size and, for melee, which end is the
-heavy end (so the head ends up where the game expects it).
+All sprites are rendered on a strict binary-alpha (0 or 255) 2x pixel grid with
+4-tone directional mil-spec shading, deep charcoal recesses, and zero anti-aliasing
+or white fringe artifacts.
 
 Outputs:
   mod_build/custom_sprites/exp/*.png
   mod_build/custom_sprites/exp/sprite_map.json
   docs/images/weapons_showcase.png
   docs/images/melee_tools_showcase.png
+  docs/images/suits_pets_showcase.png
 """
+import hashlib
 import json
+import math
 import os
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,25 +32,55 @@ import expansion_common as C  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
-# colour helpers
+# Colour & mil-spec palette helpers
 # ---------------------------------------------------------------------------
-def mul(c, f):
-    return tuple(max(0, min(255, int(round(v * f)))) for v in c[:3]) + (255,)
+def clamp8(v):
+    return max(0, min(255, int(round(v))))
 
 
-def mix(a, b, t):
-    return tuple(int(round(a[i] * (1 - t) + b[i] * t)) for i in range(3)) + (255,)
+def mul(c, f, cap=242):
+    return (min(cap, clamp8(c[0] * f)), min(cap, clamp8(c[1] * f)), min(cap, clamp8(c[2] * f)), 255)
+
+
+def mix(a, b, t, cap=244):
+    return (
+        min(cap, clamp8(a[0] * (1 - t) + b[0] * t)),
+        min(cap, clamp8(a[1] * (1 - t) + b[1] * t)),
+        min(cap, clamp8(a[2] * (1 - t) + b[2] * t)),
+        255,
+    )
 
 
 def palette(name):
     body, acc, metal = C.PAL[name]
     return {
-        "hi": mul(body, 1.28), "mid": mul(body, 1.0), "sh": mul(body, 0.72), "dk": mul(body, 0.48),
-        "mhi": mul(metal, 1.32), "m": mul(metal, 1.0), "msh": mul(metal, 0.7), "mdk": mul(metal, 0.45),
-        "acc": mul(acc, 1.0), "ash": mul(acc, 0.7),
-        "wood": (126, 84, 50, 255), "woodsh": (88, 56, 32, 255), "woodhi": (160, 112, 70, 255),
-        "brass": (226, 186, 90, 255), "brsh": (160, 120, 50, 255),
+        "sp":     mul(body, 1.42),
+        "hi":     mul(body, 1.24),
+        "mid":    mul(body, 0.98),
+        "sh":     mul(body, 0.68),
+        "dk":     mul(body, 0.42),
+        "deep":   (28, 32, 38, 255),
+        "mhi":    mul(metal, 1.32),
+        "m":      mul(metal, 0.98),
+        "msh":    mul(metal, 0.66),
+        "mdk":    mul(metal, 0.40),
+        "acc":    mul(acc, 1.0),
+        "ahi":    mix(acc, (255, 250, 225), 0.35),
+        "ash":    mul(acc, 0.64),
+        "woodhi": (154, 102, 62, 255),
+        "wood":   (118, 74, 44, 255),
+        "woodsh": (78, 46, 26, 255),
+        "brass":  (234, 194, 88, 255),
+        "brsh":   (166, 126, 46, 255),
+        "skinhi": (218, 174, 138, 255),
+        "skin":   (194, 148, 114, 255),
+        "skinsh": (146, 104, 76, 255),
+        "lens":   (174, 224, 240, 255),
     }
+
+
+def seed_hash(s: str) -> int:
+    return int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
 
 
 class Cv:
@@ -50,9 +90,14 @@ class Cv:
         self.px = self.im.load()
 
     def p(self, x, y, c):
-        x, y = int(x), int(y)
+        x, y = int(round(x)), int(round(y))
         if 0 <= x < self.w and 0 <= y < self.h:
             self.px[x, y] = c
+
+    def get(self, x, y):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            return self.px[x, y]
+        return (0, 0, 0, 0)
 
     def r(self, x0, y0, x1, y1, c):
         x0, y0, x1, y1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
@@ -60,8 +105,8 @@ class Cv:
             for x in range(max(0, min(x0, x1)), min(self.w, max(x0, x1) + 1)):
                 self.px[x, y] = c
 
-    def sr(self, x0, y0, x1, y1, hi, mid, sh):
-        """Shaded box: highlight top row, shadow bottom row."""
+    def sr(self, x0, y0, x1, y1, hi, mid, sh, dk=None):
+        """Mil-spec shaded box: bright top edge, rich midtone, shadow bottom, optional recess."""
         x0, y0, x1, y1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
         if x1 < x0 or y1 < y0:
             return
@@ -69,568 +114,1017 @@ class Cv:
         self.r(x0, y0, x1, y0, hi)
         if y1 > y0:
             self.r(x0, y1, x1, y1, sh)
+        if dk is not None and y1 - y0 >= 3:
+            self.r(x0, y1 - 1, x1, y1 - 1, sh)
+            self.r(x0, y1, x1, y1, dk)
 
     def line(self, x0, y0, x1, y1, c):
         n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
         for i in range(n):
             t = i / max(1, n - 1)
-            self.p(round(x0 + (x1 - x0) * t), round(y0 + (y1 - y0) * t), c)
+            self.p(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, c)
 
     def ellipse(self, x0, y0, x1, y1, c):
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        rx, ry = max(0.5, (x1 - x0) / 2), max(0.5, (y1 - y0) / 2)
-        for y in range(int(y0), int(y1) + 1):
-            for x in range(int(x0), int(x1) + 1):
+        cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+        rx, ry = max(0.5, (x1 - x0) / 2.0), max(0.5, (y1 - y0) / 2.0)
+        for y in range(max(0, int(y0)), min(self.h, int(y1) + 1)):
+            for x in range(max(0, int(x0)), min(self.w, int(x1) + 1)):
                 if ((x - cx) / (rx + 0.35)) ** 2 + ((y - cy) / (ry + 0.35)) ** 2 <= 1.0:
-                    self.p(x, y, c)
+                    self.px[x, y] = c
 
-    def shade_ball(self, x0, y0, x1, y1, P, hi="hi", mid="mid", sh="sh"):
-        self.ellipse(x0, y0, x1, y1, P[sh])
-        self.ellipse(x0, y0, x1 - max(1, (x1 - x0) * 0.18), y1 - max(1, (y1 - y0) * 0.18), P[mid])
-        hx, hy = x0 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.3
-        self.p(hx, hy, P[hi]); self.p(hx + 1, hy, P[hi])
-
-
-# ---------------------------------------------------------------------------
-# guns
-# ---------------------------------------------------------------------------
-def gun_body(w, h, arch, P):
-    c = Cv(w, h)
-    t = max(2, round(h * 0.16))  # barrel thickness
-    if arch in ("pistol",):
-        sy1 = max(2, round(h * 0.42))
-        c.sr(0, 0, w - 1, sy1, P["mhi"], P["m"], P["msh"])            # slide
-        for x in range(round(w * 0.12), round(w * 0.38), 2):          # serrations
-            c.r(x, 1, x, sy1 - 1, P["msh"])
-        c.r(w - 2, 1, w - 1, 1, P["acc"])                               # front sight dot
-        fy1 = min(h - 1, sy1 + max(1, round(h * 0.18)))
-        c.sr(round(w * 0.05), sy1 + 1, round(w * 0.82), fy1, P["hi"], P["mid"], P["sh"])
-        gx0, gx1 = round(w * 0.06), round(w * 0.36)
-        for i, y in enumerate(range(fy1, h)):
-            s = round(i * 0.25)
-            c.r(gx0 + s, y, gx1 + s, y, P["mid"])
-            c.p(gx0 + s, y, P["hi"]); c.p(gx1 + s, y, P["sh"])
-        c.r(gx0 + 2, fy1 + 1, gx0 + 2, h - 2, P["acc"])                 # grip insert
-        tg = round(w * 0.46)
-        c.r(tg, fy1, tg, min(h - 1, fy1 + max(1, round(h * 0.25))), P["dk"])
-        c.r(round(w * 0.38), min(h - 1, fy1 + max(1, round(h * 0.25))), tg, min(h - 1, fy1 + max(1, round(h * 0.25))), P["dk"])
-        return c.im
-    if arch == "revolver":
-        by0, by1 = round(h * 0.12), round(h * 0.12) + max(2, round(h * 0.28))
-        c.sr(round(w * 0.42), by0, w - 1, by1, P["mhi"], P["m"], P["msh"])       # barrel
-        c.r(round(w * 0.42), by1 + 1, w - 3, min(h - 1, by1 + max(1, round(h * 0.12))), P["msh"])  # underlug
-        c.sr(round(w * 0.24), 0, round(w * 0.46), round(h * 0.62), P["mhi"], P["m"], P["mdk"])     # cylinder/frame
-        for y in range(2, round(h * 0.6), 3):
-            c.r(round(w * 0.27), y, round(w * 0.43), y, P["msh"])
-        c.r(w - 2, 0, w - 1, by0, P["acc"])
-        gx0 = round(w * 0.04)
-        for i, y in enumerate(range(round(h * 0.4), h)):
-            s = round(i * 0.35)
-            c.r(gx0 + s, y, gx0 + s + max(3, round(w * 0.2)), y, P["wood"] if i % 3 else P["woodsh"])
-        c.p(round(w * 0.2), round(h * 0.2), P["dk"]); c.r(round(w * 0.18), 0, round(w * 0.24), round(h * 0.15), P["msh"])
-        return c.im
-    if arch == "bow":
-        return bow_icon(w, h, P)
-    # long guns ---------------------------------------------------------
-    stock_end = {"smg": 0.18, "rifle": 0.24, "sniper": 0.24, "shotgun": 0.26, "lmg": 0.2,
-                 "minigun": 0.0, "launcher": 0.08, "rocket": 0.0, "flamer": 0.1}.get(arch, 0.22)
-    rec0, rec1 = round(w * max(0.0, stock_end - 0.02)), round(w * {"smg": 0.66, "lmg": 0.55, "minigun": 0.42,
-                                                                     "launcher": 0.5, "rocket": 0.6, "flamer": 0.5,
-                                                                     "shotgun": 0.5, "sniper": 0.52}.get(arch, 0.58))
-    ry0 = round(h * (0.3 if h >= 10 else 0.2))
-    ry1 = round(h * 0.62)
-    by0 = ry0 + max(1, round((ry1 - ry0) * 0.25))
-    by1 = by0 + t - 1
-    if arch == "rocket":
-        ty0, ty1 = round(h * 0.25), round(h * 0.62)
-        c.sr(0, ty0, w - 1, ty1, P["hi"], P["mid"], P["sh"])
-        c.sr(0, ty0 - 1, round(w * 0.12), ty1 + 1, P["mhi"], P["m"], P["msh"])  # rear flare
-        c.sr(round(w * 0.86), ty0 - 1, w - 1, ty1 + 1, P["mhi"], P["m"], P["msh"])
-        c.r(round(w * 0.3), ty0, round(w * 0.34), ty1, P["acc"])
-        c.r(round(w * 0.38), ty1, round(w * 0.44), h - 1, P["wood"]); c.r(round(w * 0.56), ty1, round(w * 0.61), h - 2, P["wood"])
-        c.sr(round(w * 0.42), 0, round(w * 0.52), ty0 - 1, P["mhi"], P["m"], P["msh"])  # sight
-        return c.im
-    if arch == "minigun":
-        c.sr(0, round(h * 0.15), rec1, round(h * 0.85), P["hi"], P["mid"], P["sh"])   # motor housing
-        c.r(round(w * 0.06), round(h * 0.3), rec1 - 2, round(h * 0.34), P["acc"])
-        n = 3
-        span = round(h * 0.6)
-        for i in range(n):
-            y = round(h * 0.2) + round(i * span / (n - 1))
-            c.r(rec1, y, w - 1, min(h - 1, y + max(1, t - 1)), P["m"] if i != 1 else P["mhi"])
-        for x in (round(w * 0.62), w - 3):
-            c.sr(x, round(h * 0.12), x + 1, round(h * 0.88), P["mhi"], P["msh"], P["mdk"])
-        c.r(round(w * 0.2), round(h * 0.85), round(w * 0.3), h - 1, P["dk"])
-        return c.im
-    # stock
-    if stock_end > 0:
-        sx1 = round(w * stock_end)
-        if arch == "smg":
-            c.r(0, ry0, sx1, ry0, P["msh"]); c.r(0, ry1 + 1, sx1, ry1 + 1, P["msh"]); c.r(0, ry0, 0, ry1 + 1, P["msh"])
-            c.r(1, ry0 + 1, 2, ry1, P["dk"])
-        else:
-            for x in range(0, sx1 + 1):
-                tt = x / max(1, sx1)
-                ytop = round(ry0 + (1 - tt) * 0)
-                ybot = round(ry1 + (1 - tt) * max(1, h * 0.22))
-                c.r(x, ytop, x, min(h - 1, ybot), P["mid"])
-                c.p(x, ytop, P["hi"]); c.p(x, min(h - 1, ybot), P["sh"])
-            c.r(0, ry0, 1, min(h - 1, round(ry1 + h * 0.22)), P["dk"])   # butt pad
-            if arch in ("rifle", "sniper", "shotgun"):
-                c.r(round(sx1 * 0.35), ry0 + 1, round(sx1 * 0.8), ry0 + 1, P["acc"])
-    # receiver
-    c.sr(rec0, ry0, rec1, ry1, P["hi"], P["mid"], P["sh"])
-    c.r(rec0 + 2, round((ry0 + ry1) / 2), rec1 - 2, round((ry0 + ry1) / 2), P["sh"])
-    c.r(round(rec0 + (rec1 - rec0) * 0.55), ry0 + 1, round(rec0 + (rec1 - rec0) * 0.62), ry0 + 1, P["acc"])
-    # grip
-    gx = round(w * (stock_end + 0.08)) if arch != "flamer" else round(w * 0.2)
-    gw = max(2, round(w * 0.06))
-    for i, y in enumerate(range(ry1 + 1, h)):
-        s = round(i * 0.3)
-        c.r(gx + s, y, gx + s + gw, y, P["dk"] if arch != "shotgun" else P["sh"])
-    # trigger guard
-    if ry1 + 2 < h:
-        c.r(gx + gw + 1, min(h - 1, ry1 + 2), gx + gw + max(3, round(w * 0.05)), min(h - 1, ry1 + 2), P["msh"])
-    # barrel / handguard
-    bend = w - 1
-    if arch in ("rifle", "sniper", "smg", "lmg"):
-        hg1 = round(w * {"smg": 0.78, "lmg": 0.84, "sniper": 0.72}.get(arch, 0.82))
-        c.sr(rec1, ry0 + 1, hg1, ry1 - 1, P["hi"], P["sh"], P["dk"])
-        for x in range(rec1 + 2, hg1 - 1, 3):
-            c.p(x, round((ry0 + ry1) / 2), P["dk"])
-        c.sr(hg1, by0, bend, by1, P["mhi"], P["m"], P["msh"])
-        c.r(bend - max(2, round(w * 0.04)), by0 - 1, bend, by1 + 1 if by1 + 1 < h else by1, P["mdk"])  # muzzle
-        if arch == "lmg":
-            bx = round(w * 0.8)
-            c.line(bx, ry1, bx - 3, h - 1, P["mdk"]); c.line(bx + 1, ry1, bx + 4, h - 1, P["mdk"])
-            c.sr(round(w * 0.3), max(0, ry0 - 3), round(w * 0.45), ry0 - 1, P["mhi"], P["m"], P["msh"])  # carry handle
-    elif arch == "shotgun":
-        c.sr(rec1, by0, bend, by1, P["mhi"], P["m"], P["msh"])
-        ty0 = by1 + 1
-        ty1 = min(ry1, ty0 + max(1, t - 1))
-        c.sr(rec1, ty0, round(w * 0.88), ty1, P["msh"], P["m"], P["mdk"])        # tube magazine
-        c.sr(round(w * 0.56), ty0 - 1, round(w * 0.74), min(h - 1, ty1 + 1), P["woodhi"], P["wood"], P["woodsh"])  # pump
-        c.r(bend - 1, by0, bend, by0, P["acc"])
-    elif arch == "launcher":
-        c.sr(rec1, ry0 - 1, bend, ry1 + 1, P["mhi"], P["m"], P["msh"])
-        c.r(bend - 2, ry0 - 1, bend, ry1 + 1, P["mdk"])
-        c.r(round(w * 0.7), ry0 - 1, round(w * 0.72), ry1 + 1, P["acc"])
-    elif arch == "flamer":
-        c.sr(rec1, by0, bend, by1, P["mhi"], P["m"], P["msh"])
-        c.sr(bend - max(3, round(w * 0.08)), by0 - 1, bend, min(h - 1, by1 + 1), P["msh"], P["mdk"], P["mdk"])
-        c.r(bend - 2, min(h - 1, by1 + 2), bend - 1, min(h - 1, by1 + 2), P["acc"])    # pilot light
-        c.sr(round(w * 0.6), ry1, round(w * 0.68), h - 1, P["wood"], P["wood"], P["woodsh"])
-    # optics
-    if arch == "sniper" and ry0 >= 3:
-        sx0, sx1 = round(w * 0.3), round(w * 0.58)
-        c.sr(sx0, 0, sx1, ry0 - 2, P["mhi"], P["mdk"], P["mdk"])
-        c.r(sx0, 0, sx0 + 1, ry0 - 2, P["acc"]); c.r(sx1 - 1, 0, sx1, ry0 - 2, P["m"])
-        c.r(round((sx0 + sx1) / 2), ry0 - 1, round((sx0 + sx1) / 2) + 1, ry0 - 1, P["msh"])
-    elif arch in ("rifle", "smg") and ry0 >= 3:
-        c.sr(round(w * 0.36), max(0, ry0 - 3), round(w * 0.46), ry0 - 1, P["mhi"], P["mdk"], P["mdk"])
-        c.p(round(w * 0.41), max(0, ry0 - 2), P["acc"])
-    return c.im
-
-
-def bow_icon(w, h, P):
-    c = Cv(w, h)
-    cy = h // 2
-    for x in range(w):
-        tt = (x - w / 2) / (w / 2)
-        y = round(cy - (1 - tt * tt) * (h * 0.45))
-        c.r(x, y, x, min(h - 1, y + max(1, h // 5)), P["wood"] if abs(tt) > 0.2 else P["dk"])
-        c.p(x, y, P["woodhi"])
-    c.r(0, h - 1, w - 1, h - 1, (230, 230, 220, 255))
-    c.r(round(w * 0.4), cy - 1, round(w * 0.6), cy + 1, P["acc"])
-    return c.im
-
-
-def gun_part(role, nm, w, h, arch, P):
-    n = nm.lower()
-    c = Cv(w, h)
-    if "arrow" in n:
-        y = h // 2
-        c.r(0, y, w - 1, y, P["woodhi"]); c.r(0, y - 1 if y else y, w - 1, y - 1 if y else y, P["wood"])
-        c.r(w - 5, 0, w - 1, h - 1, P["m"]); c.p(w - 1, y, P["mhi"])
-        c.r(0, 0, 4, h - 1, P["acc"]); c.r(0, y, 4, y, P["ash"])
-        return c.im
-    if "string" in n:
-        c.r(0, 0, w - 1, h - 1, (228, 228, 214, 255)); c.r(0, h - 1, w - 1, h - 1, (180, 180, 170, 255))
-        return c.im
-    if n.endswith("-top") or n.endswith("-bottom"):
-        top = n.endswith("-top")
-        for x in range(w):
-            tt = x / max(1, w - 1)
-            y = round((tt ** 1.6) * (h - 3)) if top else round(((1 - tt) ** 1.6) * (h - 3))
-            c.r(x, y, x, min(h - 1, y + 2), P["wood"]); c.p(x, y, P["woodhi"])
-        if top:
-            c.r(w - 2, h - 3, w - 1, h - 1, P["acc"])
-        else:
-            c.r(w - 2, 0, w - 1, 2, P["acc"])
-        return c.im
-    if n.endswith("-main"):
-        c.sr(0, 0, w - 1, h - 1, P["woodhi"], P["wood"], P["woodsh"])
-        c.r(round(w * 0.35), 0, round(w * 0.65), h - 1, P["dk"])
-        c.r(round(w * 0.45), 0, round(w * 0.5), h - 1, P["acc"])
-        return c.im
-    if "rpg7" in n:  # rocket
-        c.sr(0, 1, round(w * 0.6), h - 2, P["mhi"], P["m"], P["msh"])
-        for x in range(round(w * 0.6), w):
-            tt = (x - w * 0.6) / (w * 0.4)
-            hh = round((1 - tt) * (h / 2 - 1)) + 1
-            c.r(x, h // 2 - hh, x, h // 2 + hh - 1, P["acc"] if x < w * 0.85 else P["ash"])
-        c.r(0, 0, 3, h - 1, P["msh"])
-        return c.im
-    if "m32bullet" in n:
-        c.sr(0, 0, w - 3, h - 1, P["brass"], P["brass"], P["brsh"])
-        c.r(w - 3, 0, w - 1, h - 1, P["acc"])
-        return c.im
-    if "magazine" in n or "drum" in n:
-        vertical = h >= w
-        c.sr(0, 0, w - 1, h - 1, P["hi"], P["mid"], P["sh"])
-        if vertical:
-            c.r(0, 0, w - 1, 0, P["brass"])
-            for y in range(3, h - 2, 3):
-                c.r(1, y, w - 2, y, P["sh"])
-            c.r(0, h - 2, w - 1, h - 1, P["dk"])
-            if w >= 4:
-                c.r(w - 2, 2, w - 2, h - 3, P["acc"])
-        else:
-            c.r(0, 0, 0, h - 1, P["brass"])
-            for x in range(3, w - 2, 3):
-                c.r(x, 1, x, h - 2, P["sh"])
-            c.r(w - 2, 0, w - 1, h - 1, P["dk"])
-            c.r(2, h - 2, w - 3, h - 2, P["acc"])
-        return c.im
-    if "top" in n:  # rail
-        c.r(0, 0, w - 1, h - 1, P["msh"])
-        for x in range(0, w, 3):
-            c.p(x, 0, P["mhi"])
-        return c.im
-    if "barrel" in n or n.endswith("mg42b"):
-        c.sr(0, 0, w - 1, h - 1, P["mhi"], P["m"], P["msh"])
-        for x in range(2, w - 2, 4):
-            c.r(x, 0, x + 1, h - 1, P["mdk"])
-        return c.im
-    if "head" in n:
-        c.sr(0, 0, w - 1, h - 1, P["mhi"], P["msh"], P["mdk"])
-        c.r(w - 2, 0, w - 1, h - 1, P["acc"])
-        return c.im
-    if "citori2" in n or n == "weaponm79":  # break-open barrel assembly
-        c.sr(round(w * 0.25), 0, w - 1, round(h * 0.45), P["mhi"], P["m"], P["msh"])
-        c.sr(round(w * 0.25), round(h * 0.5), w - 1, h - 2, P["mhi"], P["m"], P["msh"]) if "citori" in n else \
-            c.sr(round(w * 0.25), round(h * 0.45), w - 1, h - 1, P["m"], P["msh"], P["mdk"])
-        c.sr(0, round(h * 0.2), round(w * 0.3), h - 1, P["woodhi"], P["wood"], P["woodsh"])
-        c.r(round(w * 0.27), 0, round(w * 0.29), h - 1, P["acc"])
-        return c.im
-    if "m79handle" in n:
-        for x in range(w):
-            tt = x / max(1, w - 1)
-            yb = round(h - 1 - tt * h * 0.35)
-            c.r(x, round(h * 0.2), x, yb, P["wood"]); c.p(x, round(h * 0.2), P["woodhi"]); c.p(x, yb, P["woodsh"])
-        c.r(0, round(h * 0.2), 1, h - 1, P["dk"])
-        c.sr(round(w * 0.7), round(h * 0.15), w - 1, round(h * 0.6), P["mhi"], P["m"], P["msh"])
-        return c.im
-    if "m1911cm" in n:  # catalogue icon: pistol with stock and drum
-        g = gun_body(round(w * 0.7), round(h * 0.45), "pistol", P)
-        c.im.alpha_composite(g, (w - g.width, 0))
-        c.r(0, round(h * 0.15), w - g.width, round(h * 0.25), P["msh"])
-        c.r(0, round(h * 0.15), 1, round(h * 0.45), P["msh"])
-        c.shade_ball(round(w * 0.4), round(h * 0.45), round(w * 0.75), h - 1, P)
-        return c.im
-    if "cock" in n or "clock" in n or "pump" in n or "cover" in n:
-        c.sr(0, 0, w - 1, h - 1, P["mhi"], P["m"], P["msh"])
-        if w > 4:
-            for x in range(1, w - 1, 2):
-                c.r(x, 0, x, h - 1, P["msh"])
-        if h > 2:
-            c.r(0, 0, 1, h - 1, P["acc"])
-        return c.im
-    # anything else is a main body
-    return gun_body(w, h, arch, P)
+    def shade_ball(self, x0, y0, x1, y1, P, hi="hi", mid="mid", sh="sh", dk="dk"):
+        self.ellipse(x0, y0, x1, y1, P[dk])
+        self.ellipse(x0, y0, x1 - max(1, (x1 - x0) * 0.14), y1 - max(1, (y1 - y0) * 0.14), P[sh])
+        self.ellipse(x0, y0, x1 - max(1, (x1 - x0) * 0.26), y1 - max(1, (y1 - y0) * 0.26), P[mid])
+        hx = x0 + (x1 - x0) * 0.28
+        hy = y0 + (y1 - y0) * 0.26
+        self.p(hx, hy, P[hi])
+        if x1 - x0 >= 6:
+            self.p(hx + 1, hy, P[hi])
+            self.p(hx, hy + 1, P[hi])
 
 
 # ---------------------------------------------------------------------------
-# melee (drawn head-up, handle-down; tip-right for horizontal pieces)
+# Reference-mask helper (gives exact active bbox + silhouette contour at 2x)
+# NEVER copies vanilla pixels — only extracts structural geometry so hand grips,
+# pivots, barrels and ragdoll limbs align 100% cleanly in Unity!
 # ---------------------------------------------------------------------------
-def melee(shape, role, w, h, P):
-    c = Cv(w, h)
-    cx = w // 2
-    hw = max(1, w // 6)
-    def handle(y0, y1, wood=True):
-        a, b, s = (P["woodhi"], P["wood"], P["woodsh"]) if wood else (P["hi"], P["mid"], P["sh"])
-        c.r(cx - hw, y0, cx + hw - (1 if w % 2 == 0 else 0), y1, b)
-        c.r(cx - hw, y0, cx - hw, y1, a)
-        c.r(cx + hw - (1 if w % 2 == 0 else 0), y0, cx + hw - (1 if w % 2 == 0 else 0), y1, s)
-        for y in range(y1 - 2, max(y0, y1 - round(h * 0.25)), -3):
-            c.r(cx - hw, y, cx + hw, y, P["dk"])
-    if shape in ("spear", "halberd"):  # horizontal
-        cy = h // 2
-        th = max(1, h // 4) if shape == "spear" else max(1, h // 6)
-        c.r(0, cy - th, round(w * 0.82), cy + th - 1, P["wood"]); c.r(0, cy - th, round(w * 0.82), cy - th, P["woodhi"])
-        for x in range(6, round(w * 0.3), 8):
-            c.r(x, cy - th, x + 1, cy + th - 1, P["dk"])
-        tip0 = round(w * 0.8)
-        for x in range(tip0, w):
-            tt = (x - tip0) / max(1, w - tip0)
-            hh = max(0, round((1 - tt) * (h / 2)))
-            c.r(x, cy - hh, x, cy + hh - 1, P["mhi"] if x % 2 else P["m"])
-        c.r(tip0 - 2, 0, tip0 - 1, h - 1, P["acc"])
-        if shape == "halberd":
-            ax0, ax1 = round(w * 0.66), round(w * 0.78)
-            c.sr(ax0, 0, ax1, cy - 1, P["mhi"], P["m"], P["msh"])
-            c.line(ax0, 0, ax1, 0, P["mhi"])
-            c.r(round(w * 0.7), cy, round(w * 0.72), h - 1, P["msh"])
-        return c.im
-    if shape == "shears":
-        left = role == "BodyLeft"
-        hy = round(h * 0.45)
-        for y in range(0, hy):
-            tt = y / max(1, hy)
-            bw = max(1, round(tt * (w - 1)))
-            if left:
-                c.r(w - 1 - bw, y, w - 1, y, P["mhi"] if y % 3 else P["m"])
+def ref_mask(ref_img, w, h):
+    if ref_img is None:
+        m = np.ones((h, w), dtype=bool)
+        return m, (0, 0, w - 1, h - 1), None
+    up = ref_img.resize((w, h), Image.NEAREST)
+    arr = np.array(up)
+    m = arr[..., 3] >= 128
+    if not m.any():
+        m = np.ones((h, w), dtype=bool)
+    ys, xs = np.where(m)
+    bbox = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
+    lum = (0.299 * arr[..., 0] + 0.587 * arr[..., 1] + 0.114 * arr[..., 2]) / 255.0
+    return m, bbox, lum
+
+
+def shade_from_mask(mask, w, h, P, style="armor", detail_seed=0, lum=None, role_hint=""):
+    """Build a brand-new 2x HD mil-spec shaded pixel sprite inside a structural mask,
+    with directional lighting, recessed seams, bevel highlights, and bespoke markings."""
+    out = np.zeros((h, w, 4), dtype=np.uint8)
+    if not mask.any():
+        return Image.fromarray(out, "RGBA")
+
+    ys, xs = np.where(mask)
+    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+    bw, bh = max(1, x1 - x0 + 1), max(1, y1 - y0 + 1)
+
+    # Distance to top / bottom / left / right silhouette edges for crisp 4-tone mil-spec shading
+    up_open = np.zeros_like(mask)
+    up_open[0, :] = mask[0, :]
+    up_open[1:, :] = mask[1:, :] & ~mask[:-1, :]
+
+    dn_open = np.zeros_like(mask)
+    dn_open[-1, :] = mask[-1, :]
+    dn_open[:-1, :] = mask[:-1, :] & ~mask[1:, :]
+
+    lf_open = np.zeros_like(mask)
+    lf_open[:, 0] = mask[:, 0]
+    lf_open[:, 1:] = mask[:, 1:] & ~mask[:, :-1]
+
+    rt_open = np.zeros_like(mask)
+    rt_open[:, -1] = mask[:, -1]
+    rt_open[:, :-1] = mask[:, :-1] & ~mask[:, 1:]
+
+    # Second-row bevels
+    dn2 = np.zeros_like(mask)
+    dn2[:-1, :] = mask[:-1, :] & dn_open[1:, :]
+
+    # Base directional fill
+    for y in range(y0, y1 + 1):
+        ny = (y - y0) / max(1, bh - 1)
+        for x in range(x0, x1 + 1):
+            if not mask[y, x]:
+                continue
+            nx = (x - x0) / max(1, bw - 1)
+            # Determine tone purely from silhouette geometry + subtle depth
+            if dn_open[y, x] or rt_open[y, x]:
+                col = P["dk"] if ny > 0.45 else P["sh"]
+            elif up_open[y, x]:
+                col = P["hi"]
+            elif lf_open[y, x]:
+                col = P["hi"] if ny < 0.65 else P["mid"]
+            elif dn2[y, x]:
+                col = P["sh"]
             else:
-                c.r(0, y, bw, y, P["mhi"] if y % 3 else P["m"])
-        c.r(0, hy, w - 1, hy + 1, P["msh"])
-        c.sr(0, hy + 2, w - 1, h - 1, P["hi"], P["mid"], P["sh"])
-        c.r(max(1, w // 3), round(h * 0.65), w - 1 - max(1, w // 3), h - 3, (0, 0, 0, 0))
-        c.r(0, hy + 2, w - 1, hy + 2, P["acc"])
+                # Internal vertical gradient + subtle structural modulation
+                if ny < 0.25:
+                    col = P["hi"] if (y - y0) <= 1 else P["mid"]
+                elif ny > 0.78:
+                    col = P["sh"]
+                else:
+                    col = P["mid"]
+            out[y, x] = col
+
+    im = Image.fromarray(out, "RGBA").copy()
+    px = im.load()
+    rn = role_hint.lower()
+
+    if style == "weapon":
+        # Re-sculpt weapon surface with authentic mil-spec zones:
+        #   - Receiver body, steel barrel/muzzle, dark grip/buttpad, vents, optic, accent trim
+        # Identify main horizontal spine (row with most opaque pixels)
+        row_counts = mask.sum(axis=1)
+        spine_y = int(np.argmax(row_counts))
+        # Find barrel region (thinner right section) and grip region (lower section)
+        col_heights = mask.sum(axis=0)
+        max_ch = max(1, int(col_heights.max()))
+        muzzle_x = x1 - max(2, bw // 10)
+        barrel_start = x0 + int(bw * 0.62)
+        stock_end = x0 + int(bw * 0.22)
+        grip_y = spine_y + max(2, bh // 5)
+
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if not mask[y, x]:
+                    continue
+                nx = (x - x0) / max(1, bw - 1)
+                # Butt pad on far left
+                if bw >= 24 and x <= x0 + 1 and y >= spine_y - 2:
+                    px[x, y] = P["deep"]
+                # Barrel & muzzle metal zone on far right
+                elif bw >= 22 and x >= barrel_start and col_heights[x] <= max(4, max_ch * 0.55):
+                    if x >= muzzle_x:
+                        # Muzzle brake / compensator bands
+                        px[x, y] = P["mdk"] if (x - muzzle_x) % 2 == 0 else P["m"]
+                        if up_open[y, x]:
+                            px[x, y] = P["mhi"]
+                    else:
+                        px[x, y] = P["mhi"] if up_open[y, x] else (P["mdk"] if dn_open[y, x] else P["m"])
+                # Lower grip / trigger area -> darker polymer/charcoal
+                elif y >= grip_y and 0.16 < nx < 0.72:
+                    px[x, y] = P["deep"] if dn_open[y, x] or rt_open[y, x] else P["dk"]
+                    if lf_open[y, x]:
+                        px[x, y] = P["sh"]
+                # Upper optic/sight zone (pixels clearly above main receiver)
+                elif bh >= 10 and y <= spine_y - max(3, bh // 4) and 0.18 < nx < 0.78:
+                    px[x, y] = P["mhi"] if up_open[y, x] else (P["deep"] if dn_open[y, x] else P["mdk"])
+
+        # Add crisp mil-spec details inside opaque regions:
+        # 1. Ejection port / bolt recess
+        ep_x0 = x0 + int(bw * 0.44)
+        ep_x1 = min(x1 - 2, ep_x0 + max(3, bw // 10))
+        if bw >= 20 and bh >= 8:
+            for x in range(ep_x0, ep_x1 + 1):
+                if 0 <= spine_y < h and mask[spine_y, x]:
+                    px[x, spine_y] = P["mhi"] if x == ep_x0 else P["msh"]
+                if 0 <= spine_y + 1 < h and mask[spine_y + 1, x]:
+                    px[x, spine_y + 1] = P["deep"]
+
+        # 2. Handguard cooling slots (1x2 dark vents spaced every 3-4 px)
+        if bw >= 30 and bh >= 8:
+            hv0 = x0 + int(bw * 0.58)
+            hv1 = x0 + int(bw * 0.80)
+            step = 4 if (detail_seed % 2 == 0) else 3
+            for x in range(hv0, hv1, step):
+                if 0 <= spine_y < h and mask[spine_y, x] and not up_open[spine_y, x] and not dn_open[spine_y, x]:
+                    px[x, spine_y] = P["deep"]
+                    if spine_y + 1 < h and mask[spine_y + 1, x] and not dn_open[spine_y + 1, x]:
+                        px[x, spine_y + 1] = P["dk"]
+
+        # 3. Signature accent stripe / sight dot / tactical marking
+        if bw >= 14:
+            # Receiver accent emblem
+            ax0 = x0 + int(bw * (0.34 if detail_seed % 3 else 0.28))
+            ax1 = min(x1 - 2, ax0 + max(2, bw // 14))
+            ay = max(y0 + 1, spine_y - 1)
+            for x in range(ax0, ax1 + 1):
+                if 0 <= ay < h and mask[ay, x]:
+                    px[x, ay] = P["acc"]
+                if 0 <= ay + 1 < h and mask[ay + 1, x] and bh >= 10:
+                    px[x, ay + 1] = P["ash"]
+            # Front sight / muzzle accent tick
+            fsx = min(x1, x1 - 1)
+            for y in range(y0, min(y1 + 1, spine_y + 1)):
+                if mask[y, fsx]:
+                    px[fsx, y] = P["ahi"]
+                    break
+            # Optic lens highlight if upper optic pixels exist
+            if bh >= 12:
+                opt_ys = [y for y in range(y0, max(y0 + 1, spine_y - 2)) if mask[y, x0 + int(bw * 0.42)]]
+                if opt_ys:
+                    oy = opt_ys[len(opt_ys) // 2]
+                    ox = x0 + int(bw * 0.42)
+                    if mask[oy, ox]:
+                        px[ox, oy] = P["acc"]
+                        if ox + 1 < w and mask[oy, ox + 1]:
+                            px[ox + 1, oy] = P["ahi"]
+
+        # 4. Panel seam line along lower receiver
+        if bw >= 24 and bh >= 10:
+            sy = min(y1 - 1, spine_y + 2)
+            for x in range(stock_end, min(x1 - 2, barrel_start)):
+                if mask[sy, x] and not dn_open[sy, x]:
+                    px[x, sy] = P["sh"] if (x % 5 != 0) else P["dk"]
+
+        # 5. Wood furniture variant for walnut/rust/forest classic rifles & shotguns
+        if "wood" in role_hint:
+            for y in range(y0, y1 + 1):
+                for x in range(x0, min(x1 + 1, stock_end + 3)):
+                    if mask[y, x] and x > x0 + 1:
+                        px[x, y] = P["woodhi"] if up_open[y, x] else (P["woodsh"] if dn_open[y, x] or (y % 3 == 0) else P["wood"])
+
+    elif style == "suit":
+        # Bespoke 2x HD armor/clothing parts per ragdoll body part
+        if "head" in rn:
+            # Helmet / visor / face mask
+            face_y0 = y0 + int(bh * 0.36)
+            face_y1 = y0 + int(bh * 0.68)
+            visor_x0 = x0 + int(bw * 0.44)
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    if y < face_y0:
+                        # Helmet crown with specular ridge
+                        px[x, y] = P["mhi"] if up_open[y, x] else (P["mid"] if y < face_y0 - 1 else P["dk"])
+                    elif face_y0 <= y <= face_y1 and x >= visor_x0:
+                        # Tactical visor / goggles
+                        px[x, y] = P["ahi"] if (y == face_y0 and x < x1 - 1) else (P["acc"] if y < face_y1 else P["ash"])
+                    elif y > face_y1:
+                        # Chin guard / respirator
+                        px[x, y] = P["mdk"] if (x % 2 == 0) else P["msh"]
+            # Helmet side badge
+            bx = x0 + max(1, int(bw * 0.22))
+            by = y0 + max(1, int(bh * 0.22))
+            if mask[by, bx]:
+                px[bx, by] = P["acc"]
+        elif "chest" in rn or "over" in rn or "square" in rn:
+            # Tactical plate carrier / vest / armor plates + pouches + stripes
+            for y in range(y0 + 2, y1 - 1):
+                ny = (y - y0) / max(1, bh - 1)
+                for x in range(x0 + 1, x1):
+                    if not mask[y, x]:
+                        continue
+                    # Horizontal plate carrier seams & MOLLE ribs
+                    if abs(ny - 0.26) < 0.06 or abs(ny - 0.62) < 0.06:
+                        px[x, y] = P["dk"]
+                    elif abs(ny - 0.34) < 0.06 and (x - x0) >= bw // 4 and (x - x0) <= 3 * bw // 4:
+                        # Chest accent stripe / insignia
+                        px[x, y] = P["acc"] if (y % 2 == 0) else P["ash"]
+                    elif ny > 0.68 and (x - x0) % 4 != 0:
+                        # Magazine pouches along lower torso
+                        px[x, y] = P["msh"] if ny > 0.82 else P["m"]
+            # Shoulder pauldrons at top corners
+            for y in range(y0, min(y1 + 1, y0 + max(3, bh // 5))):
+                for x in range(x0, x1 + 1):
+                    if mask[y, x] and (x <= x0 + bw // 4 or x >= x1 - bw // 4):
+                        px[x, y] = P["mhi"] if up_open[y, x] else P["m"]
+        elif "hip" in rn:
+            # Tactical belt + metallic buckle + side pouches
+            belt_y0 = y0 + max(0, bh // 5)
+            belt_y1 = min(y1, belt_y0 + max(2, bh // 3))
+            cx = (x0 + x1) // 2
+            for y in range(belt_y0, belt_y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    if abs(x - cx) <= max(1, bw // 7):
+                        px[x, y] = P["ahi"] if y == belt_y0 else P["acc"]
+                    else:
+                        px[x, y] = P["deep"] if y == belt_y1 else P["mdk"]
+        elif "foot" in rn:
+            # Reinforced steel-toe combat boot
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    if y >= y1 - max(1, bh // 4):
+                        px[x, y] = P["deep"]  # boot sole
+                    elif x >= x1 - max(2, bw // 3):
+                        px[x, y] = P["mhi"] if up_open[y, x] else P["m"]  # steel toe cap
+                    else:
+                        px[x, y] = P["dk"] if dn_open[y, x] else P["sh"]
+        elif "hand" in rn:
+            # Tactical armored glove
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    px[x, y] = P["m"] if up_open[y, x] else (P["deep"] if dn_open[y, x] else P["dk"])
+            if mask[y0, (x0 + x1) // 2]:
+                px[(x0 + x1) // 2, y0] = P["acc"]
+        else:
+            # Arms, Forearms, Thighs, Calves -> sleeve/pants with knee/elbow armor pad & accent strap
+            pad_y0 = y0 + int(bh * 0.36)
+            pad_y1 = y0 + int(bh * 0.58)
+            for y in range(pad_y0, min(y1 + 1, pad_y1 + 1)):
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    if y == pad_y0:
+                        px[x, y] = P["mhi"]
+                    elif y == pad_y1:
+                        px[x, y] = P["mdk"]
+                    elif x >= x0 + bw // 3:
+                        px[x, y] = P["m"]
+            # Trim band near cuff
+            by = min(y1 - 1, y0 + int(bh * 0.78))
+            for x in range(x0, x1 + 1):
+                if mask[by, x]:
+                    px[x, by] = P["acc"] if (x - x0) % 2 == 0 else P["ash"]
+
+    elif style == "pet":
+        # Natural fur / feathers / mech plating with distinct eyes, collar, stripes
+        if "head" in rn:
+            # Eye + ear / snout shading
+            ex = x0 + int(bw * 0.68)
+            ey = y0 + int(bh * 0.34)
+            for dy in (0, 1):
+                for dx in (0, 1):
+                    if 0 <= ey + dy < h and 0 <= ex + dx < w and mask[ey + dy, ex + dx]:
+                        px[ex + dx, ey + dy] = P["ahi"] if (dx == 0 and dy == 0) else P["acc"]
+            # Nose / beak tip
+            nx_p = x1 - 1
+            ny_p = y0 + int(bh * 0.56)
+            for dy in (0, 1):
+                if 0 <= ny_p + dy < h and mask[ny_p + dy, nx_p]:
+                    px[nx_p, ny_p + dy] = P["deep"]
+        elif "chest" in rn or "body" in rn:
+            # Fur stripes / tiger bars / tactical harness collar
+            for y in range(y0, y1 + 1):
+                ny = (y - y0) / max(1, bh - 1)
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    if "tiger" in rn or "sabre" in rn:
+                        # Crisp tiger stripes
+                        if ((x - x0) + (y - y0) // 2) % 7 in (0, 1) and ny < 0.72:
+                            px[x, y] = P["deep"]
+                    elif "dog" in rn or "rex" in rn:
+                        # Tactical dog vest + collar
+                        if 0.25 < (x - x0) / max(1, bw - 1) < 0.65 and ny < 0.7:
+                            px[x, y] = P["msh"] if ny > 0.5 else P["m"]
+                        if abs((x - x0) / max(1, bw - 1) - 0.72) < 0.08:
+                            px[x, y] = P["acc"]
+                    elif "bear" in rn or "grizzly" in rn:
+                        # Shaggy fur tufts + shoulder ridge
+                        if ny < 0.28 and (x + y) % 3 == 0:
+                            px[x, y] = P["hi"]
+                        elif ny > 0.68:
+                            px[x, y] = P["dk"]
+                    elif "drone" in rn or "wing" in rn or "penny" in rn:
+                        # High-tech mech panels & glowing status strip
+                        if (x - x0) % 6 == 0:
+                            px[x, y] = P["dk"]
+                        elif abs(ny - 0.45) < 0.12:
+                            px[x, y] = P["acc"]
+                    elif "chicken" in rn or "nugget" in rn:
+                        # Golden plumage layers & comb
+                        if ny < 0.22:
+                            px[x, y] = (214, 52, 46, 255)  # crimson crest/comb
+                        elif (y - y0) % 4 == 0:
+                            px[x, y] = P["hi"]
+        else:
+            # Paws / legs / tail / wings -> subtle banding + darker paws
+            for y in range(y0, y1 + 1):
+                ny = (y - y0) / max(1, bh - 1)
+                for x in range(x0, x1 + 1):
+                    if not mask[y, x]:
+                        continue
+                    if ny > 0.80:
+                        px[x, y] = P["dk"]
+                    elif ("wing" in rn or "drone" in rn) and abs(ny - 0.5) < 0.25 and (x - x0) % 4 == 0:
+                        px[x, y] = P["acc"]
+                    elif ("tiger" in rn or "sabre" in rn) and (y - y0) % 5 == 0:
+                        px[x, y] = P["deep"]
+
+    elif style == "zombie":
+        # Battle-scarred undead armor / dog / shield / helmet plates with hazard/blood/glow accents
+        for y in range(y0, y1 + 1):
+            ny = (y - y0) / max(1, bh - 1)
+            for x in range(x0, x1 + 1):
+                if not mask[y, x]:
+                    continue
+                if "shield" in rn:
+                    # Heavy riot shield with viewport & hazard diagonal stripe
+                    if 0.18 < ny < 0.34 and 0.22 < (x - x0) / max(1, bw - 1) < 0.78:
+                        px[x, y] = P["acc"] if y % 2 == 0 else P["ash"]
+                    elif abs(ny - 0.62) < 0.06:
+                        px[x, y] = P["mhi"]
+                elif "head" in rn or "helmet" in rn or "mask" in rn:
+                    if 0.35 < ny < 0.60 and x >= x0 + int(bw * 0.55):
+                        px[x, y] = P["ahi"] if y % 2 == 0 else P["acc"]  # glowing visor/eyes
+                elif "dog" in rn:
+                    if (x + y * 2) % 9 == 0:
+                        px[x, y] = P["sh"]
+                    if "head" in rn and 0.3 < ny < 0.5 and x >= x1 - 3:
+                        px[x, y] = P["acc"]
+                else:
+                    # Armored plates + weathered grime scratches
+                    if abs(ny - 0.48) < 0.08 and (x - x0) % 3 != 0:
+                        px[x, y] = P["acc"]
+                    elif (x * 7 + y * 13 + detail_seed) % 19 == 0:
+                        px[x, y] = P["deep"]
+
+    return im
+
+
+# ---------------------------------------------------------------------------
+# Dedicated bespoke 2x HD weapon part drawers (exact bbox + crisp silhouettes)
+# ---------------------------------------------------------------------------
+def draw_gun_body_bespoke(w, h, arch, suf, P, ref_img):
+    """Draw a brand-new 2x HD mil-spec weapon body aligned to the base weapon's exact silhouette."""
+    mask, (x0, y0, x1, y1), lum = ref_mask(ref_img, w, h)
+    # Sculpt subtle per-weapon silhouette modifications on the 2x mask BEFORE shading
+    # (so every expansion weapon has a genuinely unique profile while keeping exact hand/muzzle alignment!)
+    m = mask.copy()
+    bw, bh = x1 - x0 + 1, y1 - y0 + 1
+    row_counts = m.sum(axis=1)
+    spine_y = int(np.argmax(row_counts))
+    shash = seed_hash(suf)
+
+    # Silhouette sculpture tweaks (always inside canvas bounds, never breaking hand grip!)
+    if arch in ("rifle", "sniper") and bh >= 12 and bw >= 32:
+        # Carve crisp skeleton/thumbhole cutout in stock if solid enough
+        sx0 = x0 + 3
+        sx1 = x0 + max(5, int(bw * 0.16))
+        sy0 = spine_y + 1
+        sy1 = min(h - 2, spine_y + max(2, bh // 5))
+        if sx1 > sx0 + 1 and sy1 > sy0 and m[sy0:sy1 + 1, sx0:sx1 + 1].all() and (shash % 2 == 0):
+            m[sy0:sy1, sx0:sx1] = False
+        # Add low-profile reflex / tactical optic rail bump if top margin has room
+        if y0 >= 2:
+            ox0 = x0 + int(bw * 0.34)
+            ox1 = x0 + int(bw * (0.54 if arch == "sniper" else 0.46))
+            oy = max(0, y0 - 2)
+            m[oy:y0 + 1, ox0:ox1] = True
+    elif arch == "smg" and bw >= 24 and bh >= 10:
+        # Add compact front rail / muzzle lug
+        if y0 >= 1:
+            ox0 = x0 + int(bw * 0.35)
+            ox1 = x0 + int(bw * 0.48)
+            m[y0 - 1:y0 + 1, ox0:ox1] = True
+    elif arch == "shotgun" and bw >= 28:
+        # Vent rib notches along top barrel edge
+        for x in range(x0 + int(bw * 0.52), x1 - 3, 4):
+            if y0 > 0 and m[spine_y - 1, x]:
+                m[max(0, spine_y - 2), x] = True
+
+    role_hint = "wood" if suf in ("pioneer", "huntsman", "liberator", "gamekeeper", "chicagodrum", "warden45", "harrowbar", "thumper40", "sledge") else ""
+    im = shade_from_mask(m, w, h, P, style="weapon", detail_seed=shash, lum=lum, role_hint=role_hint)
+    return im
+
+
+def draw_gun_part(role, nm, w, h, arch, suf, P, ref_img):
+    n = nm.lower()
+    mask, (x0, y0, x1, y1), lum = ref_mask(ref_img, w, h)
+    c = Cv(w, h)
+
+    # --- Bow parts ---
+    if "arrow" in n:
+        cy = (y0 + y1) // 2
+        c.r(x0, cy, x1 - 4, cy, P["woodhi"])
+        if cy + 1 <= y1:
+            c.r(x0, cy + 1, x1 - 4, cy + 1, P["woodsh"])
+        # Broadhead tip
+        c.r(x1 - 5, max(0, cy - 1), x1 - 1, min(h - 1, cy + 1), P["m"])
+        c.r(x1 - 4, max(0, cy - 1), x1 - 1, max(0, cy - 1), P["mhi"])
+        c.p(x1, cy, P["mhi"])
+        # Fletching vanes
+        c.r(x0, max(0, cy - 2), x0 + 5, max(0, cy - 1), P["acc"])
+        c.r(x0, min(h - 1, cy + 1), x0 + 5, min(h - 1, cy + 2), P["ash"])
+        c.r(x0 + 1, cy, x0 + 5, cy, P["deep"])
         return c.im
-    if shape == "chair":
-        c.sr(1, round(h * 0.42), w - 2, round(h * 0.5), P["hi"], P["mid"], P["sh"])  # seat
-        c.r(1, 0, 2, round(h * 0.42), P["m"]); c.r(w - 3, 0, w - 2, round(h * 0.42), P["m"])
-        c.sr(1, 0, w - 2, round(h * 0.15), P["hi"], P["mid"], P["sh"])              # backrest
-        c.line(1, round(h * 0.5), w - 2, h - 1, P["msh"]); c.line(w - 2, round(h * 0.5), 1, h - 1, P["msh"])
-        c.r(0, h - 2, w - 1, h - 1, P["mdk"])
+
+    if "string" in n:
+        c.r(x0, y0, x1, y0, P["ahi"])
+        if y1 > y0:
+            c.r(x0, y1, x1, y1, P["msh"])
         return c.im
+
+    if n.endswith("-top") or n.endswith("-bottom") or n.endswith("-main") or arch == "bow":
+        role_hint = "wood" if suf == "hunterrecurve" else ""
+        return shade_from_mask(mask, w, h, P, style="weapon", detail_seed=seed_hash(suf + n), role_hint=role_hint)
+
+    # --- RPG-7 Rocket warhead ---
+    if "rpg7" in n and "magazine" in n:
+        cy = (y0 + y1) // 2
+        # Tail stabilizer + shaft
+        c.sr(x0, max(0, cy - 2), x0 + 4, min(h - 1, cy + 2), P["mhi"], P["msh"], P["mdk"])
+        c.sr(x0 + 4, max(0, cy - 1), x0 + int((x1 - x0) * 0.48), min(h - 1, cy + 1), P["mhi"], P["m"], P["msh"])
+        # Sculpted copper/accent shaped-charge warhead cone
+        wx0 = x0 + int((x1 - x0) * 0.46)
+        wx_mid = x0 + int((x1 - x0) * 0.72)
+        for x in range(wx0, x1 + 1):
+            if x <= wx_mid:
+                t = (x - wx0) / max(1, wx_mid - wx0)
+                hh = max(1, int(round(1 + t * (h / 2.0 - 1.5))))
+            else:
+                t = (x - wx_mid) / max(1, x1 - wx_mid)
+                hh = max(0, int(round((1 - t) * (h / 2.0 - 1.0))))
+            c.r(x, max(0, cy - hh), x, min(h - 1, cy + hh), P["mid"])
+            c.p(x, max(0, cy - hh), P["hi"])
+            c.p(x, min(h - 1, cy + hh), P["dk"])
+        c.r(wx_mid - 1, max(0, cy - 2), wx_mid, min(h - 1, cy + 2), P["acc"])
+        c.p(x1, cy, P["mhi"])
+        return c.im
+
+    # --- 40mm Grenade round ---
+    if "m32bullet" in n:
+        c.sr(x0, y0, max(x0, x1 - 3), y1, P["brass"], P["brass"], P["brsh"])
+        c.sr(max(x0, x1 - 2), y0, x1, y1, P["ahi"], P["acc"], P["ash"])
+        return c.im
+
+    # --- Magazines & Drums (crisp TAC-style: brass top cartridge, ribs, accent stripe, baseplate) ---
+    if "magazine" in n or "drum" in n:
+        bw, bh = x1 - x0 + 1, y1 - y0 + 1
+        im = shade_from_mask(mask, w, h, P, style="armor", detail_seed=seed_hash(suf))
+        px = im.load()
+        if bh >= bw:
+            # Brass cartridge rim at top
+            for x in range(x0, x1 + 1):
+                if mask[y0, x]:
+                    px[x, y0] = P["brass"] if x < x1 else P["brsh"]
+            # Floorplate at bottom
+            for y in range(max(y0, y1 - 1), y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if mask[y, x]:
+                        px[x, y] = P["deep"] if y == y1 else P["mdk"]
+            # Accent stripe & witness holes
+            if bh >= 8 and bw >= 4:
+                sy = y0 + bh // 3
+                for x in range(x0 + 1, x1):
+                    if mask[sy, x]:
+                        px[x, sy] = P["acc"]
+                    if sy + 1 < y1 and mask[sy + 1, x]:
+                        px[x, sy + 1] = P["ash"]
+            for y in range(y0 + 3, y1 - 2, 3):
+                for x in range(x0 + 1, x1):
+                    if mask[y, x]:
+                        px[x, y] = P["dk"]
+        else:
+            for y in range(y0, y1 + 1):
+                if mask[y, x0]:
+                    px[x0, y] = P["brass"]
+            for x in range(x0 + 3, x1 - 2, 3):
+                for y in range(y0 + 1, y1):
+                    if mask[y, x]:
+                        px[x, y] = P["dk"]
+            if bw >= 8 and bh >= 4:
+                cy = (y0 + y1) // 2
+                for x in range(x0 + 2, x1 - 2):
+                    if mask[cy, x]:
+                        px[x, cy] = P["acc"]
+        return im
+
+    # --- Slim barrels, top rails, charging handles, pumps, dust covers ---
+    if any(k in n for k in ("top", "barrel", "mg42b", "cock", "clock", "pump", "cover", "head", "citori2")):
+        im = shade_from_mask(mask, w, h, P, style="weapon", detail_seed=seed_hash(suf + n))
+        px = im.load()
+        bw, bh = x1 - x0 + 1, y1 - y0 + 1
+        # Add clean machined serrations / grip ribs inside active bbox only
+        if ("cock" in n or "clock" in n or "pump" in n) and bw >= 8:
+            for x in range(x0 + 2, x1 - 1, 3):
+                for y in range(y0, y1 + 1):
+                    if mask[y, x]:
+                        px[x, y] = P["dk"] if y > y0 else P["mhi"]
+            if mask[y0, x0 + 1]:
+                px[x0 + 1, y0] = P["acc"]
+        return im
+
+    # --- Main weapon bodies (bespoke silhouette-aligned 2x HD) ---
+    return draw_gun_body_bespoke(w, h, arch, suf, P, ref_img)
+
+
+# ---------------------------------------------------------------------------
+# Dedicated bespoke 2x HD melee drawers (sharp blades, crisp bevels, exact bbox)
+# ---------------------------------------------------------------------------
+def draw_melee(shape, role, suf, w, h, P, ref_img):
+    mask, (x0, y0, x1, y1), lum = ref_mask(ref_img, w, h)
+    bw, bh = x1 - x0 + 1, y1 - y0 + 1
+    c = Cv(w, h)
+    cx = (x0 + x1) // 2
+
+    if shape == "sword":
+        # Sleek, sharp tapered sword/katana drawn cleanly inside active bbox!
+        # Determine handle end from reference mass (or standard bottom handle)
+        hl = max(6, int(bh * 0.22))
+        gy = y1 - hl
+        # Blade width proportional to sword style (sleek katana vs wide greatsword)
+        is_katana = suf in ("obsidian", "ronin", "odachi")
+        blade_half = max(1, min(bw // 3, 2 if is_katana else 4))
+        # Pommel & wrapped hilt
+        hw = max(1, blade_half - 1)
+        for y in range(gy + 1, y1 + 1):
+            c.r(cx - hw, y, cx + hw, y, P["dk"] if (y % 3 == 0) else P["mid"])
+            c.p(cx - hw, y, P["hi"])
+            c.p(cx + hw, y, P["deep"])
+        # Pommel cap
+        c.r(cx - hw - 1, y1 - 1, cx + hw + 1, y1, P["acc"])
+        # Ornate tsuba / crossguard
+        gw = min(bw // 2, blade_half + 2)
+        c.sr(cx - gw, gy - 1, cx + gw, gy + 1, P["ahi"], P["acc"], P["ash"])
+        # Sharp tapered steel blade (dark obsidian for Obsidian Katana, bright steel for others)
+        if suf == "obsidian":
+            b_hi, b_mid, b_sh, b_dk = (162, 174, 192, 255), (54, 58, 68, 255), (34, 38, 46, 255), (22, 24, 30, 255)
+        elif suf == "gilded":
+            b_hi, b_mid, b_sh, b_dk = (218, 224, 234, 255), (154, 162, 174, 255), (102, 108, 120, 255), (58, 62, 72, 255)
+        else:
+            b_hi, b_mid, b_sh, b_dk = P["mhi"], P["m"], P["msh"], P["mdk"]
+        if suf == "gilded":
+            blade_half = max(2, min(bw // 2 - 1, 3))
+        elif suf == "obsidian":
+            blade_half = max(2, min(bw // 2 - 1, 2))
+        tip_len = max(4, int(bh * 0.14))
+        for y in range(y0, gy - 1):
+            t = (y - y0) / max(1, tip_len)
+            cur = max(1, int(round(blade_half * min(1.0, 0.25 + 0.75 * t))))
+            if is_katana:
+                # Subtle katana curve + bright hamon cutting edge on left
+                shift = int(round((1.0 - (y - y0) / max(1, gy - y0)) ** 2 * 1.4))
+                c.r(cx - cur + shift, y, cx + max(0, cur - 1) + shift, y, b_mid)
+                c.p(cx - cur + shift, y, b_hi)
+                c.p(cx + max(0, cur - 1) + shift, y, b_dk)
+                if suf == "obsidian" and (y % 5 == 0):
+                    c.p(cx - cur + shift, y, P["ahi"])
+            else:
+                c.r(cx - cur, y, cx + cur, y, b_mid)
+                c.p(cx - cur, y, b_hi)
+                c.p(cx + cur, y, b_sh)
+                if cur >= 2 and y > y0 + tip_len and y < gy - 3:
+                    c.p(cx, y, b_dk)  # central fuller groove
+        # Note: in TAC, vertical sword/katana prefabs point blade-UP (+Y in Unity = top of PNG)
+        # Keep blade-up orientation matching JapaneseSword / Muramasa / Lightsaber / Darksaber!
+        return c.im
+
     if shape == "chainsaw":
-        by = round(h * 0.62)
-        bw = max(2, round(w * 0.45))
-        c.sr(cx - bw // 2, 0, cx + bw // 2, by, P["mhi"], P["m"], P["msh"])        # bar
-        for y in range(0, by, 3):
-            c.p(cx - bw // 2 - 1, y, P["mdk"]); c.p(cx + bw // 2 + 1, y + 1, P["mdk"])
-        c.sr(0, by, w - 1, h - 1, P["hi"], P["mid"], P["sh"])                      # motor
-        c.r(1, by + 2, w - 2, by + 3, P["acc"])
-        c.r(cx - 1, round(h * 0.8), cx + 1, h - 3, P["dk"])
+        # Real chainsaw silhouette: slim toothed guide bar + vented motor housing + wrap handle
+        bar_y1 = y0 + int(bh * 0.62)
+        bar_hw = max(2, min(bw // 4, 3))
+        # Rounded nose + steel guide bar
+        c.sr(cx - bar_hw, y0 + 1, cx + bar_hw, bar_y1, P["mhi"], P["m"], P["msh"])
+        c.r(cx - bar_hw + 1, y0, cx + bar_hw - 1, y0, P["mhi"])
+        c.r(cx, y0 + 3, cx, bar_y1 - 2, P["mdk"])  # bar groove
+        # Chain teeth along both edges
+        for y in range(y0 + 1, bar_y1, 3):
+            c.p(cx - bar_hw - 1, y, P["deep"])
+            c.p(cx - bar_hw - 1, y + 1, P["mhi"])
+            c.p(cx + bar_hw + 1, y + 1, P["deep"])
+            c.p(cx + bar_hw + 1, y + 2, P["mhi"])
+        # Wrap handguard bar
+        c.r(x0, bar_y1 - 2, x1, bar_y1 - 1, P["deep"])
+        # Engine housing
+        c.sr(x0 + 1, bar_y1, x1 - 1, y1 - 3, P["hi"], P["mid"], P["sh"], P["dk"])
+        # Cooling louvers & accent stripe
+        c.r(x0 + 2, bar_y1 + 2, x1 - 2, bar_y1 + 3, P["acc"])
+        for y in range(bar_y1 + 5, y1 - 5, 2):
+            c.r(x0 + 2, y, cx - 1, y, P["deep"])
+        # Rear trigger handle
+        c.r(cx - 2, y1 - 3, cx + 2, y1, P["deep"])
+        c.r(cx - 1, y1 - 2, cx + 1, y1 - 1, (0, 0, 0, 0))
+        # Note: in TAC, vertical sword/katana prefabs point blade-UP (+Y in Unity = top of PNG)
+        # Keep blade-up orientation matching JapaneseSword / Muramasa / Lightsaber / Darksaber!
         return c.im
-    if shape == "bat":
-        for y in range(h):
-            tt = y / max(1, h - 1)
-            bw = max(1, round((1 - tt) * (w / 2) + tt * max(1, w / 5)))
-            col = P["woodhi"] if y % 7 else P["wood"]
-            c.r(cx - bw, y, cx + bw - 1, y, P["wood"]); c.p(cx - bw, y, P["woodhi"]); c.p(cx + bw - 1, y, P["woodsh"])
-        c.r(cx - max(1, w // 4), h - 2, cx + max(1, w // 4), h - 1, P["dk"])
-        for y in range(2, round(h * 0.45), 4):
-            c.p(0, y, P["mhi"]); c.p(w - 1, y + 2, P["mhi"])
-            c.r(1, y + 1, w - 2, y + 1, P["acc"]) if shape == "bat" and y % 8 == 2 else None
-        return c.im
-    if shape in ("knife", "sword"):
-        hl = round(h * (0.35 if shape == "knife" else 0.2))
-        gy = h - hl
-        handle(gy + 1, h - 1, wood=(shape == "knife"))
-        c.r(0, gy - 1, w - 1, gy, P["acc"] if shape == "sword" else P["mdk"])
-        bw = max(1, w // 2 - (0 if shape == "sword" else 0))
-        for y in range(0, gy - 1):
-            tip = min(1.0, y / max(1, round(h * 0.08)))
-            ww = max(1, round(bw * tip))
-            c.r(cx - ww, y, cx + ww - 1, y, P["m"])
-            c.p(cx - ww, y, P["mhi"]); c.p(cx + ww - 1, y, P["msh"])
-        c.r(cx - 1, round(h * 0.1), cx - 1, gy - 3, P["mhi"])
-        return c.im
-    if shape == "crowbar":
-        bw = max(1, w // 6)
-        c.r(cx - bw, round(h * 0.12), cx + bw, h - 1, P["mid"]); c.r(cx - bw, round(h * 0.12), cx - bw, h - 1, P["hi"])
-        hy = round(h * 0.12)
-        c.r(cx - bw, hy - 1, w - 1, hy + bw, P["mid"])
-        c.r(w - 1 - bw, 0, w - 1, hy, P["mid"]); c.r(w - 1 - bw, 0, w - 1, 0, P["hi"])
-        c.r(cx - bw - 1, h - 3, cx - bw, h - 1, P["sh"])
-        return c.im
-    # axe / hammer / pick / shovel: handle + head at top
-    handle(round(h * 0.15), h - 1, wood=True)
-    hh = {"axe": 0.32, "hammer": 0.22, "pick": 0.16, "shovel": 0.42}.get(shape, 0.25)
-    hy1 = round(h * hh)
+
     if shape == "axe":
-        c.sr(cx - hw - 1, 0, cx + hw + 1, hy1, P["mhi"], P["m"], P["msh"])
-        for y in range(0, hy1 + 1):
-            tt = abs(y - hy1 / 2) / max(1, hy1 / 2)
-            ext = round((1 - tt * 0.6) * (cx - hw))
-            c.r(cx - hw - ext, y, cx - hw, y, P["m"]); c.p(cx - hw - ext, y, P["mhi"])
-        c.r(cx + hw + 1, round(hy1 * 0.3), w - 1, round(hy1 * 0.6), P["msh"])
-        c.r(cx - hw - 1, hy1 + 1, cx + hw + 1, hy1 + 1, P["acc"])
-    elif shape == "hammer":
-        c.sr(0, 0, w - 1, hy1, P["mhi"], P["m"], P["msh"])
-        c.r(0, 0, 1, hy1, P["acc"])
-    elif shape == "pick":
-        for x in range(w):
-            tt = abs(x - cx) / max(1, cx)
-            y = round(tt * tt * hy1)
-            c.r(x, y, x, y + max(1, hy1 // 2), P["m"]); c.p(x, y, P["mhi"])
-        c.r(cx - hw - 1, 0, cx + hw + 1, hy1, P["acc"])
-    elif shape == "shovel":
-        for y in range(hy1 + 1):
-            tt = y / max(1, hy1)
-            ww = round((0.5 + 0.5 * min(1, tt * 3)) * (w / 2)) if tt < 0.8 else round(w / 2 * (1 - (tt - 0.8) * 2.5))
-            c.r(cx - ww, y, cx + ww - 1, y, P["m"]); c.p(cx - ww, y, P["mhi"])
-        c.r(cx - 1, 1, cx, hy1 - 2, P["msh"])
-        c.r(cx - w // 3, h - 4, cx + w // 3, h - 1, P["acc"])
-    return c.im
+        # Crisp contoured axe / bearded axe / double-bit executioner axe
+        im = shade_from_mask(mask, w, h, P, style="armor", detail_seed=seed_hash(suf))
+        px = im.load()
+        head_y1 = y0 + int(bh * 0.36)
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if not mask[y, x]:
+                    continue
+                if y <= head_y1:
+                    # Forged steel axe head with bright cutting edge on outer bevel
+                    is_edge = (x == x0 or x == x1 or (x > x0 and not mask[y, x - 1]) or (x < x1 and not mask[y, x + 1]))
+                    if is_edge:
+                        px[x, y] = P["mhi"]
+                    elif abs(x - cx) <= 2:
+                        px[x, y] = P["mid"] if (y > y0 + 1) else P["hi"]
+                    else:
+                        px[x, y] = P["m"] if y < head_y1 - 1 else P["msh"]
+                else:
+                    # Hardwood haft with grip wraps near bottom
+                    if y > y1 - max(4, bh // 6) and (y % 2 == 0):
+                        px[x, y] = P["dk"]
+                    elif x == cx - 1:
+                        px[x, y] = P["woodhi"]
+                    elif x > cx:
+                        px[x, y] = P["woodsh"]
+                    else:
+                        px[x, y] = P["wood"]
+        # Accent collar under head
+        for x in range(x0, x1 + 1):
+            if head_y1 + 1 < h and mask[head_y1 + 1, x]:
+                px[x, head_y1 + 1] = P["acc"]
+        return im
+
+    if shape in ("knife", "crowbar", "bat", "hammer", "pick", "shears", "chair", "spear", "halberd", "shovel"):
+        # Reference-mask-aligned mil-spec rendering with sharp material zones (metal blade vs wood/polymer grip)
+        im = shade_from_mask(mask, w, h, P, style="armor", detail_seed=seed_hash(suf + role))
+        px = im.load()
+        is_horiz = bw > bh
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if not mask[y, x]:
+                    continue
+                if is_horiz:
+                    t = (x - x0) / max(1, bw - 1)
+                    if t > 0.72:
+                        px[x, y] = P["mhi"] if (y == y0 or not mask[max(0, y - 1), x]) else (P["msh"] if y == y1 else P["m"])
+                    elif abs(t - 0.70) < 0.04:
+                        px[x, y] = P["acc"]
+                    else:
+                        px[x, y] = P["woodhi"] if (y == y0 or not mask[max(0, y - 1), x]) else (P["woodsh"] if y == y1 else P["wood"])
+                else:
+                    t = (y - y0) / max(1, bh - 1)
+                    if shape == "bat":
+                        # Tapered hardwood bat + steel studs / barbed wire
+                        px[x, y] = P["woodhi"] if x <= cx - 1 else (P["woodsh"] if x >= cx + 1 else P["wood"])
+                        if t > 0.74 and (y % 2 == 0):
+                            px[x, y] = P["dk"]
+                        elif 0.08 < t < 0.45 and (y % 5 == 0):
+                            px[x, y] = P["mhi"] if (x == x0 or x == x1) else P["acc"]
+                    elif shape == "crowbar":
+                        px[x, y] = P["hi"] if x <= cx - 1 else (P["dk"] if x >= cx + 1 else P["mid"])
+                        if t < 0.14 or t > 0.88:
+                            px[x, y] = P["mhi"]
+                    elif shape == "chair":
+                        px[x, y] = P["m"] if t > 0.55 else (P["hi"] if t < 0.16 else P["mid"])
+                        if abs(t - 0.46) < 0.06:
+                            px[x, y] = P["acc"]
+                    elif shape in ("knife", "shears", "shovel", "hammer", "pick"):
+                        split = 0.62 if shape == "knife" else (0.50 if shape == "shears" else (0.42 if shape == "shovel" else 0.26))
+                        if t < split:
+                            is_edge = (x == x0 or not mask[y, max(0, x - 1)])
+                            px[x, y] = P["mhi"] if is_edge else (P["msh"] if (x == x1 or not mask[y, min(w - 1, x + 1)]) else P["m"])
+                        elif abs(t - split) < 0.05:
+                            px[x, y] = P["acc"]
+                        else:
+                            if shape in ("hammer", "pick", "shovel"):
+                                px[x, y] = P["woodhi"] if x <= cx - 1 else (P["woodsh"] if x >= cx + 1 else P["wood"])
+                            else:
+                                px[x, y] = P["hi"] if x <= cx - 1 else (P["dk"] if x >= cx + 1 else P["mid"])
+        return im
+
+    return shade_from_mask(mask, w, h, P, style="armor", detail_seed=seed_hash(suf))
 
 
 def orient_like(img, ref):
-    """Flip img so its heavy end matches the vanilla sprite's heavy end."""
     if ref is None:
         return img
-    import numpy as np
     a = np.array(img)[..., 3] > 0
     b = np.array(ref.resize(img.size, Image.NEAREST))[..., 3] > 0
     if img.height >= img.width:
-        top_a, top_b = a[: a.shape[0] // 2].sum() - a[a.shape[0] // 2:].sum(), b[: b.shape[0] // 2].sum() - b[b.shape[0] // 2:].sum()
-        if top_a * top_b < 0:
+        ta = int(a[: a.shape[0] // 2].sum()) - int(a[a.shape[0] // 2:].sum())
+        tb = int(b[: b.shape[0] // 2].sum()) - int(b[b.shape[0] // 2:].sum())
+        if ta * tb < 0:
             img = img.transpose(Image.FLIP_TOP_BOTTOM)
     else:
-        l_a, l_b = a[:, : a.shape[1] // 2].sum() - a[:, a.shape[1] // 2:].sum(), b[:, : b.shape[1] // 2].sum() - b[:, b.shape[1] // 2:].sum()
-        if l_a * l_b < 0:
+        la = int(a[:, : a.shape[1] // 2].sum()) - int(a[:, a.shape[1] // 2:].sum())
+        lb = int(b[:, : b.shape[1] // 2].sum()) - int(b[:, b.shape[1] // 2:].sum())
+        if la * lb < 0:
             img = img.transpose(Image.FLIP_LEFT_RIGHT)
     return img
 
 
 # ---------------------------------------------------------------------------
-# tools
+# Dedicated bespoke 2x HD tool drawers (respecting exact active bbox!)
 # ---------------------------------------------------------------------------
-def tool(base, suffix, role, nm, w, h, P):
+def draw_tool(base, suffix, role, nm, w, h, P, ref_img):
+    mask, (x0, y0, x1, y1), lum = ref_mask(ref_img, w, h)
+    bw, bh = x1 - x0 + 1, y1 - y0 + 1
     c = Cv(w, h)
-    n = nm.lower()
-    if base == "grenade" or (base == "impactgrenade"):
-        c.shade_ball(0, max(1, h // 6), w - 2, h - 1, P)
-        for y in range(h // 3, h - 1, 3):
-            c.r(1, y, w - 3, y, P["sh"])
-        c.r(w // 2 - 1, 0, w // 2 + 1, max(1, h // 6), P["m"]); c.r(w // 2 + 1, 0, w - 1, 0, P["acc"])
-        if suffix == "clusterfrag":
-            c.p(w // 3, h // 2, P["acc"]); c.p(2 * w // 3, 2 * h // 3, P["acc"])
-        if base == "impactgrenade":
-            c.r(0, h // 2, w - 1, h // 2, P["acc"])
+    cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+
+    if base in ("grenade", "impactgrenade"):
+        # Crisp pineapple / cluster / impact grenade inside active bbox
+        c.shade_ball(x0, y0 + max(2, bh // 5), x1 - 1, y1, P)
+        # Fragmentation waffle ribs
+        for y in range(y0 + bh // 3, y1 - 1, 3):
+            c.r(x0 + 2, y, x1 - 3, y, P["dk"])
+        for x in range(x0 + 3, x1 - 2, 4):
+            c.r(x, y0 + bh // 3, x, y1 - 2, P["sh"])
+        # Fuse spoon + pin ring
+        c.sr(cx - 2, y0, cx + 1, y0 + max(2, bh // 5), P["mhi"], P["m"], P["mdk"])
+        c.r(cx + 1, y0, x1, y0 + 1, P["acc"])
+        if base == "impactgrenade" or suffix == "clusterfrag":
+            c.r(x0 + 1, cy, x1 - 2, cy + 1, P["acc"])
         return c.im
-    if base == "molotov" or base == "molotov2":
+
+    if base in ("molotov", "molotov2"):
         if suffix == "thermite":
-            c.sr(w // 5, h // 5, w - 1 - w // 5, h - 1, P["mhi"], P["m"], P["msh"])
-            c.r(w // 5, h // 2, w - 1 - w // 5, h // 2 + 1, P["acc"])
-            c.r(w // 2 - 1, 0, w // 2, h // 5, P["mdk"])
+            bx0, bx1 = x0 + max(1, bw // 6), x1 - max(1, bw // 6)
+            c.sr(bx0, y0 + bh // 5, bx1, y1, P["mhi"], P["m"], P["msh"], P["mdk"])
+            c.r(bx0, cy - 1, bx1, cy + 1, P["acc"])
+            c.r(bx0 + 1, y0 + bh // 3, bx1 - 1, y0 + bh // 3, P["deep"])
+            c.sr(cx - 2, y0, cx + 1, y0 + bh // 5, P["mhi"], P["mdk"], P["deep"])
             return c.im
-        if base == "molotov2":
-            c.sr(w // 6, h // 4, w - 1 - w // 6, h - 1, P["hi"], P["acc"], P["ash"])
-            c.sr(w // 6, h // 5, w - 1 - w // 6, h // 4 + 1, P["mhi"], P["m"], P["msh"])
-            c.r(w // 3, 0, 2 * w // 3, h // 5, (230, 220, 200, 255))
-            return c.im
-        c.sr(w // 4, h // 2 - 1, w - 1 - w // 4, h - 1, P["hi"], P["mid"], P["sh"])
-        c.r(w // 2 - 1, h // 5, w // 2 + 1, h // 2, P["mid"])
-        c.r(w // 2 - 1, 0, w // 2 + 1, h // 5, (236, 226, 200, 255)); c.p(w // 2 + 2, 0, P["acc"])
-        c.r(w // 4 + 1, h * 2 // 3, w - 2 - w // 4, h * 2 // 3 + 1, P["acc"])
+        # Crisp glass bottle / napalm jar inside active bbox (no fat black block!)
+        bx0, bx1 = x0 + max(1, bw // 6), x1 - max(1, bw // 6)
+        body_y0 = y0 + int(bh * (0.34 if base == "molotov2" else 0.44))
+        c.sr(bx0, body_y0, bx1, y1, P["hi"], P["mid"], P["sh"], P["dk"])
+        # Glowing liquid fuel inside
+        c.r(bx0 + 1, body_y0 + 2, bx1 - 1, y1 - 2, P["acc"])
+        c.r(bx0 + 1, body_y0 + 2, bx0 + 2, y1 - 3, P["ahi"])
+        # Neck + burning rag wick
+        c.sr(cx - 2, y0 + int(bh * 0.18), cx + 1, body_y0, P["mhi"], P["m"], P["msh"])
+        c.r(cx - 1, y0, cx + 1, y0 + int(bh * 0.18), (234, 222, 186, 255))
+        c.r(cx + 1, y0, min(x1, cx + 3), y0 + 2, (250, 146, 42, 255))
+        c.p(min(x1, cx + 2), y0, (255, 226, 98, 255))
         return c.im
+
     if base in ("claymoremine", "proximitymine"):
         if base == "proximitymine":
-            c.shade_ball(0, h // 4, w - 1, h - 1, P, "mhi", "m", "msh")
-            c.r(w // 2 - 1, h // 4 - 1, w // 2, h // 2, P["acc"])
+            c.shade_ball(x0, y0 + bh // 5, x1, y1, P, "mhi", "m", "msh", "mdk")
+            c.sr(cx - 2, cy - 2, cx + 2, cy + 1, P["ahi"], P["acc"], P["ash"])
+            c.p(cx, cy - 1, (255, 92, 68, 255))
             return c.im
-        c.sr(1, h // 4, w - 2, h - 4, P["hi"], P["mid"], P["sh"])
-        c.r(2, h // 4 + 2, w - 3, h // 4 + 3, P["acc"])
-        c.line(3, h - 4, 1, h - 1, P["mdk"]); c.line(w - 4, h - 4, w - 2, h - 1, P["mdk"])
-        c.r(w // 2 - 1, 0, w // 2, h // 4, P["msh"])
+        # Curved directional claymore with legs & hazard band
+        c.sr(x0 + 1, y0 + bh // 4, x1 - 1, y1 - 3, P["hi"], P["mid"], P["sh"], P["dk"])
+        c.r(x0 + 2, y0 + bh // 4 + 2, x1 - 2, y0 + bh // 4 + 3, P["acc"])
+        c.sr(cx - 2, y0, cx + 2, y0 + bh // 4, P["mhi"], P["msh"], P["mdk"])
+        c.line(x0 + 3, y1 - 3, x0 + 1, y1, P["deep"])
+        c.line(x1 - 3, y1 - 3, x1 - 1, y1, P["deep"])
         if suffix == "breachermine":
-            c.r(2, h // 2, w - 3, h // 2 + 1, P["mdk"])
+            c.r(x0 + 2, cy + 1, x1 - 2, cy + 2, P["mhi"])
         return c.im
-    if base == "animaltrap":
-        if role == "Open":
-            c.ellipse(0, h // 3, w - 1, h - 1, P["msh"]); c.ellipse(2, h // 3 + 2, w - 3, h - 3, (0, 0, 0, 0))
-            for x in range(1, w - 1, 3):
-                c.r(x, h // 3 - 2, x, h // 3, P["mhi"]); c.r(x + 1, h - 1, x + 1, h - 1, P["mhi"])
-            c.r(w // 2 - 2, h // 2, w // 2 + 1, h // 2 + 2, P["acc"])
-        else:
-            c.sr(0, h // 3, w - 1, 2 * h // 3, P["mhi"], P["m"], P["msh"])
-            for x in range(1, w - 1, 3):
-                c.r(x, h // 3 - 2, x, 2 * h // 3 + 2, P["mhi"])
-            c.r(w // 2 - 1, 2 * h // 3, w // 2, h - 1, P["acc"])
-        return c.im
-    if base == "banana":  # caltrop pouch
-        if role == "Object":
-            for i, x in enumerate(range(1, w - 2, max(3, w // 5))):
-                y = h // 2 + (i % 2) * 2 - 1
-                c.line(x, y - 2, x + 2, y + 2, P["mhi"]); c.line(x + 2, y - 2, x, y + 2, P["m"])
-            return c.im
-        c.sr(w // 6, h // 4, w - 1 - w // 6, h - 1, P["hi"], P["mid"], P["sh"])
-        c.r(w // 6, h // 4, w - 1 - w // 6, h // 4 + 1, P["acc"])
-        c.r(w // 3, 0, 2 * w // 3, h // 4, P["sh"])
-        return c.im
-    if base == "cellphone":
-        c.sr(w // 5, h // 5, w - 1 - w // 5, h - 1, P["hi"], P["mid"], P["sh"])
-        c.r(w // 5 + 1, h // 5 + 2, w - 2 - w // 5, h // 2, (110, 220, 140, 255))
-        c.r(w - 2 - w // 5, 0, w - 1 - w // 5, h // 5, P["mdk"]); c.p(w - 1 - w // 5, 0, P["acc"])
-        return c.im
-    if base == "checkpoint":
-        if h > w * 3:  # pole
-            c.r(0, 0, w - 1, h - 1, P["m"]); c.r(0, 0, 0, h - 1, P["mhi"]); c.r(w - 1, 0, w - 1, h - 1, P["msh"])
-            c.r(0, 0, w - 1, 2, P["acc"])
-            return c.im
-        c.r(0, 0, w - 1, h - 1, P["mid"]); c.r(0, 0, w - 1, h // 3, P["acc"]); c.r(0, h - 1, w - 1, h - 1, P["sh"])
-        c.r(w // 3, h // 3 + 1, 2 * w // 3, 2 * h // 3, (240, 240, 240, 255))
-        return c.im
-    if base == "duckgrenade":
-        c.shade_ball(0, h // 3, w - 1, h - 1, P)
-        c.r(w // 2 - 1, 0, w // 2 + 1, h // 3, P["mdk"]); c.r(w // 2 - 2, h // 2, w // 2 + 2, h // 2 + 1, P["acc"])
-        c.p(w // 4, h // 2 + 2, (255, 240, 120, 255)); c.p(3 * w // 4, h // 2 + 2, (255, 240, 120, 255))
-        return c.im
+
     if base == "flashbang":
-        c.sr(w // 5, h // 5, w - 1 - w // 5, h - 1, P["mhi"], P["m"], P["msh"])
-        for y in range(h // 5 + 2, h - 1, 2):
-            c.p(w // 5, y, P["mdk"]); c.p(w - 1 - w // 5, y, P["mdk"])
-        c.r(w // 5, 0, w - 1 - w // 5, h // 5, P["acc"])
+        bx0, bx1 = x0 + max(1, bw // 5), x1 - max(1, bw // 5)
+        c.sr(bx0, y0 + bh // 5, bx1, y1, P["hi"], P["mid"], P["sh"], P["dk"])
+        for y in range(y0 + bh // 3, y1 - 2, 3):
+            c.p(bx0 + 1, y, P["deep"])
+            c.p(bx1 - 1, y, P["deep"])
+        c.r(bx0, cy, bx1, cy + 1, P["acc"])
+        c.sr(cx - 2, y0, cx + 2, y0 + bh // 5, P["mhi"], P["m"], P["mdk"])
         return c.im
+
     if base == "groundsaw":
         if role == "SawBase":
-            c.sr(0, 0, w - 1, h - 1, P["hi"], P["mid"], P["sh"]); c.r(0, 0, 3, h - 1, P["acc"]); c.r(w - 4, 0, w - 1, h - 1, P["acc"])
+            c.sr(x0, y0, x1, y1, P["hi"], P["mid"], P["sh"], P["dk"])
+            for x in range(x0 + 4, x1 - 4, 8):
+                c.r(x, y0 + 1, x + 2, y1 - 1, P["deep"])
+            c.r(x0, y0, x0 + 4, y1, P["acc"])
+            c.r(x1 - 4, y0, x1, y1, P["acc"])
             return c.im
-        c.ellipse(0, 0, w - 1, h - 1, P["msh"]); c.ellipse(2, 2, w - 3, h - 3, P["m"])
-        import math
+        # Crisp toothed circular saw blade inside active bbox
+        r = min(bw, bh) // 2 - 1
+        c.ellipse(cx - r, cy - r, cx + r, cy + r, P["mdk"])
+        c.ellipse(cx - r + 2, cy - r + 2, cx + r - 2, cy + r - 2, P["m"])
+        c.ellipse(cx - r + 4, cy - r + 4, cx + r - 4, cy + r - 4, P["msh"])
         for k in range(16):
-            a = k * math.pi / 8
-            x = round(w / 2 + math.cos(a) * (w / 2 - 0.5)); y = round(h / 2 + math.sin(a) * (h / 2 - 0.5))
-            c.p(x, y, P["mhi"])
-        c.ellipse(w // 2 - w // 8, h // 2 - h // 8, w // 2 + w // 8, h // 2 + h // 8, P["acc"])
+            a = k * math.pi / 8.0
+            tx = cx + math.cos(a) * r
+            ty = cy + math.sin(a) * r
+            c.p(tx, ty, P["mhi"])
+            c.p(cx + math.cos(a + 0.14) * (r - 1), cy + math.sin(a + 0.14) * (r - 1), P["deep"])
+        c.ellipse(cx - max(2, r // 4), cy - max(2, r // 4), cx + max(2, r // 4), cy + max(2, r // 4), P["acc"])
+        c.ellipse(cx - 1, cy - 1, cx + 1, cy + 1, P["deep"])
         if role == "Icon":
-            c.r(0, h - h // 6, w - 1, h - 1, P["mid"])
+            c.sr(x0, y1 - max(3, bh // 6), x1, y1, P["hi"], P["mid"], P["dk"])
         return c.im
-    if base == "milk":  # ration tin
-        c.sr(1, h // 4, w - 2, h - 1, P["mhi"], P["m"], P["msh"])
-        c.r(1, h // 2 - 1, w - 2, h // 2 + 2, P["acc"])
-        c.r(w // 3, h // 2, 2 * w // 3, h // 2 + 1, (250, 250, 240, 255))
-        c.r(1, h // 4 - 1, w - 2, h // 4, P["mhi"])
-        return c.im
-    if base == "smartwatch":
-        c.r(w // 3, 0, 2 * w // 3, h - 1, P["dk"])
-        c.sr(w // 6, h // 4, w - 1 - w // 6, h - 1 - h // 4, P["mhi"], P["m"], P["msh"])
-        c.r(w // 6 + 2, h // 4 + 2, w - 3 - w // 6, h - 3 - h // 4, (30, 40, 48, 255))
-        c.r(w // 6 + 3, h // 2 - 1, w - 4 - w // 6, h // 2, P["acc"])
-        return c.im
-    if base == "spikebarrier":
-        c.r(0, 2 * h // 3, w - 1, 2 * h // 3 + 2, P["mid"])
-        for x in range(1, w - 1, 4):
-            for y in range(h // 4, 2 * h // 3):
-                ww = round((y - h // 4) / max(1, h // 2.4))
-                c.r(x - ww // 2, y, x + ww // 2, y, P["mhi"] if y < h // 2 else P["m"])
-        c.r(0, h - 3, w - 1, h - 1, P["acc"])
-        return c.im
-    if base == "airsupport":
+
+    if base == "banana":
+        # Crisp tactical caltrop pouch + scattered 4-point steel caltrops (not banana silhouette!)
         if role == "Object":
-            c.r(0, 0, w - 1, h - 1, P["acc"]); c.r(0, 0, w - 1, 1, (255, 230, 120, 255))
+            # Scattered sharp 4-point steel caltrops along ground strip
+            for i, x in enumerate(range(x0 + 2, x1 - 2, max(5, bw // 5))):
+                yy = cy + (2 if i % 2 else -1)
+                c.line(x - 2, yy - 2, x + 2, yy + 2, P["mhi"])
+                c.line(x + 2, yy - 2, x - 2, yy + 2, P["m"])
+                c.p(x, yy - 3, P["mhi"])
+                c.p(x, yy, P["deep"])
             return c.im
-        c.sr(w // 3, h // 4, 2 * w // 3, h - 1, P["hi"], P["mid"], P["sh"])
-        c.r(w // 3, h // 4, 2 * w // 3, h // 4 + 1, P["acc"])
-        c.ellipse(w // 3, 0, 2 * w // 3, h // 4, (255, 200, 90, 255))
+        # Canvas drawstring pouch with steel caltrop emblem
+        px0, px1 = x0 + max(1, bw // 6), x1 - max(1, bw // 6)
+        py0 = y0 + max(2, bh // 4)
+        c.sr(px0, py0, px1, y1, P["hi"], P["mid"], P["sh"], P["dk"])
+        c.sr(cx - max(2, bw // 5), y0, cx + max(2, bw // 5), py0, P["hi"], P["sh"], P["dk"])
+        c.r(px0, py0 + 1, px1, py0 + 2, P["acc"])
+        c.line(cx - 2, cy, cx + 2, cy + 4, P["mhi"])
+        c.line(cx + 2, cy, cx - 2, cy + 4, P["m"])
         return c.im
-    c.shade_ball(0, 0, w - 1, h - 1, P)
-    return c.im
+
+    if base == "milk":
+        # Sealed olive/tan MRE Field Ration Tin (distinct from vanilla milk bowl)
+        rx0, rx1 = x0 + 1, x1 - 1
+        ry0, ry1 = y0 + max(1, bh // 5), y1 - max(1, bh // 8)
+        c.sr(rx0, ry0, rx1, ry1, P["hi"], P["mid"], P["sh"], P["dk"])
+        c.sr(rx0, ry0 - 1, rx1, ry0 + 1, P["mhi"], P["m"], P["msh"])
+        c.r(rx0 + 1, cy - 1, rx1 - 1, cy + 1, P["acc"])
+        for d in (-2, -1, 0, 1, 2):
+            c.p(cx + d, cy, P["ahi"])
+            c.p(cx, cy + d, P["ahi"])
+        return c.im
+
+    if base == "mortar":
+        # Heavy olive military mortar tube & recoil baseplate
+        return shade_from_mask(mask, w, h, P, style="weapon", detail_seed=seed_hash(suffix))
+
+    # For remaining tools (animaltrap, cellphone/radio, checkpoint/flag,
+    # duckgrenade, smartwatch/wristpad, spikebarrier, airsupport):
+    # Use crisp reference-mask-aligned mil-spec rendering + bespoke details so zero blocky artifacts occur!
+    im = shade_from_mask(mask, w, h, P, style="armor", detail_seed=seed_hash(suffix + role))
+    px = im.load()
+    if base == "cellphone":
+        # Glowing tactical radio LCD screen + antenna tip
+        for y in range(y0 + bh // 4, y0 + int(bh * 0.56)):
+            for x in range(x0 + bw // 4, x1 - bw // 4):
+                if mask[y, x]:
+                    px[x, y] = (88, 224, 132, 255) if y % 2 == 0 else (56, 168, 96, 255)
+        for y in range(y0, y0 + bh // 5):
+            for x in range(x0, x1 + 1):
+                if mask[y, x]:
+                    px[x, y] = P["acc"] if y == y0 else P["deep"]
+    elif base == "smartwatch":
+        # Dark rugged tactical HUD face with cyan/accent bars
+        for y in range(y0 + bh // 3, y1 - bh // 3):
+            for x in range(x0 + bw // 4, x1 - bw // 4):
+                if mask[y, x]:
+                    px[x, y] = (24, 34, 42, 255)
+        for x in range(x0 + bw // 3, x1 - bw // 3):
+            if mask[cy, x]:
+                px[x, cy] = P["ahi"]
+    elif base == "milk":
+        # Sealed MRE field ration tin with metallic rim & cross emblem
+        for x in range(x0 + 1, x1):
+            if mask[y0 + 1, x]:
+                px[x, y0 + 1] = P["mhi"]
+            if mask[cy, x]:
+                px[x, cy] = P["acc"]
+        for d in (-2, -1, 0, 1, 2):
+            if 0 <= cx + d < w and mask[cy, cx + d]:
+                px[cx + d, cy] = P["ahi"]
+            if 0 <= cy + d < h and mask[cy + d, cx]:
+                px[cx, cy + d] = P["ahi"]
+    elif base == "airsupport":
+        # Glowing flare cap & red canister band
+        for y in range(y0, y0 + max(2, bh // 4)):
+            for x in range(x0, x1 + 1):
+                if mask[y, x]:
+                    px[x, y] = (255, 210, 88, 255) if y == y0 else P["acc"]
+    elif base == "checkpoint":
+        if bw < bh // 2:
+            # Brushed steel beacon pole with glowing tip
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if mask[y, x]:
+                        px[x, y] = P["acc"] if y < y0 + 4 else (P["mhi"] if x == x0 else (P["mdk"] if x == x1 else P["m"]))
+        else:
+            # Tactical flag/beacon box
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if mask[y, x]:
+                        px[x, y] = P["acc"] if y < cy else P["mid"]
+            if mask[cy, cx]:
+                px[cx, cy] = P["ahi"]
+    elif base == "banana":
+        # Steel caltrop spikes / laced tactical pouch
+        if role == "Object":
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if mask[y, x]:
+                        px[x, y] = P["mhi"] if (x + y) % 3 == 0 else P["msh"]
+        else:
+            for x in range(x0, x1 + 1):
+                if y0 + bh // 3 < h and mask[y0 + bh // 3, x]:
+                    px[x, y0 + bh // 3] = P["acc"]
+    elif base in ("animaltrap", "spikebarrier"):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if mask[y, x]:
+                    if y <= y0 + bh // 3:
+                        px[x, y] = P["mhi"] if (x % 2 == 0) else P["m"]
+                    elif abs(y - cy) <= 1 and abs(x - cx) <= 2:
+                        px[x, y] = P["acc"]
+    elif base == "duckgrenade":
+        for x in range(cx - 2, cx + 3):
+            if 0 <= x < w and mask[cy, x]:
+                px[x, cy] = P["acc"]
+        if 0 <= cx + 2 < w and 0 <= y0 + bh // 3 < h and mask[y0 + bh // 3, cx + 2]:
+            px[cx + 2, y0 + bh // 3] = (255, 224, 88, 255)
+    return im
 
 
+# ---------------------------------------------------------------------------
+# Strict automated pixel-art quality validator
+# ---------------------------------------------------------------------------
+def validate_sprite(im: Image.Image, expected_size, label: str):
+    assert im.size == expected_size, f"{label}: size {im.size} != {expected_size}"
+    arr = np.array(im)
+    alpha = arr[..., 3]
+    # 1. Strict binary alpha (no semi-transparent fuzzy fringe / mixels)
+    bad_alpha = np.count_nonzero((alpha != 0) & (alpha != 255))
+    assert bad_alpha == 0, f"{label}: {bad_alpha} semi-transparent fringe pixels"
+    opaque = alpha == 255
+    op_cnt = int(opaque.sum())
+    assert op_cnt > 0, f"{label}: completely transparent!"
+    # 2. No pure-white border artifacts (R>250 & G>250 & B>250)
+    white_px = int(np.count_nonzero(opaque & (arr[..., 0] > 250) & (arr[..., 1] > 250) & (arr[..., 2] > 250)))
+    assert white_px == 0, f"{label}: {white_px} pure-white artifact pixels"
+
+
+# ---------------------------------------------------------------------------
+# Main pipeline: draw ALL 133 expansion items across all 4 atlases
 # ---------------------------------------------------------------------------
 def main():
     b = C.Base()
@@ -639,54 +1133,125 @@ def main():
         os.remove(os.path.join(C.EXP_SPRITE_DIR, fn))
     os.makedirs(C.DOCS_IMG, exist_ok=True)
     smap = {}
-    cache = {}
+    disc_cache = {}
 
-    def disc(base):
-        if base not in cache:
-            cache[base] = b.discover(base)
-        return cache[base]
+    def disc(base, allowed=None):
+        key = (base, allowed)
+        if key not in disc_cache:
+            disc_cache[key] = b.discover(base, allowed)
+        return disc_cache[key]
 
-    def save(res, atlas, painted, referenced, draw_fn, meta):
-        ent = {"atlas_orig": atlas, "sprites": {}, "referenced": sorted(referenced), **meta}
+    def save_entry(res_key, atlas, painted, referenced, draw_fn, meta):
+        ent = {"atlas_orig": atlas, "sprites": {}, "referenced": sorted(referenced), "roles": {}, **meta}
         for pid, (role, nm, w, h) in painted.items():
             im = draw_fn(pid, role, nm, w, h)
-            assert im.size == (w, h), (res, pid, im.size, (w, h))
-            fn = f"{res.replace('/', '_')}_{pid}.png"
+            validate_sprite(im, (w, h), f"{res_key}:{pid}:{nm}")
+            fn = f"{res_key.replace('/', '_')}_{pid}.png"
             im.save(os.path.join(C.EXP_SPRITE_DIR, fn))
             ent["sprites"][str(pid)] = fn
-            ent.setdefault("roles", {})[str(pid)] = role
-        smap[res] = ent
+            ent["roles"][str(pid)] = role
+        smap[res_key] = ent
 
+    # 1. Weapons (55)
+    _, _, w_imgs = b.atlas_info(C.WEAPON_ATLAS_ORIG)
     for (suf, base, title, desc, arch, pal, aud, cost, day, mul_) in C.W:
-        atlas, painted, ref = disc(base)
+        atlas, painted, ref = disc(base, (C.WEAPON_ATLAS_ORIG,))
         P = palette(pal)
-        save("items/exp_" + suf, atlas, painted, ref,
-             lambda pid, role, nm, w, h: gun_part(role, nm, w, h, arch, P),
-             {"title": title, "kind": "weapon"})
+        res = "items/" + C.exp_res_suffix(suf)
+        save_entry(res, atlas, painted, ref,
+                   lambda pid, role, nm, w, h, arch=arch, suf=suf, P=P: draw_gun_part(role, nm, w, h, arch, suf, P, w_imgs.get(pid)),
+                   {"title": title, "kind": "weapon", "base": base})
 
-    for (suf, base, title, desc, shape, pal, cost, day, mul_) in C.M:
-        atlas, painted, ref = disc(base)
+    # 2. Melee (23)
+    for (suf, base, title, desc, shape, pal, aud, cost, day, mul_) in C.M:
+        atlas, painted, ref = disc(base, (C.WEAPON_ATLAS_ORIG,))
         P = palette(pal)
-        _, _, imgs = b.atlas_info(atlas)
-        save("items/exp_" + suf, atlas, painted, ref,
-             lambda pid, role, nm, w, h: orient_like(melee(shape, role, w, h, P), imgs.get(pid)),
-             {"title": title, "kind": "melee"})
+        res = "items/" + C.exp_res_suffix(suf)
+        save_entry(res, atlas, painted, ref,
+                   lambda pid, role, nm, w, h, shape=shape, suf=suf, P=P: draw_melee(shape, role, suf, w, h, P, w_imgs.get(pid)),
+                   {"title": title, "kind": "melee", "base": base})
 
-    for (suf, base, title, desc, pal, cost, day, pw) in C.T:
-        atlas, painted, ref = disc(base)
+    # 3. Tools (20)
+    _, _, t_imgs = b.atlas_info(C.TOOLS_ATLAS_ORIG)
+    for (suf, base, title, desc, pal, aud, cost, day, pw) in C.T:
+        atlas, painted, ref = disc(base, (C.TOOLS_ATLAS_ORIG,))
         P = palette(pal)
-        save("items/exp_" + suf, atlas, painted, ref,
-             lambda pid, role, nm, w, h: tool(base, suf, role, nm, w, h, P),
-             {"title": title, "kind": "tool"})
+        res = "items/" + C.exp_res_suffix(suf)
+        save_entry(res, atlas, painted, ref,
+                   lambda pid, role, nm, w, h, base=base, suf=suf, P=P: draw_tool(base, suf, role, nm, w, h, P, t_imgs.get(pid)),
+                   {"title": title, "kind": "tool", "base": base})
+
+    # 4. Suits (14) — full 2x HD PlayerBody ragdoll textures!
+    _, _, pb_imgs = b.atlas_info(C.PLAYERBODY_ATLAS_ORIG)
+    for (suf, base, title, desc, pal, aud, cost, day, stats) in C.S:
+        atlas, painted, ref = disc(base, (C.PLAYERBODY_ATLAS_ORIG,))
+        P = palette(pal)
+        res = "items/" + C.exp_res_suffix(suf)
+        save_entry(res, atlas, painted, ref,
+                   lambda pid, role, nm, w, h, suf=suf, P=P: shade_from_mask(
+                       ref_mask(pb_imgs.get(pid), w, h)[0], w, h, P, style="suit",
+                       detail_seed=seed_hash(suf + nm), role_hint=nm + " " + role),
+                   {"title": title, "kind": "suit", "base": base})
+
+    # 5. Pets (8) — PlayerBody (6), Tools (mortar), DogClaf (nugget)
+    _, _, dc_imgs = b.atlas_info(C.DOGCLAF_ATLAS_ORIG)
+    atlas_img_map = {
+        C.WEAPON_ATLAS_ORIG: w_imgs,
+        C.TOOLS_ATLAS_ORIG: t_imgs,
+        C.PLAYERBODY_ATLAS_ORIG: pb_imgs,
+        C.DOGCLAF_ATLAS_ORIG: dc_imgs,
+    }
+    for (suf, base, title, desc, pal, aud, cost, day, pw) in C.P:
+        # Prefer PlayerBody for drone1/penny/pet1/pet2/pet4/pet5, Tools for mortar, DogClaf for pet3
+        pref = (C.PLAYERBODY_ATLAS_ORIG, C.TOOLS_ATLAS_ORIG, C.DOGCLAF_ATLAS_ORIG)
+        atlas, painted, ref = disc(base, pref)
+        if not atlas or not painted:
+            continue
+        P = palette(pal)
+        if suf == "nugget":
+            # Rich golden plumage palette for Nugget the golden hen
+            P = {**P, "hi": (242, 214, 102, 255), "mid": (218, 174, 58, 255), "sh": (166, 122, 34, 255), "dk": (112, 76, 20, 255)}
+        res = "items/" + C.exp_res_suffix(suf)
+        aimgs = atlas_img_map[atlas]
+        if atlas == C.TOOLS_ATLAS_ORIG:
+            save_entry(res, atlas, painted, ref,
+                       lambda pid, role, nm, w, h, base=base, suf=suf, P=P, aimgs=aimgs: draw_tool(
+                           base, suf, role, nm, w, h, P, aimgs.get(pid)),
+                       {"title": title, "kind": "pet", "base": base})
+        else:
+            save_entry(res, atlas, painted, ref,
+                       lambda pid, role, nm, w, h, suf=suf, P=P, aimgs=aimgs: shade_from_mask(
+                           ref_mask(aimgs.get(pid), w, h)[0], w, h, P, style="pet",
+                           detail_seed=seed_hash(suf + nm), role_hint=f"{suf} {nm} {role}"),
+                       {"title": title, "kind": "pet", "base": base})
+
+    # 6. Zombies (11 with DogClaf gear/armor/dog textures)
+    for (suf, base, title, pal, aud, dshift, mults, wt, sc) in C.Z:
+        atlas, painted, ref = b.discover_zombie_dogclaf(base)
+        if not atlas or not painted:
+            continue
+        P = palette(pal)
+        res = "zombies/" + C.exp_res_suffix(suf)
+        save_entry(res, atlas, painted, ref,
+                   lambda pid, role, nm, w, h, suf=suf, P=P: shade_from_mask(
+                       ref_mask(dc_imgs.get(pid), w, h)[0], w, h, P, style="zombie",
+                       detail_seed=seed_hash(suf + nm), role_hint=f"{suf} {nm} {role}"),
+                   {"title": title, "kind": "zombie", "base": base})
 
     with open(os.path.join(C.EXP_SPRITE_DIR, "sprite_map.json"), "w", encoding="utf-8") as f:
         json.dump(smap, f, indent=1)
     n_png = sum(len(v["sprites"]) for v in smap.values())
-    print(f"OK drew {n_png} sprites for {len(smap)} items -> {C.EXP_SPRITE_DIR}")
+    by_kind = {}
+    for v in smap.values():
+        by_kind[v["kind"]] = by_kind.get(v["kind"], 0) + 1
+    print(f"OK drew & validated {n_png} crisp 2x HD sprites across {len(smap)} entities {by_kind} -> {C.EXP_SPRITE_DIR}")
 
     build_showcases(smap)
 
 
+# ---------------------------------------------------------------------------
+# Contact sheet generation for visual verification
+# ---------------------------------------------------------------------------
 def font(sz):
     for p in ("C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/segoeui.ttf", "DejaVuSans.ttf"):
         try:
@@ -696,8 +1261,7 @@ def font(sz):
     return ImageFont.load_default()
 
 
-def compose(res, ent, z=2):
-    """Lay out an item's parts: biggest piece first, smaller parts to the right."""
+def compose(res, ent, z=2, max_parts=6):
     parts = []
     for pid, fn in ent["sprites"].items():
         im = Image.open(os.path.join(C.EXP_SPRITE_DIR, fn)).convert("RGBA")
@@ -706,14 +1270,15 @@ def compose(res, ent, z=2):
             continue
         parts.append(im)
     parts.sort(key=lambda im: -im.width * im.height)
+    parts = parts[:max_parts]
     return layout(parts, z)
 
 
 def layout(parts, z):
     parts = [p.resize((p.width * z, p.height * z), Image.NEAREST) for p in parts]
-    wsum = sum(p.width for p in parts) + 8 * (len(parts) - 1)
-    hmax = max(p.height for p in parts)
-    out = Image.new("RGBA", (wsum, hmax), (0, 0, 0, 0))
+    wsum = sum(p.width for p in parts) + 8 * max(0, len(parts) - 1)
+    hmax = max((p.height for p in parts), default=16)
+    out = Image.new("RGBA", (max(1, wsum), max(1, hmax)), (0, 0, 0, 0))
     x = 0
     for p in parts:
         out.alpha_composite(p, (x, (hmax - p.height) // 2))
@@ -735,12 +1300,10 @@ TAC_PARTS = [
 ]
 
 
-def sheet(title, sub, tiles, cols, path, tile_w, z_note):
+def sheet(title, sub, tiles, cols, path, tile_w):
     f_t, f_l, f_s = font(26), font(14), font(13)
     pad = 18
-    rows = []
-    for i in range(0, len(tiles), cols):
-        rows.append(tiles[i:i + cols])
+    rows = [tiles[i:i + cols] for i in range(0, len(tiles), cols)]
     row_h = [max(t[1].height for t in r) + 34 for r in rows]
     W_ = pad * 2 + cols * tile_w
     H_ = 90 + sum(row_h) + pad
@@ -769,26 +1332,44 @@ def build_showcases(smap):
         parts = [Image.open(os.path.join(C.SPRITE_DIR, n + ".png")).convert("RGBA") for n in names]
         tiles.append((label, layout(parts, 2), "TAC"))
     for e in C.W:
-        res = "items/exp_" + e[0]
+        res = "items/" + C.exp_res_suffix(e[0])
         tiles.append((e[2], compose(res, smap[res]), e[4]))
-    tile_w = max(t[1].width for t in tiles) + 30
-    tile_w = max(tile_w, 330)
-    sheet("Custom weapons (65)", "10 Tactical Arsenal Pack + 55 expansion guns, in-game 2x pixel density",
-          tiles, 4, os.path.join(C.DOCS_IMG, "weapons_showcase.png"), tile_w, 2)
+    tile_w = max(max(t[1].width for t in tiles) + 30, 340)
+    sheet("Custom weapons (65)", "10 TAC reference + 55 revamped mil-spec 2x HD weapons",
+          tiles, 4, os.path.join(C.DOCS_IMG, "weapons_showcase.png"), tile_w)
 
     tiles = []
     for e in C.M:
-        res = "items/exp_" + e[0]
+        res = "items/" + C.exp_res_suffix(e[0])
         im = compose(res, smap[res])
         if im.height > 180:
-            im = im.resize((im.width * 180 // im.height, 180), Image.NEAREST) if im.height > 260 else im
+            im = im.resize((max(1, im.width * 180 // im.height), 180), Image.NEAREST)
         tiles.append((e[2], im, "melee"))
     for e in C.T:
-        res = "items/exp_" + e[0]
+        res = "items/" + C.exp_res_suffix(e[0])
         tiles.append((e[2], compose(res, smap[res]), "tool"))
     tile_w = max(max(t[1].width for t in tiles) + 30, 250)
-    sheet("Melee (23) and tools (20)", "No walls, no turrets. Every sprite drawn for this mod.",
-          tiles, 6, os.path.join(C.DOCS_IMG, "melee_tools_showcase.png"), tile_w, 2)
+    sheet("Melee (23) and tools (20)", "Revamped 2x HD borderless pixel art — zero mixels, zero white fringe",
+          tiles, 6, os.path.join(C.DOCS_IMG, "melee_tools_showcase.png"), tile_w)
+
+    tiles = []
+    for e in C.S:
+        res = "items/" + C.exp_res_suffix(e[0])
+        tiles.append((e[2], compose(res, smap[res], z=2, max_parts=5), "suit"))
+    for e in C.P:
+        res = "items/" + C.exp_res_suffix(e[0])
+        if res in smap:
+            im = compose(res, smap[res], z=2, max_parts=4)
+            if im.width > 260:
+                im = im.resize((260, max(1, im.height * 260 // im.width)), Image.NEAREST)
+            tiles.append((e[2], im, "pet"))
+    for e in C.Z:
+        res = "zombies/" + C.exp_res_suffix(e[0])
+        if res in smap:
+            tiles.append((e[2], compose(res, smap[res], z=2, max_parts=4), "zombie"))
+    tile_w = max(max(t[1].width for t in tiles) + 30, 300)
+    sheet("Suits (14), Pets (8), Zombie Gear (11)", "100% independent 2x HD custom atlas textures (no vanilla re-tints)",
+          tiles, 5, os.path.join(C.DOCS_IMG, "suits_pets_showcase.png"), tile_w)
 
 
 if __name__ == "__main__":

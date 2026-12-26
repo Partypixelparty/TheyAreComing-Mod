@@ -48,6 +48,7 @@ public class ModMenuActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ModApp.initLifecycle(this);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -64,7 +65,7 @@ public class ModMenuActivity extends Activity {
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("TAC Mod Menu");
+        sub.setText("Re-TACCED Mod Menu");
         sub.setTextColor(0xFF36C98B);
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         sub.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
@@ -169,13 +170,51 @@ public class ModMenuActivity extends Activity {
         }
     }
 
+    private boolean isIntroEnabled() {
+        try {
+            java.io.File f = new java.io.File(getFilesDir(), "mod_config.txt");
+            if (!f.exists()) return true;
+            try (java.io.BufferedReader br = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(new java.io.FileInputStream(f), java.nio.charset.StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    line = line.trim();
+                    if (line.startsWith("intro_enabled=")) {
+                        String v = line.substring("intro_enabled=".length()).trim();
+                        return "1".equals(v) || "true".equalsIgnoreCase(v);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return true;
+    }
+
     private void enterGame(boolean withMod) {
         if (started) return;
         started = true;
+        ModApp.initLifecycle(this);
+        if (isIntroEnabled()) {
+            try {
+                Intent intro = new Intent(this, ReTaccedIntroActivity.class);
+                intro.putExtra(ReTaccedIntroActivity.EXTRA_WITH_MOD, withMod);
+                intro.putExtra(ReTaccedIntroActivity.EXTRA_REPLAY_ONLY, false);
+                startActivity(intro);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                finish();
+                return;
+            } catch (Throwable t) {
+                android.util.Log.w("TACMod", "intro launch fallback to game", t);
+            }
+        }
         if (withMod) {
+            ModApp.setOverlayEnabled(true);
             if (ModApp.loadNative(this)) {
                 ModApp.startOverlay(this);
             }
+        } else {
+            ModApp.setOverlayEnabled(false);
+            ModApp.stopOverlay(this);
         }
         try {
             Intent i = new Intent();

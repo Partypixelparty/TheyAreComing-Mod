@@ -219,8 +219,10 @@ public class ModOverlayService extends Service {
     private int menuSize = 1;
     private int menuLayout = 0;
     private boolean showDesc = true;
+    private boolean introEnabled = true;
     private int selectedGroup = G_COMBAT;
     private boolean currentSettings = false;
+    private boolean currentCodex = false;
 
     private boolean undoAvailable = false;
     private boolean[] undoValues = null;
@@ -229,6 +231,8 @@ public class ModOverlayService extends Service {
     private boolean updating = false;
     private boolean expanded = false;
     private boolean attached = false;
+    private boolean statusRunning = false;
+    private boolean destroyed = false;
 
     /* Current style values */
     private int panelWidthDp, panelCapDp, bubbleDp, hiddenBubbleDp, panelPadDp;
@@ -248,6 +252,7 @@ public class ModOverlayService extends Service {
     private TextView bubble;
     private TextView titleText;
     private TextView statusText;
+    private TextView codexBtn;
     private TextView actionBtn;
     private LinearLayout presetsRow;
     private HorizontalScrollView tabScroll;
@@ -265,12 +270,46 @@ public class ModOverlayService extends Service {
     private final Runnable statusTick = new Runnable() {
         @Override
         public void run() {
+            if (!statusRunning || destroyed || !attached) return;
             try {
                 updateEngineStatus();
             } catch (Throwable t) {
                 Log.e(TAG, "status tick failed", t);
             }
-            handler.postDelayed(this, 1000);
+            if (statusRunning && !destroyed && attached) {
+                handler.postDelayed(this, 1000);
+            }
+        }
+    };
+    private final ModApp.GameLifecycleListener lifecycleListener = new ModApp.GameLifecycleListener() {
+        @Override
+        public void onGameForeground() {
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    handleGameForeground();
+                }
+            });
+        }
+
+        @Override
+        public void onGameBackground() {
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    handleGameBackground();
+                }
+            });
+        }
+
+        @Override
+        public void onGameClosed() {
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    handleGameClosed();
+                }
+            });
         }
     };
 
@@ -346,6 +385,7 @@ public class ModOverlayService extends Service {
         menuSize = 1;
         menuLayout = 0;
         showDesc = true;
+        introEnabled = true;
         selectedGroup = G_COMBAT;
         int cfgVersion = 0;
         File f = configFile();
@@ -388,6 +428,8 @@ public class ModOverlayService extends Service {
                     menuLayout = clamp(parseInt(val, 0), 0, 2);
                 } else if ("menu_desc".equals(key)) {
                     showDesc = "1".equals(val) || "true".equalsIgnoreCase(val);
+                } else if ("intro_enabled".equals(key)) {
+                    introEnabled = "1".equals(val) || "true".equalsIgnoreCase(val);
                 } else if ("menu_tab".equals(key)) {
                     selectedGroup = clamp(parseInt(val, G_COMBAT), 0, 4);
                 } else {
@@ -427,6 +469,7 @@ public class ModOverlayService extends Service {
         sb.append("menu_size=").append(menuSize).append('\n');
         sb.append("menu_layout=").append(menuLayout).append('\n');
         sb.append("menu_desc=").append(showDesc ? '1' : '0').append('\n');
+        sb.append("intro_enabled=").append(introEnabled ? '1' : '0').append('\n');
         sb.append("menu_tab=").append(selectedGroup).append('\n');
         byte[] data = sb.toString().getBytes(StandardCharsets.UTF_8);
         File dir = getFilesDir();
@@ -730,7 +773,7 @@ public class ModOverlayService extends Service {
         topRow.setGravity(Gravity.CENTER_VERTICAL);
 
         titleText = new TextView(this);
-        titleText.setText("TAC MOD");
+        titleText.setText("RE-TACCED MOD");
         titleText.setTextColor(TEXT);
         titleText.setTextSize(TypedValue.COMPLEX_UNIT_SP, headerSp);
         titleText.setTypeface(Typeface.DEFAULT_BOLD);
@@ -738,6 +781,21 @@ public class ModOverlayService extends Service {
         titleText.setSingleLine(true);
         topRow.addView(titleText, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        codexBtn = makeTextButton("Lore", 0xFF21364A, 0xFF93C5FD, btnSp - 0.5f);
+        codexBtn.setPadding(dp(8), dp(3), dp(8), dp(3));
+        codexBtn.setIncludeFontPadding(false);
+        codexBtn.setBackground(rounded(0xFF21364A, 7));
+        codexBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                toggleCodexView();
+            }
+        });
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.rightMargin = dp(4);
+        topRow.addView(codexBtn, clp);
 
         actionBtn = makeTextButton("Settings", BTN_BG, BTN_TEXT, btnSp - 0.5f);
         actionBtn.setPadding(dp(8), dp(3), dp(8), dp(3));
@@ -948,15 +1006,39 @@ public class ModOverlayService extends Service {
 
     private void applyHeaderMode() {
         if (titleText == null) return;
-        titleText.setText(currentSettings ? "MENU SETTINGS" : "TAC MOD");
+        boolean subMode = currentSettings || currentCodex;
+        if (currentCodex) {
+            titleText.setText("SITE-09 CODEX");
+        } else if (currentSettings) {
+            titleText.setText("MENU SETTINGS");
+        } else {
+            titleText.setText("RE-TACCED MOD");
+        }
+        if (codexBtn != null) {
+            codexBtn.setText(currentCodex ? "Back" : "Lore");
+            codexBtn.setBackground(rounded(currentCodex ? ACCENT_BG : 0xFF21364A, 7));
+            codexBtn.setTextColor(currentCodex ? ACCENT_TEXT : 0xFF93C5FD);
+        }
         actionBtn.setText(currentSettings ? "Done" : "Settings");
-        actionBtn.setBackground(rounded(currentSettings ? ACCENT_BG : BTN_BG, 9));
+        actionBtn.setBackground(rounded(currentSettings ? ACCENT_BG : BTN_BG, 7));
         actionBtn.setTextColor(currentSettings ? ACCENT_TEXT : BTN_TEXT);
         if (presetsRow != null) {
-            presetsRow.setVisibility(currentSettings ? View.GONE : View.VISIBLE);
+            presetsRow.setVisibility(subMode ? View.GONE : View.VISIBLE);
         }
         if (tabScroll != null) {
-            tabScroll.setVisibility(currentSettings ? View.GONE : View.VISIBLE);
+            tabScroll.setVisibility(subMode ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    private void toggleCodexView() {
+        try {
+            setOverlayFocusable(false, null);
+            currentCodex = !currentCodex;
+            if (currentCodex) currentSettings = false;
+            applyHeaderMode();
+            rebuildContent();
+        } catch (Throwable t) {
+            Log.e(TAG, "toggleCodexView failed", t);
         }
     }
 
@@ -964,6 +1046,7 @@ public class ModOverlayService extends Service {
         try {
             setOverlayFocusable(false, null);
             currentSettings = !currentSettings;
+            if (currentSettings) currentCodex = false;
             applyHeaderMode();
             rebuildContent();
         } catch (Throwable t) {
@@ -974,9 +1057,10 @@ public class ModOverlayService extends Service {
     private void selectGroup(int group) {
         try {
             setOverlayFocusable(false, null);
-            if (selectedGroup == group && !currentSettings) return;
+            if (selectedGroup == group && !currentSettings && !currentCodex) return;
             selectedGroup = clamp(group, 0, 4);
             currentSettings = false;
+            currentCodex = false;
             applyHeaderMode();
             saveConfig();
             rebuildContent();
@@ -1008,7 +1092,9 @@ public class ModOverlayService extends Service {
             Arrays.fill(switches, null);
             Arrays.fill(cards, null);
             updateTabStyles();
-            if (currentSettings) {
+            if (currentCodex) {
+                buildCodexContent();
+            } else if (currentSettings) {
                 buildSettingsContent();
             } else {
                 buildFeatureContent();
@@ -1880,8 +1966,71 @@ public class ModOverlayService extends Service {
         hideCard.addView(hideBtn);
         LinearLayout.LayoutParams hclp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hclp.bottomMargin = dp(4);
+        hclp.bottomMargin = dp(cardGapDp);
         contentBox.addView(hideCard, hclp);
+
+        LinearLayout introCard = new LinearLayout(this);
+        introCard.setOrientation(LinearLayout.HORIZONTAL);
+        introCard.setGravity(Gravity.CENTER_VERTICAL);
+        introCard.setPadding(dp(cardPadH), dp(cardPadV), dp(cardPadH - 2), dp(cardPadV));
+        introCard.setBackground(cardBackground(introEnabled));
+
+        LinearLayout introTexts = new LinearLayout(this);
+        introTexts.setOrientation(LinearLayout.VERTICAL);
+        introTexts.setLayoutParams(new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView it = new TextView(this);
+        it.setText("Cinematic Intro on Launch");
+        it.setTextColor(TEXT);
+        it.setTextSize(TypedValue.COMPLEX_UNIT_SP, titleSp);
+        it.setTypeface(Typeface.DEFAULT_BOLD);
+        introTexts.addView(it);
+        TextView id = new TextView(this);
+        id.setText("Play the animated Re-TACCED intro with sound when starting the game (tap to skip).");
+        id.setTextColor(SUBTEXT);
+        id.setTextSize(TypedValue.COMPLEX_UNIT_SP, descSp);
+        introTexts.addView(id);
+        introCard.addView(introTexts);
+
+        Switch introSwitch = new Switch(this);
+        introSwitch.setShowText(false);
+        introSwitch.setChecked(introEnabled);
+        introSwitch.setThumbTintList(new ColorStateList(
+                new int[][]{new int[]{android.R.attr.state_checked}, new int[]{-android.R.attr.state_checked}},
+                new int[]{ACCENT, 0xFF7D8896}));
+        introSwitch.setTrackTintList(new ColorStateList(
+                new int[][]{new int[]{android.R.attr.state_checked}, new int[]{-android.R.attr.state_checked}},
+                new int[]{0xFF1F6B55, 0xFF333D4B}));
+        introSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                try {
+                    introEnabled = isChecked;
+                    introCard.setBackground(cardBackground(isChecked));
+                    saveConfig();
+                } catch (Throwable t) {
+                    Log.e(TAG, "intro toggle failed", t);
+                }
+            }
+        });
+        introCard.addView(introSwitch);
+        LinearLayout.LayoutParams iclp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        iclp.bottomMargin = dp(cardGapDp);
+        contentBox.addView(introCard, iclp);
+
+        TextView replayBtn = makeTextButton("Replay Re-TACCED Intro", ACCENT_BG, ACCENT_TEXT, btnSp);
+        replayBtn.setPadding(dp(10), dp(9), dp(10), dp(9));
+        replayBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                replayCinematicIntro();
+            }
+        });
+        LinearLayout.LayoutParams rplp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rplp.topMargin = dp(4);
+        contentBox.addView(replayBtn, rplp);
 
         TextView resetBtn = makeTextButton("Reset Menu Settings", BTN_BG, BTN_TEXT, btnSp);
         resetBtn.setPadding(dp(10), dp(9), dp(10), dp(9));
@@ -1907,6 +2056,116 @@ public class ModOverlayService extends Service {
         flp.topMargin = dp(14);
         flp.bottomMargin = dp(6);
         contentBox.addView(footer, flp);
+    }
+
+    private void replayCinematicIntro() {
+        try {
+            setExpanded(false);
+            Intent i = new Intent(this, ReTaccedIntroActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            i.putExtra(ReTaccedIntroActivity.EXTRA_REPLAY_ONLY, true);
+            startActivity(i);
+        } catch (Throwable t) {
+            Log.e(TAG, "replayCinematicIntro failed", t);
+            Toast.makeText(this, "Could not launch intro preview", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void addCodexCard(String badge, String heading, String body, int accentColor) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(cardPadH), dp(cardPadV + 2), dp(cardPadH), dp(cardPadV + 2));
+        card.setBackground(roundedStroke(CARD, CARD_STROKE, 1, cardRadiusDp));
+
+        TextView b = new TextView(this);
+        b.setText(badge);
+        b.setTextColor(accentColor);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(8.5f, descSp - 0.5f));
+        b.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        card.addView(b);
+
+        TextView h = new TextView(this);
+        h.setText(heading);
+        h.setTextColor(TEXT);
+        h.setTextSize(TypedValue.COMPLEX_UNIT_SP, titleSp);
+        h.setTypeface(Typeface.DEFAULT_BOLD);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hlp.topMargin = dp(2);
+        card.addView(h, hlp);
+
+        TextView t = new TextView(this);
+        t.setText(body);
+        t.setTextColor(SUBTEXT);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, descSp);
+        t.setLineSpacing(0f, 1.15f);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tlp.topMargin = dp(4);
+        card.addView(t, tlp);
+
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.bottomMargin = dp(cardGapDp + 2);
+        contentBox.addView(card, clp);
+    }
+
+    private void buildCodexContent() {
+        addSectionLabel("VAULT SITE-09 // DECLASSIFIED ARCHIVE");
+
+        addCodexCard(
+                "FILE 01 // DIRECTIVE RE-TACCED",
+                "The Ambush of Convoy RE-TACCED",
+                "Beneath Dr. Reedham's basement sat Vault Site-09, a covert Tactical Arsenal Command (TAC) R&D bunker. During Week 1, Convoy RE-TACCED attempted to evacuate 10 sealed biometric drop-pods down Highway 9, escorted by Nightwatch contractors and Precinct-9 riot teams. The convoy fell when Commander Vance mutated inside his experimental crimson juggernaut rig—creating the Overlord Dreadnought.",
+                ACCENT_TEXT
+        );
+
+        addCodexCard(
+                "FILE 02 // EXPERIMENTAL WEAPONS",
+                "The 10 Biometric Drop-Pods (Day 5–16)",
+                "As you survive each day, Site-09's relay decrypts another drop-pod along Highway 9:\n"
+                        + "• Pod #01 (D5): Riot-X12 Flak Cannon — 4-gauge hallway breacher\n"
+                        + "• Pod #02 (D6): Wraith-44 Vector — Site-09 tunnel SMG\n"
+                        + "• Pod #03 (D7): Spectre-9K PDW — Operator SPECTER's whisper PDW\n"
+                        + "• Pod #05 (D8): Phantom-VSS Blackout — subsonic night DMR\n"
+                        + "• Pod #06/#08 (D9): MK-9 Viper & Nova-12 Drum Auto\n"
+                        + "• Pod #04 (D10): Helios-50 Railgun — Reedham's tungsten capacitor rifle\n"
+                        + "• Pod #09 (D11): Vulcan-7 SAW — 160-round blast-door LMG\n"
+                        + "• Pod #10 (D12): Hyperion-X Pulse — cloning-cell plasma repeater\n"
+                        + "• Pod #07 (D16): Titan-108 AMR — anti-Dreadnought cannon",
+                0xFF60E5FF
+        );
+
+        addCodexCard(
+                "FILE 03 // SUPPLY LINES",
+                "The 4 Factions Supplying Your Barricade",
+                "• TAC VAULT: Drop-pod prototypes, Titan Exo, Bastion EOD, Hawkeye Drone, Rosie Mk2 & Longbow Mortar.\n"
+                        + "• IRONWOOD MILITIA: Frontier rifles, WWII museum vaults, hunting bows, and loyal strays (Rex, Nugget, Sabre, Shadow, Grizzly).\n"
+                        + "• PRECINCT-9 & FOUNDRY: Police shotguns, riot & lineman gear, pry bars, buzzsaw traps & thermite.\n"
+                        + "• NIGHTWATCH OPS: Spec-ops carbines, DMRs, martial blades from District-4 & heavy explosives.",
+                0xFFF0B050
+        );
+
+        addCodexCard(
+                "FILE 04 // THREAT ASSESSMENT",
+                "Sector-07 Infected & Overlord Dreadnought",
+                "The outbreak swallowed the crews sent to stop it: Highway Road Ghouls & Biker Rushers, Foundry Charred Firemen, Sump Bile Spitters & Bloated Tanks, Precinct-9 Patrol Walkers & Riot Shield Husks, Nightwatch Sprinter Soldiers, Toxic Troopers, and after Day 10—the towering Overlord Dreadnought (2.5x HP, 4x bounty).",
+                DANGER_TEXT
+        );
+
+        TextView replayBtn = makeTextButton("Replay Re-TACCED Cinematic Intro", ACCENT_BG, ACCENT_TEXT, btnSp);
+        replayBtn.setPadding(dp(10), dp(9), dp(10), dp(9));
+        replayBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                replayCinematicIntro();
+            }
+        });
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = dp(4);
+        rlp.bottomMargin = dp(8);
+        contentBox.addView(replayBtn, rlp);
     }
 
     private void addSectionLabel(String label) {
@@ -1973,6 +2232,7 @@ public class ModOverlayService extends Service {
         try {
             hidden = true;
             currentSettings = false;
+            currentCodex = false;
             applyHeaderMode();
             rebuildContent();
             saveConfig();
@@ -1988,7 +2248,9 @@ public class ModOverlayService extends Service {
             menuLayout = 0;
             menuOpacity = 100;
             showDesc = true;
+            introEnabled = true;
             selectedGroup = G_COMBAT;
+            currentCodex = false;
             hidden = false;
             hasRestore = false;
             saveConfig();
@@ -2003,14 +2265,13 @@ public class ModOverlayService extends Service {
             boolean wasAttached = attached;
             boolean wasExpanded = expanded;
             if (wasAttached) {
-                try {
-                    wm.removeView(root);
-                } catch (Exception ignored) {
-                }
-                attached = false;
+                detachRoot();
             }
             buildUi();
-            attachRoot(wasExpanded);
+            if (ModApp.isGameInForeground()) {
+                attachRoot(wasExpanded);
+                if (attached) startStatusTick();
+            }
         } catch (Throwable t) {
             Log.e(TAG, "rebuildUiKeepState failed", t);
         }
@@ -2112,9 +2373,26 @@ public class ModOverlayService extends Service {
 
     /* ------------------------------ lifecycle ------------------------------ */
 
+    private void startStatusTick() {
+        if (destroyed || !attached) return;
+        statusRunning = true;
+        handler.removeCallbacks(statusTick);
+        handler.postDelayed(statusTick, 250);
+    }
+
+    private void stopStatusTick() {
+        statusRunning = false;
+        handler.removeCallbacks(statusTick);
+    }
+
     private void attachRoot(boolean open) {
         try {
-            if (wm == null || root == null) return;
+            if (destroyed || attached || wm == null || root == null) return;
+            if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+                Log.w(TAG, "overlay permission revoked; stopping service");
+                stopSelf();
+                return;
+            }
             panel.setVisibility(View.GONE);
             expanded = false;
             hasRestore = false;
@@ -2130,17 +2408,65 @@ public class ModOverlayService extends Service {
             } catch (Exception e) {
                 attached = false;
                 Log.e(TAG, "overlay addView failed", e);
-                Toast.makeText(this, "Could not show the overlay", Toast.LENGTH_LONG).show();
             }
         } catch (Throwable t) {
             Log.e(TAG, "attachRoot failed", t);
         }
     }
 
+    private void detachRoot() {
+        stopStatusTick();
+        try {
+            setOverlayFocusable(false, null);
+        } catch (Throwable ignored) {
+        }
+        expanded = false;
+        if (panel != null) {
+            try {
+                panel.setVisibility(View.GONE);
+            } catch (Throwable ignored) {
+            }
+        }
+        if (attached && wm != null && root != null) {
+            try {
+                wm.removeViewImmediate(root);
+            } catch (Throwable e1) {
+                try {
+                    wm.removeView(root);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        attached = false;
+    }
+
+    private void handleGameForeground() {
+        if (destroyed || !ModApp.isGameInForeground() || !ModApp.isOverlayEnabled()) return;
+        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+            detachRoot();
+            stopSelf();
+            return;
+        }
+        if (root == null) buildUi();
+        if (!attached) attachRoot(false);
+        if (attached) startStatusTick();
+    }
+
+    private void handleGameBackground() {
+        detachRoot();
+    }
+
+    private void handleGameClosed() {
+        ModApp.setOverlayEnabled(false);
+        detachRoot();
+        stopSelf();
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
         try {
+            ModApp.initLifecycle(this);
             if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
                 Log.w(TAG, "overlay permission missing; service stops");
                 stopSelf();
@@ -2164,8 +2490,10 @@ public class ModOverlayService extends Service {
             params.y = getResources().getDisplayMetrics().heightPixels / 4;
 
             buildUi();
-            attachRoot(false);
-            handler.postDelayed(statusTick, 400);
+            ModApp.setLifecycleListener(lifecycleListener);
+            if (ModApp.isGameInForeground() && ModApp.isOverlayEnabled()) {
+                handleGameForeground();
+            }
         } catch (Throwable t) {
             Log.e(TAG, "overlay service init failed", t);
             try {
@@ -2196,8 +2524,34 @@ public class ModOverlayService extends Service {
     }
 
     @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_UI_HIDDEN && !ModApp.isGameInForeground()) {
+            detachRoot();
+        }
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        ModApp.setOverlayEnabled(false);
+        detachRoot();
+        stopSelf();
+        super.onTaskRemoved(rootIntent);
+    }
+
+    @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        return START_STICKY;
+        if (!ModApp.isOverlayEnabled()) {
+            detachRoot();
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (ModApp.isGameInForeground()) {
+            handleGameForeground();
+        } else {
+            detachRoot();
+        }
+        return START_NOT_STICKY;
     }
 
     @Override
@@ -2207,15 +2561,13 @@ public class ModOverlayService extends Service {
 
     @Override
     public void onDestroy() {
-        setOverlayFocusable(false, null);
-        handler.removeCallbacks(statusTick);
-        if (attached && wm != null) {
-            try {
-                wm.removeView(root);
-            } catch (Exception ignored) {
-            }
-        }
-        attached = false;
+        destroyed = true;
+        ModApp.clearLifecycleListener(lifecycleListener);
+        handler.removeCallbacksAndMessages(null);
+        detachRoot();
+        root = null;
+        panel = null;
+        bubble = null;
         super.onDestroy();
     }
 }
