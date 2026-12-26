@@ -157,13 +157,13 @@ def main():
                 expected = {"weapon": 22, "melee": 8, "suit": 6, "tool": 6, "pet": 3, "zombie": 3}
                 assert counts == expected, f"custom entity counts {counts} != {expected}"
                 print(f"OK custom content: {len(cm)} elite entities {counts} verified in APK (audio .resource stored)")
-            # Verify Re-TACCED cinematic intro assets
+            # Verify Re-TAC cinematic intro assets (audio + genuine TAC fonts + pixel sprites)
             intro_wav = "assets/intro/retacced_intro.wav"
             assert intro_wav in z.namelist(), f"missing {intro_wav}"
             assert z.getinfo(intro_wav).compress_type == 0, f"{intro_wav} must be ZIP_STORED!"
-            for sp in ("titan.png", "rail.png", "viper.png", "hyperion.png"):
-                assert f"assets/intro/{sp}" in z.namelist(), f"missing assets/intro/{sp}"
-            print(f"OK Re-TACCED intro: {intro_wav} ({z.getinfo(intro_wav).file_size} B, stored) + 4 pixel sprites verified")
+            for req_intro in ("tac_title.ttf", "tac_ui.ttf", "titan.png", "rail.png", "viper.png", "hyperion.png"):
+                assert f"assets/intro/{req_intro}" in z.namelist(), f"missing assets/intro/{req_intro}"
+            print(f"OK Re-TAC intro: {intro_wav} ({z.getinfo(intro_wav).file_size} B, stored) + 2 TAC fonts + 4 pixel sprites verified")
         print(f"OK standalone APK: {APK_STANDALONE} ({os.path.getsize(APK_STANDALONE)} bytes)")
         print(f"   SHA256: {sha256_file(APK_STANDALONE)}")
         print(f"OK APKM: {APKM_PATH} ({os.path.getsize(APKM_PATH)} bytes)")

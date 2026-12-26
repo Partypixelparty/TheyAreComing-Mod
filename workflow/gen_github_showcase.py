@@ -570,7 +570,7 @@ Every custom item, companion, suit, tool, and enemy added by **They Are Coming: 
 ## Table of Contents
 
 - [Download & Install](#download--install)
-- [Cinematic Startup Intro (`Re-TACCED`)](#cinematic-startup-intro-re-tacced)
+- [Cinematic Startup Intro (`Re-TAC`)](#cinematic-startup-intro-re-tac)
 - [World Lore: Project RE-TACCED (Origin: Unknown)](#world-lore-project-re-tacced-origin-unknown)
 - [Mod Menu & Site-09 Field Codex](#mod-menu--site-09-field-codex)
 - [Curated Elite Roster (+48 Handcrafted Entities)](#curated-elite-roster-48-handcrafted-entities)
@@ -591,15 +591,18 @@ Grab the pre-built, directly installable APK from the [latest GitHub release](ht
 
 ---
 
-## Cinematic Startup Intro (`Re-TACCED`)
+## Cinematic Startup Intro (`Re-TAC`)
 
-![Re-TACCED Cinematic Intro Storyboard](docs/images/intro_preview.png)
+![Re-TAC Authentic Pixel-Art Intro Storyboard](docs/images/intro_preview.png)
 
-Launching the game plays a custom **60 FPS hardware-accelerated cinematic intro** with a **synthesized stereo soundtrack** (`retacced_intro.wav`), animated Orphanage Site-09 radar sweep with the off-world **Anomaly-00** signal pulse, actual 2x HD pixel-art weapon fly-by, cyan railgun charge beam, and metallic **Re-TACCED** title slam.
+Launching the game plays an **11.2-second authentic *They Are Coming* pixel-art cinematic** rendered on a crisp `320×180` virtual pixel framebuffer using the game's actual pixel fonts (`Graph-35-pix` & `DisposableDroidBB`) and a custom stereo soundtrack (`retacced_intro.wav`):
 
-- **100% Unity-safe:** Runs in its own isolated Android Activity (`ReTaccedIntroActivity`) *before* `UnityPlayerActivity` initializes, cleanly releasing its `AudioTrack` before FMOD starts.
-- **Instant tap-to-skip:** Tap anywhere (or press Back) to jump straight into the game.
-- **Toggleable & Replayable:** Toggle startup playback on/off in **Settings**, or rewatch it anytime from the in-game **Lore (Site-09 Codex)** panel.
+1. **Bullet-Fired Entrance:** A heavy rifle fires from off-screen left with a blocky TAC muzzle flash, smoke plume, and spinning brass shell bouncing on the asphalt — launching **`Partypixelparty`** flying in with **`Made By`** stamped cleanly above.
+2. **Physics Shatter:** After a slow, weighty hold over the dusk street, fracture cracks spiderweb across the lettering before it shatters into ~200 real physics pixel chunks that tumble and bounce across the road.
+3. **Anomaly-00 & `Re-TAC` Reveal:** A pale violet-cyan meteorite streaks down behind the distant St. Jude Orphanage silhouette as shadowy pixel zombies begin shuffling in — flanking weapon silhouettes lock in and the iconic blood-red, black-outlined **`Re-TAC`** logo slams in letter-by-letter with pixel blood drips.
+
+- **100% Unity-safe:** Runs in its own isolated Android Activity (`ReTaccedIntroActivity`) *before* `UnityPlayerActivity` initializes, releasing its `AudioTrack` cleanly before FMOD starts.
+- **Instant tap-to-skip & Replayable:** Tap anywhere (or press Back) to skip, toggle in **Settings**, or replay anytime from the **Lore** Codex panel.
 
 ---
 

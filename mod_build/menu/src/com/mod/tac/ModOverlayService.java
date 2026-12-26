@@ -1986,7 +1986,7 @@ public class ModOverlayService extends Service {
         it.setTypeface(Typeface.DEFAULT_BOLD);
         introTexts.addView(it);
         TextView id = new TextView(this);
-        id.setText("Play the animated Re-TACCED intro with sound when starting the game (tap to skip).");
+        id.setText("Play the TAC pixel-art Re-TAC intro with sound when starting the game (tap to skip).");
         id.setTextColor(SUBTEXT);
         id.setTextSize(TypedValue.COMPLEX_UNIT_SP, descSp);
         introTexts.addView(id);
@@ -2019,7 +2019,7 @@ public class ModOverlayService extends Service {
         iclp.bottomMargin = dp(cardGapDp);
         contentBox.addView(introCard, iclp);
 
-        TextView replayBtn = makeTextButton("Replay Re-TACCED Intro", ACCENT_BG, ACCENT_TEXT, btnSp);
+        TextView replayBtn = makeTextButton("Replay Re-TAC Intro", ACCENT_BG, ACCENT_TEXT, btnSp);
         replayBtn.setPadding(dp(10), dp(9), dp(10), dp(9));
         replayBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2150,7 +2150,7 @@ public class ModOverlayService extends Service {
                 DANGER_TEXT
         );
 
-        TextView replayBtn = makeTextButton("Replay Re-TACCED Cinematic Intro", ACCENT_BG, ACCENT_TEXT, btnSp);
+        TextView replayBtn = makeTextButton("Replay Re-TAC Cinematic Intro", ACCENT_BG, ACCENT_TEXT, btnSp);
         replayBtn.setPadding(dp(10), dp(9), dp(10), dp(9));
         replayBtn.setOnClickListener(new View.OnClickListener() {
             @Override

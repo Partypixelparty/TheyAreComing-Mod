@@ -54,9 +54,11 @@ AGENT_PROMPT.md
 RULES.md
 CHECKLIST.md
 
-# OS / Python / Workflow cache & generated audio
+# OS / Python / Workflow cache & generated intro binaries
 workflow/cache/
 intro/assets/*.wav
+intro/assets/*.ttf
+intro/assets/*.otf
 __pycache__/
 *.pyc
 .DS_Store
