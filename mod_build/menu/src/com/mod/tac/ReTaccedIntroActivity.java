@@ -327,12 +327,12 @@ public class ReTaccedIntroActivity extends Activity {
         private final String[] logLines = {
                 "> ORPHANAGE SUB-LEVEL // VAULT SITE-09 UPLINK...",
                 "> ANOMALY-00: NON-TERRESTRIAL SIGNAL ACTIVE",
-                "> CONVOY RE-TACCED // 10 DROP-PODS DECRYPTED [OK]",
+                "> CONVOY RE-TACCED // 48 ELITE ASSETS DECRYPTED [OK]",
                 "> BREACH ALERT: SUBJECT-00 'OVERLORD' DETECTED"
         };
 
         private final String[] statPills = {
-                "65 GUNS", "23 MELEE", "14 SUITS", "20 TOOLS", "8 PETS", "13 INFECTED"
+                "22 GUNS", "8 MELEE", "6 SUITS", "6 TOOLS", "3 PETS", "3 ELITES"
         };
         private final int[] pillColors = {
                 0xFFEC8434, 0xFFC8CED8, 0xFF6EA0F0, 0xFF36C98B, 0xFFF0D25A, 0xFFE05A5A
@@ -778,7 +778,7 @@ public class ReTaccedIntroActivity extends Activity {
                 textPaint.setTypeface(Typeface.MONOSPACE);
                 textPaint.setTextSize(minDim * 0.030f);
                 textPaint.setColor(Color.argb((int) (subA * 235), 214, 224, 236));
-                c.drawText("143 ENTITIES   •   68 PATCHES   •   ORIGIN: UNKNOWN",
+                c.drawText("48 ELITE ENTITIES   •   68 PATCHES   •   ORIGIN: UNKNOWN",
                         0, minDim * 0.155f, textPaint);
             }
 
@@ -828,7 +828,7 @@ public class ReTaccedIntroActivity extends Activity {
                     textPaint.setTextSize(minDim * 0.029f);
                     textPaint.setTextAlign(Paint.Align.CENTER);
                     textPaint.setColor(Color.argb((int) (credA * 245), 240, 176, 80));
-                    c.drawText("MOD BY PARTYPIXELPARTY  •  v1.30.1-v11", cx, h * 0.89f, textPaint);
+                    c.drawText("MOD BY PARTYPIXELPARTY  •  v1.30.1-v12", cx, h * 0.89f, textPaint);
                 }
             }
         }

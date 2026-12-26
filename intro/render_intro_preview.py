@@ -79,7 +79,7 @@ def render_act1(W, H):
     lines = [
         ("> ORPHANAGE SUB-LEVEL // SITE-09 UPLINK...", MINT),
         ("> ANOMALY-00: NON-TERRESTRIAL SIGNAL ACTIVE", (186, 138, 255, 255)),
-        ("> CONVOY RE-TACCED // 10 DROP-PODS [OK]", MINT),
+        ("> CONVOY RE-TACCED // 48 ELITE ASSETS [OK]", MINT),
         ("> BREACH ALERT: SUBJECT-00 'OVERLORD'", RED),
     ]
     for i, (s, col) in enumerate(lines):
@@ -141,7 +141,7 @@ def render_act3(W, H):
         d.line([(bx, cy - bh), (bx, cy + bh)], fill=EMERALD, width=3)
         d.line([(bx, cy - bh), (bx - sx * hk, cy - bh)], fill=EMERALD, width=3)
         d.line([(bx, cy + bh), (bx - sx * hk, cy + bh)], fill=EMERALD, width=3)
-    sub = "143 ENTITIES  •  68 PATCHES  •  ORIGIN: UNKNOWN"
+    sub = "48 ELITE ENTITIES  •  68 PATCHES  •  ORIGIN: UNKNOWN"
     d.text((cx - d.textlength(sub, font=font(13)) / 2, cy + 54), sub, font=font(13), fill=(214, 224, 236, 235))
     add_scanlines(im)
     return im
@@ -163,12 +163,12 @@ def render_act4(W, H):
         d.line([(bx, cy - bh), (bx - sx * hk, cy - bh)], fill=EMERALD, width=3)
         d.line([(bx, cy + bh), (bx - sx * hk, cy + bh)], fill=EMERALD, width=3)
     pills = [
-        ("65 GUNS", (236, 132, 52)),
-        ("23 MELEE", (200, 206, 216)),
-        ("14 SUITS", (110, 160, 240)),
-        ("20 TOOLS", (54, 201, 139)),
-        ("8 PETS", (240, 210, 90)),
-        ("13 INFECTED", (224, 90, 90)),
+        ("22 GUNS", (236, 132, 52)),
+        ("8 MELEE", (200, 206, 216)),
+        ("6 SUITS", (110, 160, 240)),
+        ("6 TOOLS", (54, 201, 139)),
+        ("3 PETS", (240, 210, 90)),
+        ("3 ELITES", (224, 90, 90)),
     ]
     f_p = font(12)
     gap = 8
@@ -179,7 +179,7 @@ def render_act4(W, H):
         d.rounded_rectangle([px, py, px + pw, py + 26], radius=6, fill=(22, 29, 40, 220), outline=col + (220,), width=2)
         d.text((px + 10, py + 6), lbl, font=f_p, fill=col + (255,))
         px += pw + gap
-    cred = "MOD BY PARTYPIXELPARTY  •  v1.30.1-v11"
+    cred = "MOD BY PARTYPIXELPARTY  •  v1.30.1-v12"
     d.text((cx - d.textlength(cred, font=font(14)) / 2, H - 56), cred, font=font(14), fill=AMBER)
     add_scanlines(im)
     return im

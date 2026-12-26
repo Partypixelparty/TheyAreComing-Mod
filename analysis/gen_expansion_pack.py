@@ -744,8 +744,8 @@ class Builder:
         self.manifest.append(info)
         return info
 
-    # ---- Zombie Pipeline ---------------------------------------------------
-    def build_zombie(self, suf, base, title, pal, audio_key, day_shift, mults, weight, scale, dogclaf_hex=None):
+    # ---- Zombie Pipeline (Absolute Stats) ----------------------------------
+    def build_zombie(self, suf, base, title, audio_key, abs_day, abs_stats, weight, scale, body_rgb, dogclaf_hex=None):
         assert title not in self.titles
         res_suffix = C.exp_res_suffix(suf)
         go_name = C.exp_go_name(suf)
@@ -763,8 +763,9 @@ class Builder:
                 if e.path == C.DOGCLAF_ATLAS_ORIG:
                     e.path = dogclaf_hex
 
+        hp_abs, dmg_abs, money_abs, spd_abs = abs_stats
         ext_remap, anim_info, audio_info = self.remap_all_prefab_audio_and_anims(
-            psf, go_name, audio_key, anim_speed=max(0.85, min(1.15, mults[3])), is_tac=False
+            psf, go_name, audio_key, anim_speed=max(0.85, min(1.15, spd_abs)), is_tac=False
         )
 
         root_pid, root_tr = rename_root(penv, go_name)
@@ -788,11 +789,11 @@ class Builder:
             vals = list(struct.unpack_from("<iffiffB3xiff", new, q))
             day, hp, dmg, money, spd, rspd, dog, wt, vomit, sdev = vals
             assert 0 <= day <= 60 and 10 <= hp <= 5000 and 0 < spd < 10 and dog in (0, 1), f"{base}: bad zombie fields {vals}"
-            day += day_shift
-            hp *= mults[0]
-            dmg *= mults[1]
-            money = int(round(money * mults[2]))
-            spd *= mults[3]
+            day = int(abs_day)
+            hp = float(hp_abs)
+            dmg = float(dmg_abs)
+            money = int(money_abs)
+            spd = float(spd_abs)
             if weight is not None:
                 wt = weight
             struct.pack_into("<iffiffB3xiff", new, q, day, hp, dmg, money, spd, rspd, dog, wt, vomit, sdev)
@@ -807,8 +808,7 @@ class Builder:
             }
         assert patched == 1, f"{base}: zombie MB patched {patched}"
 
-        # Distinct skin grading ONLY on sharedassets0 base limbs (leave custom DogClaf armor crisp & untinted!)
-        body_rgb = C.PAL[pal][0]
+        # Distinct skin grading ONLY on sharedassets0 base limbs (leave custom 2x HD DogClaf armor crisp & untinted!)
         tint = (0.55 + 0.45 * body_rgb[0] / 255.0, 0.55 + 0.45 * body_rgb[1] / 255.0, 0.55 + 0.45 * body_rgb[2] / 255.0)
         dc_fid = next((i + 1 for i, e in enumerate(psf.externals) if e.path == dogclaf_hex), -1) if dogclaf_hex else -1
         objs = {o.path_id: o for o in penv.objects}
@@ -889,7 +889,17 @@ def main():
         os.remove(os.path.join(OUT_DATA, fn))
 
     B = Builder()
-    smap = json.load(open(os.path.join(C.EXP_SPRITE_DIR, "sprite_map.json"), encoding="utf-8"))
+    smap = json.load(open(os.path.join(C.ELITE_SPRITE_DIR, "elite_sprite_map.json"), encoding="utf-8"))
+
+    # Discover base-item referenced sprite PIDs for clash-free multi-atlas packing
+    base_lookup = {}
+    for w in C.ELITE_WEAPONS:
+        base_lookup["items/" + C.exp_res_suffix(w["suffix"])] = ("item", w["base"])
+    for grp in (C.ELITE_MELEE, C.ELITE_SUITS, C.ELITE_TOOLS, C.ELITE_PETS):
+        for e in grp:
+            base_lookup["items/" + C.exp_res_suffix(e[0])] = ("item", e[1])
+    for e in C.ELITE_ZOMBIES:
+        base_lookup["zombies/" + C.exp_res_suffix(e[0])] = ("zombie", e[1])
 
     # ---- Atlas Planning across ALL 4 Atlas Families ------------------------
     tac_ref = set()
@@ -914,8 +924,8 @@ def main():
     for res, ent in smap.items():
         atl = ent["atlas_orig"]
         ov = ov_map[atl]
-        # Resolve intra-item sprite overlaps: keep in-game parts over Icon
-        order = sorted(ent["sprites"], key=lambda p: (ent["roles"].get(p) == "Icon", int(p)))
+        # Resolve intra-item sprite overlaps (e.g. bow2 Icon pid 100 overlaps bow limbs): keep in-game parts first
+        order = sorted(ent["sprites"], key=lambda p: ("_icon" in ent["sprites"][p], int(p)))
         keep = []
         for p in order:
             if not any(int(k) in ov.get(int(p), {int(p)}) for k in keep):
@@ -923,8 +933,13 @@ def main():
         for p in list(ent["sprites"]):
             if p not in keep:
                 del ent["sprites"][p]
+        kind, bname = base_lookup[res]
+        if kind == "zombie":
+            _, _, ref = B.b.discover_zombie_dogclaf(bname)
+        else:
+            _, _, ref = B.b.discover(bname, (atl,))
         painted = {int(p) for p in ent["sprites"]}
-        ref = set(ent["referenced"]) | painted
+        ref = set(ref) | painted
         grouped[atl].append((res, painted, ref))
 
     seed_w["painted"] = closure(seed_w["painted"], ov_map[C.WEAPON_ATLAS_ORIG])
@@ -946,7 +961,7 @@ def main():
         else:
             bk = dc_buckets[dc_assign[res]]
         for pid, fn in ent["sprites"].items():
-            bk["paste"][int(pid)] = os.path.join(C.EXP_SPRITE_DIR, fn)
+            bk["paste"][int(pid)] = os.path.join(C.ELITE_SPRITE_DIR, fn)
 
     w_hex = [B.build_atlas(C.WEAPON_ATLAS_ORIG, f"TacWeaponAtlas2x_{i}", bk["paste"]) for i, bk in enumerate(w_buckets)]
     t_hex = [B.build_atlas(C.TOOLS_ATLAS_ORIG, f"TacToolsAtlas2x_{i}", bk["paste"]) for i, bk in enumerate(t_buckets)]
@@ -1003,52 +1018,59 @@ def main():
         info["stats"] = stats
         print(f"OK TAC    {res_suffix:16s} '{spec['title']:22s}' ${spec['cost']:<5d} d{day:<2d} {stats}")
 
-    # ---- 2. 55 Expansion Weapons -------------------------------------------
-    print("\n--- Building 55 Expansion Weapons ---")
-    for (suf, base, title, desc, arch, pal, akey, cost, day, mults) in C.W:
-        res_suffix = C.exp_res_suffix(suf)
-        go_name = C.exp_go_name(suf)
+    # ---- 2. 12 Hand-Crafted Elite Firearms & Bows (ABSOLUTE stats, casings & FX!) ----
+    print("\n--- Building 12 Hand-Crafted Elite Firearms & Bows ---")
+    for spec in C.ELITE_WEAPONS:
+        base = spec["base"]
+        res_suffix = C.exp_res_suffix(spec["suffix"])
+        go_name = C.exp_go_name(spec["suffix"])
         res = "items/" + res_suffix
         penv, _ = B.b.load(B.b.item_files(base)[2])
         base_root = find_root(penv)[0].read_typetree()["m_Name"]
         bow = base.startswith("bow")
-        acc = C.PAL[pal][1]
         stats = {}
 
-        def pf_w(env, tr, info, mults=mults, bow=bow, acc=acc, stats=stats):
+        def pf_ew(env, tr, info, spec=spec, bow=bow, stats=stats):
             n = 0
             for o in env.objects:
                 if o.type.name == "MonoBehaviour" and script_of(o.get_raw_data()) == SC_WEAPON:
-                    new, st = patch_weapon_exp(o.get_raw_data(), mults, bow)
+                    rd = o.get_raw_data()
+                    new, st = patch_weapon_tac(rd, spec["weapon"])
+                    if bow:
+                        # Preserve vanilla bow autoCocking flag
+                        buf = bytearray(new)
+                        buf[0xD4] = rd[0xD4]
+                        new = bytes(buf)
                     o.set_raw_data(new)
                     stats.update(st)
                     n += 1
             assert n == 1, f"{go_name}: weapon MB count {n}"
-            fx_colors_exp(env, acc)
+            fx_colors_tac(env, spec["flash_color"], spec["glow_color"], spec["shell_color"])
 
         info = B.build(
             category="weapon", cat_prefix="weapons", res_suffix=res_suffix, go_name=go_name,
-            base_item=base, title=title, desc=desc, cost=cost, day=day,
-            item_over={"type": 0, "show": 1, "uad": 0, "lim": 0, "qty": 1, "prio": 0},
+            base_item=base, title=spec["title"], desc="", cost=spec["cost"], day=spec["day"],
+            weight=spec["weight"],
+            item_over={"type": 0, "tur": 1 if not bow else 0, "show": 1, "uad": 0, "lim": 0, "qty": 1, "prio": 0},
             atlas_map=atlas_map_for(res),
-            audio_key=akey,
+            audio_key=spec["audio"],
             weapon_base_root=base_root,
-            reload_speed=round(1.0 / mults[3], 2),
-            cock_speed=1.15,
+            reload_speed=spec["reload_speed"],
+            cock_speed=spec["cock_speed"],
             is_tac=False,
-            prefab_fn=pf_w,
+            prefab_fn=pf_ew,
         )
         info["stats"] = stats
-        print(f"OK weapon {res_suffix:18s} '{title:22s}' ${cost:<5d} d{day:<2d} {stats}")
+        print(f"OK eliteW {res_suffix:16s} '{spec['title']:22s}' ${spec['cost']:<5d} d{spec['day']:<2d} {stats}")
 
-    # ---- 3. 23 Expansion Melee Weapons -------------------------------------
-    print("\n--- Building 23 Expansion Melee Weapons ---")
-    for (suf, base, title, desc, shape, pal, akey, cost, day, (md, mr, mk)) in C.M:
+    # ---- 3. 8 Hand-Crafted Elite Melee Weapons (ABSOLUTE stats) ------------
+    print("\n--- Building 8 Elite Melee Weapons ---")
+    for (suf, base, title, akey, cost, day, (dmg_abs, rng_abs, kb_abs)) in C.ELITE_MELEE:
         res_suffix = C.exp_res_suffix(suf)
         go_name = C.exp_go_name(suf)
         res = "items/" + res_suffix
 
-        def pf_m(env, tr, info, md=md, mr=mr, mk=mk):
+        def pf_m(env, tr, info, dmg_abs=dmg_abs, rng_abs=rng_abs, kb_abs=kb_abs):
             n = 0
             for o in env.objects:
                 if o.type.name != "MonoBehaviour":
@@ -1060,37 +1082,34 @@ def main():
                 assert 0 <= cnt < 32, f"melee onHit count {cnt}"
                 tail = 0x74 + 4 + cnt * 12 + 12
                 assert tail + 16 == len(rd), f"melee layout {tail}+16 != {len(rd)}"
-                rd = scale_floats(rd, 0x44, 1, md)
-                rd = scale_floats(rd, 0x54, 1, mr)
-                rd = scale_floats(rd, 0x5C, 1, mk)
-                o.set_raw_data(rd)
+                buf = bytearray(rd)
+                struct.pack_into("<f", buf, 0x44, float(dmg_abs))
+                struct.pack_into("<f", buf, 0x54, float(rng_abs))
+                struct.pack_into("<f", buf, 0x5C, float(kb_abs))
+                o.set_raw_data(bytes(buf))
                 n += 1
-                info["stats"] = {
-                    "damage": round(struct.unpack_from("<f", rd, 0x44)[0], 1),
-                    "range": round(struct.unpack_from("<f", rd, 0x54)[0], 2),
-                    "knockback": round(struct.unpack_from("<f", rd, 0x5C)[0], 1),
-                }
+                info["stats"] = {"damage": round(dmg_abs, 1), "range": round(rng_abs, 2), "knockback": round(kb_abs, 1)}
             assert n == 1, f"melee MB count {n}"
 
         B.build(
             category="melee", cat_prefix="meleeweapons", res_suffix=res_suffix, go_name=go_name,
-            base_item=base, title=title, desc=desc, cost=cost, day=day,
+            base_item=base, title=title, desc="", cost=cost, day=day,
             item_over={"type": 1, "tur": 0, "show": 1, "uad": 0, "lim": 0, "qty": 1, "prio": 0},
             atlas_map=atlas_map_for(res),
             audio_key=akey,
-            anim_speed=1.05,
+            anim_speed=1.06,
             prefab_fn=pf_m,
         )
-        print(f"OK melee  {res_suffix:18s} '{title:22s}' ${cost:<5d} d{day:<2d}")
+        print(f"OK melee  {res_suffix:16s} '{title:24s}' ${cost:<5d} d{day:<2d}")
 
-    # ---- 4. 14 Expansion Suits (Custom 2x HD PlayerBody Atlas, FIXED kick int!) ----
-    print("\n--- Building 14 Expansion Suits ---")
-    for (suf, base, title, desc, pal, akey, cost, day, (ma, str_b, spd_d, kick_b, vres_b)) in C.S:
+    # ---- 4. 6 Hand-Crafted Elite Combat Suits (ABSOLUTE stats) -------------
+    print("\n--- Building 6 Elite Combat Suits ---")
+    for (suf, base, title, akey, cost, day, (arm_abs, str_abs, spd_abs, kick_abs, vres_abs)) in C.ELITE_SUITS:
         res_suffix = C.exp_res_suffix(suf)
         go_name = C.exp_go_name(suf)
         res = "items/" + res_suffix
 
-        def pf_s(env, tr, info, suf=suf, ma=ma, str_b=str_b, spd_d=spd_d, kick_b=kick_b, vres_b=vres_b):
+        def pf_s(env, tr, info, arm_abs=arm_abs, str_abs=str_abs, spd_abs=spd_abs, kick_abs=kick_abs, vres_abs=vres_abs):
             n = 0
             for o in env.objects:
                 if o.type.name != "MonoBehaviour":
@@ -1099,35 +1118,27 @@ def main():
                 if script_of(rd) != SC_BODY:
                     continue
                 assert len(rd) == 412, f"PlayerBody len {len(rd)}"
-                # Exact verified layout @0x2C: float armor, float strength, float speed, INT kick, float vomitResistance
-                arm, st, sp, kick, vres = struct.unpack_from("<fffif", rd, 0x2C)
-                assert 0 <= arm <= 5000 and -5 < sp < 5 and 0 <= vres <= 1.01 and 0 <= kick <= 50, f"suit sanity {arm} {sp} {kick} {vres}"
-                new_arm = 40.0 if (suf == "scavenger" and arm == 0) else round(arm * ma, 1)
-                new_st = round(st + str_b, 2)
-                new_sp = round(sp + spd_d, 2)
-                new_kick = int(kick + kick_b)
-                new_vres = min(1.0, round(vres + vres_b, 3))
                 buf = bytearray(rd)
-                struct.pack_into("<fffif", buf, 0x2C, new_arm, new_st, new_sp, new_kick, new_vres)
+                struct.pack_into("<fffif", buf, 0x2C, float(arm_abs), float(str_abs), float(spd_abs), int(kick_abs), float(vres_abs))
                 o.set_raw_data(bytes(buf))
                 n += 1
-                info["stats"] = {"armor": new_arm, "strength": new_st, "speed": new_sp, "kick": new_kick, "vres": new_vres}
+                info["stats"] = {"armor": arm_abs, "strength": str_abs, "speed": spd_abs, "kick": kick_abs, "vres": vres_abs}
             assert n == 1
 
         B.build(
             category="suit", cat_prefix="suits", res_suffix=res_suffix, go_name=go_name,
-            base_item=base, title=title, desc=desc, cost=cost, day=day,
+            base_item=base, title=title, desc="", cost=cost, day=day,
             item_over={"type": 2, "tur": 0, "show": 1, "uad": 0, "lim": 0, "qty": 1, "prio": 0},
             atlas_map=atlas_map_for(res),
             audio_key=akey,
             anim_speed=1.0,
             prefab_fn=pf_s,
         )
-        print(f"OK suit   {res_suffix:18s} '{title:22s}' ${cost:<5d} d{day:<2d}")
+        print(f"OK suit   {res_suffix:16s} '{title:25s}' ${cost:<5d} d{day:<2d}")
 
-    # ---- 5. 20 Expansion Tools ---------------------------------------------
-    print("\n--- Building 20 Expansion Tools ---")
-    for (suf, base, title, desc, pal, akey, cost, day, pw) in C.T:
+    # ---- 5. 6 Hand-Crafted Elite Tactical Tools ----------------------------
+    print("\n--- Building 6 Elite Tactical Tools ---")
+    for (suf, base, title, akey, cost, day, pw) in C.ELITE_TOOLS:
         res_suffix = C.exp_res_suffix(suf)
         go_name = C.exp_go_name(suf)
         res = "items/" + res_suffix
@@ -1146,32 +1157,28 @@ def main():
                 elif sc == SC_SAW and len(rd) >= 0x2C:
                     rd = scale_floats(rd, 0x20, 1, pw)
                     rd = scale_floats(rd, 0x28, 1, min(pw, 1.15))
-                elif sc == SC_STUN and len(rd) >= 0x28:
-                    rd = scale_floats(rd, 0x20, 2, pw)
                 elif sc == SC_MOLO and len(rd) >= 0x60:
                     rd = scale_floats(rd, 0x50, 1, pw)
                     rd = scale_floats(rd, 0x58, 1, pw)
-                elif sc == SC_SPIKE and len(rd) >= 0x24:
-                    rd = scale_floats(rd, 0x20, 1, 1.0 / pw)
                 else:
                     continue
                 o.set_raw_data(rd)
 
         B.build(
             category="tool", cat_prefix="tools", res_suffix=res_suffix, go_name=go_name,
-            base_item=base, title=title, desc=desc, cost=cost, day=day,
+            base_item=base, title=title, desc="", cost=cost, day=day,
             item_over={"type": 3, "tur": 0, "show": 1, "uad": 0},
             atlas_map=atlas_map_for(res),
             audio_key=akey,
-            anim_speed=1.04,
+            anim_speed=1.05,
             prefab_fn=pf_t,
             extra={"stats": {"power_mult": pw, "base": base}},
         )
-        print(f"OK tool   {res_suffix:18s} '{title:22s}' ${cost:<5d} d{day:<2d}")
+        print(f"OK tool   {res_suffix:16s} '{title:24s}' ${cost:<5d} d{day:<2d}")
 
-    # ---- 6. 8 Expansion Pets (Custom 2x HD PlayerBody/Tools/DogClaf Atlas) ----
-    print("\n--- Building 8 Expansion Pets ---")
-    for (suf, base, title, desc, pal, akey, cost, day, pw) in C.P:
+    # ---- 6. 3 Hand-Crafted Elite Pets & Support ----------------------------
+    print("\n--- Building 3 Elite Pets & Support ---")
+    for (suf, base, title, akey, cost, day, pw) in C.ELITE_PETS:
         res_suffix = C.exp_res_suffix(suf)
         go_name = C.exp_go_name(suf)
         res = "items/" + res_suffix
@@ -1185,32 +1192,20 @@ def main():
                 if sc == SC_DRONE:
                     rd = scale_floats(rd, 0x5C, 2, 1.0 / pw, lo=0.1)
                 elif sc == SC_WEAPON:
-                    rd, _ = patch_weapon_exp(rd, (pw, pw, 1.06, 1.0 / pw, 1.08), False)
+                    rd, _ = patch_weapon_exp(rd, (pw, pw, 1.08, 1.0 / pw, 1.15), False)
                 elif sc == SC_MORTAR:
                     rd = scale_floats(rd, 0x50, 2, 1.0 / pw, lo=1.0)
                 elif sc == SC_EXPL:
                     rd = scale_floats(rd, 0x50, 1, pw)
-                elif sc == SC_PENNY:
-                    rd = scale_floats(rd, 0x78, 2, 1.0 / pw, lo=1.0)
                 elif sc == SC_DOG:
                     rd = scale_floats(rd, 0x44, 1, 1.0 / pw, lo=0.2)
-                elif sc == SC_TIGER:
-                    rd = scale_floats(rd, 0x44, 1, 1.08)
-                    rd = scale_floats(rd, 0x48, 2, pw)
-                    rd = scale_floats(rd, 0x50, 2, 1.0 / pw, lo=0.2)
-                elif sc == SC_CHICK:
-                    rd = scale_floats(rd, 0xA4, 2, 1.0 / pw, lo=1.0)
-                elif sc == SC_BEAR:
-                    rd = scale_floats(rd, 0x50, 1, 1.06)
-                    rd = scale_floats(rd, 0x54, 2, pw)
-                    rd = scale_floats(rd, 0x5C, 2, 1.0 / pw, lo=0.2)
                 else:
                     continue
                 o.set_raw_data(rd)
 
         B.build(
             category="pet", cat_prefix="pets", res_suffix=res_suffix, go_name=go_name,
-            base_item=base, title=title, desc=desc, cost=cost, day=day,
+            base_item=base, title=title, desc="", cost=cost, day=day,
             item_over={"type": 5, "tur": 0, "show": 1, "uad": 0, "lim": 0, "qty": 1, "prio": 5},
             atlas_map=atlas_map_for(res),
             audio_key=akey,
@@ -1218,14 +1213,14 @@ def main():
             prefab_fn=pf_p,
             extra={"stats": {"power_mult": pw, "base": base}},
         )
-        print(f"OK pet    {res_suffix:18s} '{title:22s}' ${cost:<5d} d{day:<2d}")
+        print(f"OK pet    {res_suffix:16s} '{title:24s}' ${cost:<5d} d{day:<2d}")
 
-    # ---- 7. 13 Expansion Zombies -------------------------------------------
-    print("\n--- Building 13 Expansion Zombies ---")
-    for (suf, base, title, pal, akey, dshift, mults, wt, sc) in C.Z:
+    # ---- 7. 3 Iconic Sector-07 Infected & Apex Boss (ABSOLUTE stats) -------
+    print("\n--- Building 3 Iconic Sector-07 Infected & Overlord Dreadnought ---")
+    for (suf, base, title, akey, abs_day, abs_stats, wt, sc, body_rgb) in C.ELITE_ZOMBIES:
         zres = "zombies/" + C.exp_res_suffix(suf)
         dc = dc_hex[dc_assign[zres]] if zres in dc_assign else None
-        B.build_zombie(suf, base, title, pal, akey, dshift, mults, wt, sc, dogclaf_hex=dc)
+        B.build_zombie(suf, base, title, akey, abs_day, abs_stats, wt, sc, body_rgb, dogclaf_hex=dc)
 
     # ---- Finalize globalgamemanagers + Comprehensive Integrity Audit -------
     B.rm["m_Container"].sort(key=lambda kv: kv[0])
@@ -1243,22 +1238,17 @@ def main():
     assert all(keys.count(k) == 1 for k in mine), "custom container keys not unique"
     cm = dict(rm2["m_Container"])
 
-    orig_audio_set = set()
-    orig_anim_set = set()
     for m in B.manifest:
         rk = m["res_key"]
         go = m["go_name"]
         suf = rk.split("/")[1]
-        # 1. Equip bug invariant: go_name.lower() == container suffix!
         assert go.lower() == suf, f"NAMING MISMATCH: {rk} vs {go}"
-        # 2. Container points to exact generated file
         f = m.get("item_file") or m["prefab_file"]
         assert csf.externals[cm[rk]["m_FileID"] - 1].path == f, rk
         if "cat_key" in m:
             ck = m["cat_key"]
             assert ck.split("/")[1] == go.lower(), f"CAT MISMATCH: {ck} vs {go}"
             assert csf.externals[cm[ck]["m_FileID"] - 1].path == m["prefab_file"], ck
-        # 3. Verify files exist on disk & root GameObject names match go_name
         for k in ("item_file", "prefab_file", "atlas_file", "anim_file", "audio_file", "audio_resource"):
             if k in m:
                 assert os.path.exists(os.path.join(OUT_DATA, m[k])), (rk, k, m[k])
@@ -1272,14 +1262,13 @@ def main():
         penv = C.UnityPy.load(os.path.join(OUT_DATA, m["prefab_file"]))
         proot = find_root(penv)[0].read_typetree()["m_Name"]
         assert proot == go, f"{rk}: prefab root {proot} != {go}"
-        # 4. Verify ZERO vanilla AudioClip or AnimatorController externals remain on expansion prefabs!
         if not suf.startswith("tac"):
             psf = list(penv.files.values())[0]
             for e in psf.externals:
                 if e.path in SKIP_EXTS or len(e.path) != 32:
                     continue
                 if os.path.exists(os.path.join(OUT_DATA, e.path)):
-                    continue  # custom generated asset -> OK!
+                    continue
                 kind, nm = B.inspect_ext_type(e.path)
                 assert kind not in ("AudioClip", "AnimatorController"), (
                     f"VANILLA ASSET LEAK on {rk}: {kind} '{nm}' ({e.path})"
@@ -1288,13 +1277,13 @@ def main():
     counts = {}
     for m in B.manifest:
         counts[m["category"]] = counts.get(m["category"], 0) + 1
-    exp_counts = {"weapon": 65, "melee": 23, "suit": 14, "tool": 20, "pet": 8, "zombie": 13}
+    exp_counts = {"weapon": 22, "melee": 8, "suit": 6, "tool": 6, "pet": 3, "zombie": 3}
     assert counts == exp_counts, counts
     total = sum(os.path.getsize(os.path.join(OUT_DATA, f)) for f in os.listdir(OUT_DATA))
     print(f"OK globalgamemanagers {len(ggm_out)} B, {len(csf.externals)} externals, {len(keys)} container keys")
-    print(f"OK {len(B.manifest)} custom entities {counts}; {len(os.listdir(OUT_DATA))} files, {total / 1e6:.1f} MB")
+    print(f"OK {len(B.manifest)} CURATED ELITE entities {counts}; {len(os.listdir(OUT_DATA))} files, {total / 1e6:.1f} MB")
     print(f"OK atlases: {len(w_hex)} weapon + {len(t_hex)} tools + {len(pb_hex)} playerbody + {len(dc_hex)} dogclaf")
-    print("OK AUDIT PASSED: 0 naming mismatches, 0 vanilla audio/animator leaks, all 143 entities verified!")
+    print("OK AUDIT PASSED: 0 naming mismatches, 0 vanilla audio/animator leaks, all 48 elite entities verified!")
     with open(os.path.join(OUT_ROOT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(B.manifest, f, indent=1)
 

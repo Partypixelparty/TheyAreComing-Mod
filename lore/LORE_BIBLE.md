@@ -56,24 +56,23 @@ The ten signature prototypes represent Reedham's two-track desperation: **ballis
 
 ---
 
-## 4. The Four Supply Lines
+## 4. The Four Supply Lines (Curated 48-Entity Elite Roster)
 
 1. **TAC Vault Site-09 (`TAC Vault`)**  
-   Black-site prototypes from the orphanage sub-level, reverse-engineered Anomaly-00 energy frames, exo-suits, and autonomous support units salvaged from Convoy RE-TACCED.
+   The 10 Orphanage Drop-Pod prototypes, *Obsidian Resonance Blade*, *Site-09 Exo Frame*, *Bastion EOD Juggernaut*, *Site-09 Telemetry Pad*, *Hawkeye Recon Drone*, and *Site-09 Auto-Mortar*.
 2. **Ironwood Militia & Surplus (`Ironwood`)**  
-   Rural gunsmiths, hunting lodges, WWII historical vaults, and loyal animals rescued along the quarantine fence (`Rex`, `Nugget`, `Sabre`, `Shadow`, `Grizzly`).
+   *Chicago Typewriter*, *Goliath .500 Hunter*, *Sector-7 Bowie*, *Ironwood Bearded Axe*, *Highway Scavenger Coat*, *Steel Caltrop Pouch*, and *Serrated Bear Trap*.
 3. **Precinct-9 & Foundry Corps (`Foundry / Precinct-9`)**  
-   First responders, steelworkers, utility linemen, and city demolition crews who held the Highway 9 bridges before the perimeter broke.
+   *Kestrel-9 Tactical*, *Precinct-9 Breacher*, *Ironclad .50 BMG*, *Foundry Incinerator*, *Foundry Prybar*, *Anvil Sledge*, *Hazard Ripper Saw*, *Precinct-9 Riot Armor*, *Foundry Floor Saw*, *Thermite Breach Charge*, and *Rex (Precinct-9 K9)*.
 4. **Nightwatch Perimeter Ops (`Nightwatch`)**  
-   Private military contractors and Operator *SPECTER*'s scattered containment teams — plus rare blades and ceremonial armor salvaged from the District-4 Collector's Estate.
+   *Basilisk .50 AE*, *Falcon-C4 Operator*, *Marauder M4 Combat*, *Ural-74M Recon*, *Ironwall-240 GPMG*, *Raven Carbon Bow*, *Crimson Odachi*, *Site-09 Halberd*, *SPECTER CBRN Rig*, *Nightwatch Ballistic Suit*, and *Artillery Signal Flare*.
 
 ---
 
-## 5. Sector-07 Infected Evolution (Off-World Mutation)
+## 5. Sector-07 Iconic Infected & Apex Breach (Off-World Mutation)
 
-Unlike ordinary outbreaks, the off-world pathogen adapts to whatever its hosts carried when they fell:
+Rather than generic filler reskins, three high-impact off-world mutations represent the escalation of Sector-07's collapse:
 
-- **Highway Ambush Pack:** *Road Ghoul*, *Biker Rusher*, *Feral Runner*, and *Rabid Hound* — rapid metabolic acceleration turns ordinary victims into hyper-aggressive sprinters.
-- **Sump & Foundry Mutants:** *Bile Spitter*, *Bloated Tank*, and *Charred Fireman* — prolonged exposure to subterranean runoff from the orphanage sump swells tissue and turns stomach acid violently caustic.
-- **Fallen Containment Forces:** *Patrol Walker*, *Sprinter Soldier*, *Riot Shield Husk*, *Armored Brute*, and *Toxic Trooper* — former Precinct-9, Nightwatch, and CBRN operators whose muscles locked permanently around their gear.
-- **Apex Breach — Overlord Dreadnought:** Subject-00 (Commander Vance). Exposed directly to a live shard of Anomaly-00 inside sealed crimson Site-09 armor (`1.26x` scale, `2.5x` HP, `4x` bounty).
+- **Precinct-9 Shield Husk (Day 12+):** Fallen riot officer fused behind a scarred teal ballistic shield (`280 HP`). Shrugs off weak fire — rewards armor penetration, explosives, or flanking.
+- **Orphanage Sump Trooper (Day 16+):** Fallen CBRN containment trooper whose ruptured tanks vent glowing green-violet Anomaly-00 spore bile across your barricades (`290 HP`).
+- **Overlord Dreadnought (Day 10+ Apex Boss):** Subject-00 (Commander Vance). Directly exposed to a live shard of Anomaly-00 inside sealed crimson Site-09 dreadnought armor (`1.26x` scale, `1050 HP`, `92 DMG`, `$350` bounty).

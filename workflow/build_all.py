@@ -51,7 +51,8 @@ def main():
     if args.full:
         step("Synthesize FSB5 Audio", [py, "analysis/gen_custom_audio.py"])
         step("Draw TAC 10 Sprites", [py, "analysis/draw_10_weapons.py"])
-        step("Draw Expansion Sprites", [py, "analysis/draw_expansion_sprites.py"])
+        step("Draw 12 Elite Firearms", [py, "analysis/draw_elite_weapons.py"])
+        step("Draw Elite Melee/Suits/Tools/Pets/Zombies", [py, "analysis/draw_elite_roster.py"])
 
     if args.intro_only:
         step("Intro Audio & Sprites", [py, "intro/gen_intro_audio.py"])

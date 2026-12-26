@@ -2136,17 +2136,17 @@ public class ModOverlayService extends Service {
         addCodexCard(
                 "FILE 03 // SUPPLY LINES",
                 "The 4 Factions Supplying Your Barricade",
-                "• TAC VAULT: Orphanage drop-pod prototypes, Anomaly-00 powered exo-frames, Hawkeye Drone, Rosie Mk2 & Longbow Mortar.\n"
-                        + "• IRONWOOD MILITIA: Frontier rifles, WWII museum vaults, hunting bows, and loyal strays (Rex, Nugget, Sabre, Shadow, Grizzly).\n"
-                        + "• PRECINCT-9 & FOUNDRY: Police shotguns, riot & lineman gear, pry bars, buzzsaw traps & thermite.\n"
-                        + "• NIGHTWATCH OPS: Spec-ops carbines, DMRs, martial blades from District-4 & heavy explosives.",
+                "• TAC VAULT: 10 Drop-Pod prototypes, Obsidian Resonance Blade, Site-09 Exo Frame, Bastion EOD, Hawkeye Recon Drone & Site-09 Auto-Mortar.\n"
+                        + "• IRONWOOD MILITIA: Chicago Typewriter, Goliath .500, Sector-7 Bowie, Bearded Axe, Highway Scavenger Coat & traps.\n"
+                        + "• PRECINCT-9 & FOUNDRY: Kestrel-9, Precinct-9 Breacher, Ironclad .50 BMG, Foundry Incinerator, Riot Armor, Floor Saw, Thermite & K9 Rex.\n"
+                        + "• NIGHTWATCH OPS: Basilisk .50 AE, Falcon-C4, Marauder M4, Ural-74M, Ironwall-240, Raven Carbon Bow, Crimson Odachi & Nightwatch Suit.",
                 0xFFF0B050
         );
 
         addCodexCard(
                 "FILE 04 // THREAT ASSESSMENT",
                 "Off-World Mutations & Overlord Dreadnought",
-                "The non-terrestrial strain adapts to its hosts: Highway Road Ghouls & Biker Rushers, Orphanage Sump Bile Spitters & Bloated Tanks, Foundry Charred Firemen, Precinct-9 Riot Shield Husks, Nightwatch Sprinter Soldiers, Toxic Troopers, and past Day 10—Subject-00, the Overlord Dreadnought (2.5x HP, 4x bounty).",
+                "The non-terrestrial strain locks onto its fallen hosts: the Precinct-9 Shield Husk (ballistic riot shield), the Orphanage Sump Trooper (ruptured glowing Anomaly-00 spore tanks), and past Day 10—Subject-00, the Overlord Dreadnought (1050 HP, $350 bounty).",
                 DANGER_TEXT
         );
 

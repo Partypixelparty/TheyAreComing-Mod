@@ -74,7 +74,8 @@ def check_apk_lore_and_intro():
             assert d["desc"] == exp_desc, f"Lore mismatch for {m['res_key']}: {d['desc']!r}"
             assert d["show"] == 1 and d["uad"] == 0, f"Bad item flags for {m['res_key']}"
             lore_ok += 1
-    print(f"OK APK deep audit: ReTaccedIntroActivity + Site-09 Codex + {lore_ok}/130 in-game shop lore descriptions verified!")
+        assert lore_ok == 45, f"expected 45 shop items, got {lore_ok}"
+    print(f"OK APK deep audit: ReTaccedIntroActivity + Site-09 Codex + {lore_ok}/45 in-game shop lore descriptions verified!")
     return apk
 
 

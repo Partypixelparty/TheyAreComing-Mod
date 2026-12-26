@@ -1,0 +1,377 @@
+{
+ "items/expp9": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "164": "expp9_body.png",
+   "31": "expp9_cock.png",
+   "22": "expp9_mag.png",
+   "34": "expp9_shell.png"
+  }
+ },
+ "items/expbasilisk": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "134": "expbasilisk_body.png",
+   "19": "expbasilisk_cock.png",
+   "16": "expbasilisk_mag.png",
+   "34": "expbasilisk_shell.png"
+  }
+ },
+ "items/expgoliath": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "42": "expgoliath_body.png",
+   "31": "expgoliath_cock.png",
+   "22": "expgoliath_mag.png",
+   "138": "expgoliath_shell.png"
+  }
+ },
+ "items/expchicago": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "18": "expchicago_body.png",
+   "20": "expchicago_mag.png",
+   "34": "expchicago_shell.png"
+  }
+ },
+ "items/expfalcon": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "53": "expfalcon_body.png",
+   "21": "expfalcon_mag.png",
+   "138": "expfalcon_shell.png"
+  }
+ },
+ "items/expural": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "155": "expural_body.png",
+   "46": "expural_mag.png",
+   "138": "expural_shell.png"
+  }
+ },
+ "items/expsheriff": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "54": "expsheriff_body.png",
+   "158": "expsheriff_cock.png",
+   "26": "expsheriff_shell.png"
+  }
+ },
+ "items/expmarauder": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "110": "expmarauder_body.png",
+   "173": "expmarauder_cock.png",
+   "67": "expmarauder_shell.png"
+  }
+ },
+ "items/expironwall": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "174": "expironwall_body.png",
+   "139": "expironwall_cock.png",
+   "11": "expironwall_mag.png",
+   "138": "expironwall_shell.png"
+  }
+ },
+ "items/expironclad": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "97": "expironclad_body.png",
+   "8": "expironclad_mag.png",
+   "78": "expironclad_shell.png"
+  }
+ },
+ "items/expdragon": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "63": "expdragon_body.png",
+   "116": "expdragon_head.png",
+   "121": "expdragon_mag.png"
+  }
+ },
+ "items/expravenbow": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "57": "expravenbow_top.png",
+   "92": "expravenbow_bottom.png",
+   "75": "expravenbow_main.png",
+   "65": "expravenbow_string.png",
+   "68": "expravenbow_arrow.png",
+   "100": "expravenbow_icon.png",
+   "163": "expravenbow_shell.png"
+  }
+ },
+ "items/exppryking": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "129": "exppryking_129.png"
+  }
+ },
+ "items/expbowie": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "148": "expbowie_148.png"
+  }
+ },
+ "items/expforgemaul": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "140": "expforgemaul_140.png"
+  }
+ },
+ "items/expbearded": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "141": "expbearded_141.png"
+  }
+ },
+ "items/expripper": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "48": "expripper_48.png"
+  }
+ },
+ "items/expodachi": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "165": "expodachi_165.png"
+  }
+ },
+ "items/expobsidian": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "128": "expobsidian_128.png"
+  }
+ },
+ "items/exphalberd": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "88": "exphalberd_88.png"
+  }
+ },
+ "items/expcaltrops": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "8": "expcaltrops_8.png",
+   "9": "expcaltrops_9.png",
+   "19": "expcaltrops_19.png"
+  }
+ },
+ "items/expwristpad": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "10": "expwristpad_10.png"
+  }
+ },
+ "items/expjawtrap": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "18": "expjawtrap_18.png",
+   "22": "expjawtrap_22.png"
+  }
+ },
+ "items/expbuzzsaw": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "28": "expbuzzsaw_28.png",
+   "34": "expbuzzsaw_34.png",
+   "35": "expbuzzsaw_35.png"
+  }
+ },
+ "items/expthermite": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "20": "expthermite_20.png"
+  }
+ },
+ "items/expsmokeflare": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "2": "expsmokeflare_2.png",
+   "30": "expsmokeflare_30.png"
+  }
+ },
+ "items/expscavenger": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "5": "expscavenger_5.png",
+   "17": "expscavenger_17.png",
+   "22": "expscavenger_22.png",
+   "23": "expscavenger_23.png",
+   "199": "expscavenger_199.png",
+   "200": "expscavenger_200.png",
+   "208": "expscavenger_208.png",
+   "210": "expscavenger_210.png",
+   "215": "expscavenger_215.png",
+   "234": "expscavenger_234.png",
+   "236": "expscavenger_236.png",
+   "237": "expscavenger_237.png",
+   "239": "expscavenger_239.png",
+   "246": "expscavenger_246.png",
+   "248": "expscavenger_248.png"
+  }
+ },
+ "items/expprecinct": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "3": "expprecinct_3.png",
+   "14": "expprecinct_14.png",
+   "15": "expprecinct_15.png",
+   "19": "expprecinct_19.png",
+   "31": "expprecinct_31.png",
+   "33": "expprecinct_33.png",
+   "37": "expprecinct_37.png",
+   "41": "expprecinct_41.png",
+   "42": "expprecinct_42.png",
+   "202": "expprecinct_202.png",
+   "206": "expprecinct_206.png",
+   "219": "expprecinct_219.png",
+   "224": "expprecinct_224.png",
+   "235": "expprecinct_235.png",
+   "243": "expprecinct_243.png"
+  }
+ },
+ "items/expcbrn": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "67": "expcbrn_67.png",
+   "90": "expcbrn_90.png",
+   "99": "expcbrn_99.png",
+   "100": "expcbrn_100.png",
+   "104": "expcbrn_104.png",
+   "119": "expcbrn_119.png",
+   "124": "expcbrn_124.png",
+   "131": "expcbrn_131.png",
+   "144": "expcbrn_144.png",
+   "159": "expcbrn_159.png",
+   "179": "expcbrn_179.png",
+   "186": "expcbrn_186.png",
+   "188": "expcbrn_188.png",
+   "191": "expcbrn_191.png",
+   "193": "expcbrn_193.png"
+  }
+ },
+ "items/exptitanexo": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "7": "exptitanexo_7.png",
+   "13": "exptitanexo_13.png",
+   "30": "exptitanexo_30.png",
+   "35": "exptitanexo_35.png",
+   "36": "exptitanexo_36.png",
+   "38": "exptitanexo_38.png",
+   "196": "exptitanexo_196.png",
+   "198": "exptitanexo_198.png",
+   "203": "exptitanexo_203.png",
+   "207": "exptitanexo_207.png",
+   "216": "exptitanexo_216.png",
+   "222": "exptitanexo_222.png",
+   "227": "exptitanexo_227.png",
+   "238": "exptitanexo_238.png",
+   "250": "exptitanexo_250.png"
+  }
+ },
+ "items/expnightwatch": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "12": "expnightwatch_12.png",
+   "20": "expnightwatch_20.png",
+   "24": "expnightwatch_24.png",
+   "28": "expnightwatch_28.png",
+   "195": "expnightwatch_195.png",
+   "197": "expnightwatch_197.png",
+   "201": "expnightwatch_201.png",
+   "211": "expnightwatch_211.png",
+   "212": "expnightwatch_212.png",
+   "220": "expnightwatch_220.png",
+   "225": "expnightwatch_225.png",
+   "226": "expnightwatch_226.png",
+   "229": "expnightwatch_229.png",
+   "231": "expnightwatch_231.png",
+   "244": "expnightwatch_244.png"
+  }
+ },
+ "items/expbastion": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "46": "expbastion_46.png",
+   "50": "expbastion_50.png",
+   "56": "expbastion_56.png",
+   "61": "expbastion_61.png",
+   "65": "expbastion_65.png",
+   "74": "expbastion_74.png",
+   "88": "expbastion_88.png",
+   "120": "expbastion_120.png",
+   "121": "expbastion_121.png",
+   "147": "expbastion_147.png",
+   "153": "expbastion_153.png",
+   "162": "expbastion_162.png",
+   "163": "expbastion_163.png",
+   "169": "expbastion_169.png",
+   "173": "expbastion_173.png",
+   "174": "expbastion_174.png"
+  }
+ },
+ "items/exphawkeye": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "45": "exphawkeye_45.png",
+   "117": "exphawkeye_117.png",
+   "132": "exphawkeye_132.png",
+   "160": "exphawkeye_160.png"
+  }
+ },
+ "items/explongbow": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "12": "explongbow_12.png"
+  }
+ },
+ "items/exprex": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "4": "exprex_4.png",
+   "10": "exprex_10.png",
+   "18": "exprex_18.png",
+   "39": "exprex_39.png",
+   "40": "exprex_40.png",
+   "221": "exprex_221.png",
+   "233": "exprex_233.png",
+   "245": "exprex_245.png",
+   "247": "exprex_247.png",
+   "249": "exprex_249.png"
+  }
+ },
+ "zombies/expshieldhusk": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "3": "expshieldhusk_3.png",
+   "9": "expshieldhusk_9.png",
+   "45": "expshieldhusk_45.png",
+   "55": "expshieldhusk_55.png",
+   "61": "expshieldhusk_61.png"
+  }
+ },
+ "zombies/exptoxictrooper": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "9": "exptoxictrooper_9.png",
+   "45": "exptoxictrooper_45.png",
+   "55": "exptoxictrooper_55.png",
+   "61": "exptoxictrooper_61.png"
+  }
+ },
+ "zombies/expoverlord": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "2": "expoverlord_2.png",
+   "10": "expoverlord_10.png",
+   "43": "expoverlord_43.png",
+   "44": "expoverlord_44.png",
+   "56": "expoverlord_56.png",
+   "58": "expoverlord_58.png"
+  }
+ }
+}
