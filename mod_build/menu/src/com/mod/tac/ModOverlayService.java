@@ -2134,19 +2134,18 @@ public class ModOverlayService extends Service {
         );
 
         addCodexCard(
-                "FILE 03 // SUPPLY LINES",
-                "The 4 Factions Supplying Your Barricade",
-                "• TAC VAULT: 10 Drop-Pod prototypes, Obsidian Resonance Blade, Site-09 Exo Frame, Bastion EOD, Hawkeye Recon Drone & Site-09 Auto-Mortar.\n"
-                        + "• IRONWOOD MILITIA: Chicago Typewriter, Goliath .500, Sector-7 Bowie, Bearded Axe, Highway Scavenger Coat & traps.\n"
-                        + "• PRECINCT-9 & FOUNDRY: Kestrel-9, Precinct-9 Breacher, Ironclad .50 BMG, Foundry Incinerator, Riot Armor, Floor Saw, Thermite & K9 Rex.\n"
-                        + "• NIGHTWATCH OPS: Basilisk .50 AE, Falcon-C4, Marauder M4, Ural-74M, Ironwall-240, Raven Carbon Bow, Crimson Odachi & Nightwatch Suit.",
+                "FILE 03 // FIELD ARSENAL",
+                "95 Hand-Crafted Weapons, Melee, Suits & Gear",
+                "• VAULT SITE-09: 10 TAC prototypes, Obsidian Resonance Blade, Powered Exo Frame, Bastion EOD, Hawkeye Recon Drone & Heavy Auto-Mortar.\n"
+                        + "• REAL-WORLD FIREARMS: Colt Python, Beretta M9A3, USP .45, Skorpion, MP7A1, UMP-45, PPSh-41, SKS, Lee-Enfield, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37, Winchester 1887, Saiga-12K, RPD, MG3, SVD Dragunov, CheyTac M200 & M202 FLASH.\n"
+                        + "• MELEE, SUITS & TOOLS: 20 hand-pixelled melee blades/tools, 12 real-world & tactical suits (Firefighter, Ghillie, Paramedic, GIGN, Altyn, EOD-9), 14 field tools & K9 Rex.",
                 0xFFF0B050
         );
 
         addCodexCard(
                 "FILE 04 // THREAT ASSESSMENT",
-                "Off-World Mutations & Overlord Dreadnought",
-                "The non-terrestrial strain locks onto its fallen hosts: the Precinct-9 Shield Husk (ballistic riot shield), the Orphanage Sump Trooper (ruptured glowing Anomaly-00 spore tanks), and past Day 10—Subject-00, the Overlord Dreadnought (1050 HP, $350 bounty).",
+                "11 Outbreak Infected & Overlord Dreadnought",
+                "As quarantine collapses, 11 distinct infected archetypes push the barricade: Highway Walker, Infected Paramedic (bile spitter), Quarantine Sprinter, Outbreak Biker, Foundry Fireman, Feral K9 Hound, SWAT Breacher, Perimeter Trooper, Riot Shield Officer, CBRN Spitter, and past Day 10—Commander Vance as the Overlord Dreadnought (1050 HP, $350 bounty).",
                 DANGER_TEXT
         );
 

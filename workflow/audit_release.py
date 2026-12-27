@@ -72,10 +72,11 @@ def check_apk_lore_and_intro():
             d = C.parse_item_mb(mb.get_raw_data())
             exp_desc = lore[m["res_key"]]["desc"]
             assert d["desc"] == exp_desc, f"Lore mismatch for {m['res_key']}: {d['desc']!r}"
+            assert not d["desc"].startswith("["), f"Forbidden bracket prefix in APK for {m['res_key']}: {d['desc']!r}"
             assert d["show"] == 1 and d["uad"] == 0, f"Bad item flags for {m['res_key']}"
             lore_ok += 1
-        assert lore_ok == 45, f"expected 45 shop items, got {lore_ok}"
-    print(f"OK APK deep audit: ReTaccedIntroActivity + Site-09 Codex + {lore_ok}/45 in-game shop lore descriptions verified!")
+        assert lore_ok == 95, f"expected 95 shop items, got {lore_ok}"
+    print(f"OK APK deep audit: ReTaccedIntroActivity + Site-09 Codex + {lore_ok}/95 clean in-game shop lore descriptions verified!")
     return apk
 
 

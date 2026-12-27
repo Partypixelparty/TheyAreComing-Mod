@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Generate ALL Curated Elite 48-Entity Re-TACCED GitHub showcase assets:
-  - 48 individual final 2x HD sprites in docs/images/sprites/
-  - docs/images/weapons_showcase.png (all 22 hand-pixelled weapons + mags + casings)
-  - docs/images/melee_tools_showcase.png (all 8 elite melee + 6 elite tools)
-  - docs/images/suits_pets_showcase.png (all 6 elite suits + 3 elite pets/support)
-  - docs/images/zombies_showcase.png (all 3 iconic Sector-07 threats & Overlord Dreadnought)
+"""Generate ALL 106-Entity Re-TAC GitHub showcase assets (v1.30.1-v13):
+  - 106 individual final 2x HD sprites in docs/images/sprites/
+  - docs/images/weapons_showcase.png     (all 46 hand-pixelled weapons + mags + casings)
+  - docs/images/melee_tools_showcase.png (all 20 melee + 14 tools)
+  - docs/images/suits_pets_showcase.png  (all 12 combat suits + 3 pets/support)
+  - docs/images/zombies_showcase.png     (all 11 realistic lore-integrated zombies & boss)
   - docs/images/banner.png & docs/images/mod_menu_preview.png
-  - docs/ITEMS_CATALOG.md & README.md
+  - docs/ITEMS_CATALOG.md & brand-new README.md
 """
 import json
 import os
@@ -17,23 +17,23 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
 import expansion_common as C  # noqa: E402
+from draw_elite_weapons import make  # noqa: E402
 
 SPRITES_OUT = os.path.join(C.DOCS_IMG, "sprites")
 MANIFEST_PATH = os.path.join(ROOT, "mod_build", "custom_assets", "manifest.json")
 SMAP_PATH = os.path.join(C.ELITE_SPRITE_DIR, "elite_sprite_map.json")
 AUDIO_MAN_PATH = os.path.join(C.AUDIO_DIR, "audio_manifest.json")
 
-BG = (16, 20, 27)
-PANEL = (26, 32, 43)
-LINE = (48, 58, 74)
+BG = (15, 19, 25)
+PANEL = (25, 31, 41)
+LINE = (46, 56, 72)
 TXT = (232, 238, 246)
-DIM = (146, 158, 174)
+DIM = (148, 160, 176)
 GREEN = (54, 201, 139)
 MINT = (124, 240, 190)
 AMBER = (240, 176, 80)
 CYAN = (96, 229, 255)
-VIOLET = (192, 132, 252)
-RED = (240, 96, 96)
+RED = (218, 74, 74)
 
 TAC_SPRITE_PARTS = {
     "items/tacvortex":   ["tacvortex_body", "tacvortex_mag", "tacshell_rifle"],
@@ -49,18 +49,43 @@ TAC_SPRITE_PARTS = {
 }
 
 ELITE_WEAPON_PARTS = {
-    "items/expp9":       ["expp9_body", "expp9_mag", "expp9_shell"],
-    "items/expsheriff":  ["expsheriff_body", "expsheriff_cock", "expsheriff_shell"],
-    "items/expchicago":  ["expchicago_body", "expchicago_mag", "expchicago_shell"],
-    "items/expbasilisk": ["expbasilisk_body", "expbasilisk_mag", "expbasilisk_shell"],
-    "items/expgoliath":  ["expgoliath_body", "expgoliath_mag", "expgoliath_shell"],
-    "items/expfalcon":   ["expfalcon_body", "expfalcon_mag", "expfalcon_shell"],
-    "items/expmarauder": ["expmarauder_body", "expmarauder_cock", "expmarauder_shell"],
-    "items/expural":     ["expural_body", "expural_mag", "expural_shell"],
-    "items/expironwall": ["expironwall_body", "expironwall_mag", "expironwall_shell"],
-    "items/expravenbow": ["expravenbow_icon", "expravenbow_arrow"],
-    "items/expironclad": ["expironclad_body", "expironclad_mag", "expironclad_shell"],
-    "items/expdragon":   ["expdragon_body", "expdragon_head", "expdragon_mag"],
+    "items/expp9":         ["expp9_body", "expp9_mag", "expp9_shell"],
+    "items/expsheriff":    ["expsheriff_body", "expsheriff_cock", "expsheriff_shell"],
+    "items/expchicago":    ["expchicago_body", "expchicago_mag", "expchicago_shell"],
+    "items/expbasilisk":   ["expbasilisk_body", "expbasilisk_mag", "expbasilisk_shell"],
+    "items/expgoliath":    ["expgoliath_body", "expgoliath_mag", "expgoliath_shell"],
+    "items/expfalcon":     ["expfalcon_body", "expfalcon_mag", "expfalcon_shell"],
+    "items/expmarauder":   ["expmarauder_body", "expmarauder_cock", "expmarauder_shell"],
+    "items/expural":       ["expural_body", "expural_mag", "expural_shell"],
+    "items/expironwall":   ["expironwall_body", "expironwall_mag", "expironwall_shell"],
+    "items/expravenbow":   ["expravenbow_icon", "expravenbow_arrow"],
+    "items/expironclad":   ["expironclad_body", "expironclad_mag", "expironclad_shell"],
+    "items/expdragon":     ["expdragon_body", "expdragon_head", "expdragon_mag"],
+    # 24 Real-World Firearms
+    "items/exprwpython":   ["rwpython_body", "rwpython_mag", "rwpython_shell"],
+    "items/exprwm9a3":     ["rwm9a3_body", "rwm9a3_mag", "rwm9a3_shell"],
+    "items/exprwusp45":    ["rwusp45_body", "rwusp45_mag", "rwusp45_shell"],
+    "items/exprwskorpion": ["rwskorpion_body", "rwskorpion_mag", "rwskorpion_shell"],
+    "items/exprwmp7":      ["rwmp7_body", "rwmp7_mag", "rwmp7_shell"],
+    "items/exprwump45":    ["rwump45_body", "rwump45_mag", "rwump45_shell"],
+    "items/exprwppsh41":   ["rwppsh41_body", "rwppsh41_mag", "rwppsh41_shell"],
+    "items/exprwsks":      ["rwsks_body", "rwsks_mag", "rwsks_shell"],
+    "items/exprwenfield":  ["rwenfield_body", "rwenfield_mag", "rwenfield_shell"],
+    "items/exprwwin94":    ["rwwin94_body", "rwwin94_mag", "rwwin94_shell"],
+    "items/exprwg36c":     ["rwg36c_body", "rwg36c_mag", "rwg36c_shell"],
+    "items/exprwfnfal":    ["rwfnfal_body", "rwfnfal_mag", "rwfnfal_shell"],
+    "items/exprwfamas":    ["rwfamas_body", "rwfamas_mag", "rwfamas_shell"],
+    "items/exprwasval":    ["rwasval_body", "rwasval_mag", "rwasval_shell"],
+    "items/exprwm14ebr":   ["rwm14ebr_body", "rwm14ebr_mag", "rwm14ebr_shell"],
+    "items/exprwspas12":   ["rwspas12_body", "rwspas12_cock", "rwspas12_shell"],
+    "items/exprwithaca":   ["rwithaca_body", "rwithaca_cock", "rwithaca_shell"],
+    "items/exprwwin1887":  ["rwwin1887_body", "rwwin1887_shell"],
+    "items/exprwsaiga12k": ["rwsaiga12k_body", "rwsaiga12k_mag", "rwsaiga12k_shell"],
+    "items/exprwrpd":      ["rwrpd_body", "rwrpd_mag", "rwrpd_shell"],
+    "items/exprwmg3":      ["rwmg3_body", "rwmg3_mag", "rwmg3_shell"],
+    "items/exprwsvd":      ["rwsvd_body", "rwsvd_mag", "rwsvd_shell"],
+    "items/exprwm200":     ["rwm200_body", "rwm200_mag", "rwm200_shell"],
+    "items/exprwm202":     ["rwm202_body", "rwm202_shell"],
 }
 
 
@@ -105,9 +130,70 @@ def compose_parts(files, base_dir, z=2, gap=8, max_parts=5):
 
 def sorted_part_files(smap, rk):
     fns = list(smap[rk]["sprites"].values())
-    # Prioritize hero pieces (Head/Chest/Icon/Shield/Body/Helmet) first
-    priority = ("_icon", "_body", "_132", "_12", "_39", "_4", "_3", "_56", "_44", "_200", "_210", "_31", "_243", "_191", "_99", "_222", "_7", "_24", "_201", "_65", "_74")
+    priority = (
+        "_icon", "_body", "_132", "_12", "_39", "_4", "_3", "_56", "_44",
+        "_52", "_57", "_210", "_200", "_31", "_243", "_139", "_165", "_191",
+        "_99", "_222", "_7", "_24", "_201", "_65", "_74", "_41", "_29", "_45", "_55",
+    )
     return sorted(fns, key=lambda f: (not any(k in f for k in priority), f))
+
+
+def make_tinted_zombie_icon(rk: str) -> Image.Image:
+    """Crisp pixel zombie portrait for the 2 non-DogClaf tinted infected (Quarantine Sprinter & Infected Paramedic)."""
+    if rk == "zombies/expzmedic":
+        pal = {
+            "s": (132, 146, 134, 255), "d": (86, 98, 88, 255), "e": (182, 54, 48, 255),
+            "c": (52, 68, 96, 255), "h": (36, 48, 70, 255), "w": (196, 202, 208, 255),
+            "r": (166, 46, 46, 255), "b": (108, 122, 64, 255), "k": (34, 38, 44, 255),
+        }
+        rows = [
+            "......ssssss......",
+            ".....ssssssss.....",
+            ".....sddssdds.....",
+            ".....sdesseds.....",
+            ".....sssbbsss.....",
+            "......ssbbss......",
+            ".....cccccccc.....",
+            "....ccwwrwwwcc....",
+            "...cccwrrrwcccc...",
+            "...ssccwwrwwccs...",
+            "..sssccchhhccss...",
+            "..dd.cccccccc.dd..",
+            ".....cccccccc.....",
+            ".....hhhhhhhh.....",
+            ".....hhh..hhh.....",
+            ".....hhh..hhh.....",
+            ".....hhh..hhh.....",
+            ".....kkk..kkk.....",
+        ]
+    else:
+        # Quarantine Sprinter (scrubs + lunging pose)
+        pal = {
+            "s": (138, 152, 134, 255), "d": (88, 102, 86, 255), "e": (192, 56, 48, 255),
+            "c": (94, 124, 108, 255), "h": (64, 88, 76, 255), "r": (122, 34, 34, 255),
+            "k": (42, 46, 52, 255),
+        }
+        rows = [
+            ".......ssssss.....",
+            "......ssssssss....",
+            "......sddssdds....",
+            "......sdesseds....",
+            "......sssrrsss....",
+            ".......ssssss.....",
+            "....cccccccc......",
+            "...cccrrccccc.....",
+            "..ssscccccccss....",
+            ".ddd.cccccc..ss...",
+            ".....cchhhc.......",
+            ".....cccccc.......",
+            "....hhhhhhhh......",
+            "...hhh....hhh.....",
+            "..hhh......hhh....",
+            "..kk........kk....",
+            "..................",
+            "..................",
+        ]
+    return make(rows, pal, (18, len(rows)))
 
 
 def export_all_sprites(manifest, smap):
@@ -128,8 +214,8 @@ def export_all_sprites(manifest, smap):
         elif rk in ELITE_WEAPON_PARTS:
             im = fit_box(Image.open(os.path.join(C.ELITE_SPRITE_DIR, ELITE_WEAPON_PARTS[rk][0] + ".png")).convert("RGBA"), 156, 54)
         elif cat == "melee":
-            fn = list(smap[rk]["sprites"].values())[0]
-            im = fit_box(Image.open(os.path.join(C.ELITE_SPRITE_DIR, fn)).convert("RGBA"), 120, 62)
+            fns = list(smap[rk]["sprites"].values())
+            im = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, max_parts=2), 120, 62)
         elif cat == "tool":
             fns = sorted_part_files(smap, rk)
             im = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, max_parts=3), 120, 60)
@@ -137,43 +223,45 @@ def export_all_sprites(manifest, smap):
             im = fit_box(Image.open(os.path.join(C.ELITE_SPRITE_DIR, "exphawkeye_132.png")).convert("RGBA"), 116, 62)
         elif rk == "items/explongbow":
             im = fit_box(Image.open(os.path.join(C.ELITE_SPRITE_DIR, "explongbow_12.png")).convert("RGBA"), 96, 62)
-        else:
+        elif rk in smap:
             fns = sorted_part_files(smap, rk)
             im = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, max_parts=4), 126, 62)
+        else:
+            im = fit_box(make_tinted_zombie_icon(rk), 72, 62)
 
         im.save(out_path, optimize=True)
         saved[rk] = f"docs/images/sprites/{slug}.png"
 
-    assert len(saved) == 48, f"expected 48 exported sprites, got {len(saved)}"
-    print(f"OK exported all {len(saved)} elite individual sprites -> {SPRITES_OUT}")
+    assert len(saved) == 106, f"expected 106 exported sprites, got {len(saved)}"
+    print(f"OK exported all {len(saved)} individual sprites -> {SPRITES_OUT}")
     return saved
 
 
 def render_weapons_showcase(manifest):
     weapons = [m for m in manifest if m["category"] == "weapon"]
     cols = 4
-    pad = 18
-    tile_w, tile_h = 330, 120
+    pad = 16
+    tile_w, tile_h = 330, 114
     rows = (len(weapons) + cols - 1) // cols
     W = pad * 2 + cols * tile_w
-    H = 90 + rows * tile_h + pad
+    H = 88 + rows * tile_h + pad
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 72], fill=(24, 30, 40))
-    d.text((pad, 14), "All 22 Hand-Pixelled Weapons (10 TAC Vault + 12 Sector-07 Elite)", font=font(24), fill=TXT)
-    d.text((pad, 46), "Row-by-row 2x HD pixel art • Custom magazines & casings • Hand-tuned absolute stats & FX", font=font(13), fill=MINT)
+    d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
+    d.text((pad, 13), "All 46 Hand-Pixelled Weapons (10 TAC Vault + 12 Elite + 24 Real-World)", font=font(23), fill=TXT)
+    d.text((pad, 44), "100% original 2x HD pixel art • Custom magazines & casings • Hand-tuned absolute stats & FX", font=font(13), fill=MINT)
 
     for idx, m in enumerate(weapons):
         r, c = divmod(idx, cols)
         x = pad + c * tile_w
-        y = 86 + r * tile_h
+        y = 82 + r * tile_h
         rk = m["res_key"]
         is_tac = rk in TAC_SPRITE_PARTS
         d.rounded_rectangle([x + 2, y, x + tile_w - 8, y + tile_h - 8], radius=8,
                             fill=PANEL, outline=(54, 150, 118) if is_tac else LINE, width=2 if is_tac else 1)
-        d.text((x + 12, y + 8), m["title"], font=font(14), fill=TXT)
+        d.text((x + 12, y + 7), m["title"], font=font(14), fill=TXT)
         tag = "TAC VAULT" if is_tac else f"Day {m['day']}"
-        d.text((x + tile_w - 16 - d.textlength(tag, font=font(12)), y + 9), tag, font=font(12), fill=CYAN if is_tac else AMBER)
+        d.text((x + tile_w - 16 - d.textlength(tag, font=font(12)), y + 8), tag, font=font(12), fill=CYAN if is_tac else AMBER)
 
         if is_tac:
             parts = [fn + ".png" for fn in TAC_SPRITE_PARTS[rk]]
@@ -181,12 +269,12 @@ def render_weapons_showcase(manifest):
         else:
             parts = [fn + ".png" for fn in ELITE_WEAPON_PARTS[rk]]
             comp = compose_parts(parts, C.ELITE_SPRITE_DIR, z=3, gap=10, max_parts=3)
-        comp = fit_box(comp, tile_w - 30, 56)
-        img.alpha_composite(comp, (x + 12, y + 32 + max(0, (56 - comp.height) // 2)))
+        comp = fit_box(comp, tile_w - 28, 52)
+        img.alpha_composite(comp, (x + 12, y + 30 + max(0, (52 - comp.height) // 2)))
 
         st = m["stats"]
         stat_line = f"DMG {st['damage']} · CAP {st['capacity']} · RPM {int(st['rpm'])} · ${m['cost']:,}"
-        d.text((x + 12, y + tile_h - 24), stat_line, font=font(11), fill=DIM)
+        d.text((x + 12, y + tile_h - 23), stat_line, font=font(11), fill=DIM)
 
     out = os.path.join(C.DOCS_IMG, "weapons_showcase.png")
     img.convert("RGB").save(out, optimize=True)
@@ -195,37 +283,37 @@ def render_weapons_showcase(manifest):
 
 def render_melee_tools_showcase(manifest, smap):
     items = [m for m in manifest if m["category"] in ("melee", "tool")]
-    cols = 4
-    pad = 18
-    tile_w, tile_h = 300, 138
+    cols = 5
+    pad = 16
+    tile_w, tile_h = 266, 126
     rows = (len(items) + cols - 1) // cols
     W = pad * 2 + cols * tile_w
-    H = 90 + rows * tile_h + pad
+    H = 88 + rows * tile_h + pad
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 72], fill=(24, 30, 40))
-    d.text((pad, 14), "8 Elite Melee Weapons & 6 Tactical Tools (Hand-Pixelled 2x HD)", font=font(23), fill=TXT)
-    d.text((pad, 46), "Distinct silhouettes, custom audio & absolute stats • Zero walls or turrets clutter", font=font(13), fill=MINT)
+    d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
+    d.text((pad, 13), "20 Hand-Pixelled Melee Weapons & 14 Tactical Tools (2x HD)", font=font(23), fill=TXT)
+    d.text((pad, 44), "Real-world blades, breaching gear, grenades, mines, rations & traps • Custom SFX", font=font(13), fill=MINT)
 
     for idx, m in enumerate(items):
         r, c = divmod(idx, cols)
         x = pad + c * tile_w
-        y = 86 + r * tile_h
+        y = 82 + r * tile_h
         rk = m["res_key"]
         d.rounded_rectangle([x + 2, y, x + tile_w - 8, y + tile_h - 8], radius=8, fill=PANEL, outline=LINE, width=1)
-        d.text((x + 12, y + 8), m["title"], font=font(14), fill=TXT)
-        tag = f"{m['category'].upper()} · D{m['day']}"
-        d.text((x + tile_w - 16 - d.textlength(tag, font=font(11)), y + 10), tag, font=font(11), fill=MINT if m["category"] == "tool" else AMBER)
+        d.text((x + 10, y + 7), m["title"], font=font(13), fill=TXT)
+        tag = f"D{m['day']}"
+        d.text((x + tile_w - 14 - d.textlength(tag, font=font(11)), y + 8), tag, font=font(11), fill=MINT if m["category"] == "tool" else AMBER)
 
         fns = sorted_part_files(smap, rk)
-        comp = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, gap=10, max_parts=3), tile_w - 28, 76)
-        img.alpha_composite(comp, (x + 12, y + 32 + max(0, (76 - comp.height) // 2)))
+        comp = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, gap=8, max_parts=3), tile_w - 24, 68)
+        img.alpha_composite(comp, (x + 10, y + 28 + max(0, (68 - comp.height) // 2)))
         st = m.get("stats") or {}
         if m["category"] == "melee":
             line = f"DMG {st['damage']} · RNG {st['range']} · KB {st['knockback']} · ${m['cost']:,}"
         else:
-            line = f"Power {st.get('power_mult',1.0):.2f}x · ${m['cost']:,}"
-        d.text((x + 12, y + tile_h - 24), line, font=font(11), fill=DIM)
+            line = f"Tool · Power {st.get('power_mult',1.0):.2f}x · ${m['cost']:,}"
+        d.text((x + 10, y + tile_h - 22), line, font=font(10), fill=DIM)
 
     out = os.path.join(C.DOCS_IMG, "melee_tools_showcase.png")
     img.convert("RGB").save(out, optimize=True)
@@ -235,42 +323,42 @@ def render_melee_tools_showcase(manifest, smap):
 def render_suits_pets_showcase(manifest, smap):
     items = [m for m in manifest if m["category"] in ("suit", "pet")]
     cols = 3
-    pad = 18
-    tile_w, tile_h = 390, 146
+    pad = 16
+    tile_w, tile_h = 410, 134
     rows = (len(items) + cols - 1) // cols
     W = pad * 2 + cols * tile_w
-    H = 90 + rows * tile_h + pad
+    H = 88 + rows * tile_h + pad
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 72], fill=(24, 30, 40))
-    d.text((pad, 14), "6 Elite Combat Suits & 3 Pets / Support Units (2x HD)", font=font(23), fill=TXT)
-    d.text((pad, 46), "Custom armored ragdolls, German Shepherd K9 Rex, Hawkeye Recon Drone & Site-09 Auto-Mortar", font=font(13), fill=MINT)
+    d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
+    d.text((pad, 13), "12 Realistic Combat Suits & 3 Pets / Support Units (2x HD)", font=font(23), fill=TXT)
+    d.text((pad, 44), "Firefighter, Ghillie, Paramedic, GIGN, Altyn, EOD-9, Riot, CBRN, Exo + K9 Rex, Drone & Mortar", font=font(13), fill=MINT)
 
     for idx, m in enumerate(items):
         r, c = divmod(idx, cols)
         x = pad + c * tile_w
-        y = 86 + r * tile_h
+        y = 82 + r * tile_h
         rk = m["res_key"]
         d.rounded_rectangle([x + 2, y, x + tile_w - 8, y + tile_h - 8], radius=8, fill=PANEL, outline=LINE, width=1)
-        d.text((x + 12, y + 8), m["title"], font=font(15), fill=TXT)
+        d.text((x + 12, y + 7), m["title"], font=font(14), fill=TXT)
         tag = f"{m['category'].upper()} · D{m['day']} · ${m['cost']:,}"
-        d.text((x + tile_w - 16 - d.textlength(tag, font=font(11)), y + 10), tag, font=font(11), fill=CYAN if m["category"] == "suit" else AMBER)
+        d.text((x + tile_w - 16 - d.textlength(tag, font=font(11)), y + 9), tag, font=font(11), fill=CYAN if m["category"] == "suit" else AMBER)
 
         if rk == "items/exphawkeye":
-            comp = fit_box(compose_parts(["exphawkeye_132.png", "exphawkeye_160.png", "exphawkeye_117.png"], C.ELITE_SPRITE_DIR, z=2, gap=10, max_parts=3), tile_w - 28, 78)
+            comp = fit_box(compose_parts(["exphawkeye_132.png", "exphawkeye_160.png", "exphawkeye_117.png"], C.ELITE_SPRITE_DIR, z=2, gap=10, max_parts=3), tile_w - 28, 72)
         elif rk == "items/explongbow":
-            comp = fit_box(Image.open(os.path.join(C.ELITE_SPRITE_DIR, "explongbow_12.png")).convert("RGBA"), 110, 78)
+            comp = fit_box(Image.open(os.path.join(C.ELITE_SPRITE_DIR, "explongbow_12.png")).convert("RGBA"), 104, 72)
         else:
             fns = sorted_part_files(smap, rk)
-            comp = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, gap=8, max_parts=5), tile_w - 28, 78)
-        img.alpha_composite(comp, (x + 12, y + 34 + max(0, (78 - comp.height) // 2)))
+            comp = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, gap=8, max_parts=5), tile_w - 28, 72)
+        img.alpha_composite(comp, (x + 12, y + 30 + max(0, (72 - comp.height) // 2)))
 
         st = m.get("stats") or {}
         if m["category"] == "suit":
             line = f"ARM {st['armor']:.0f} · STR +{st['strength']} · SPD {st['speed']:+.2f} · V-RES {int(round(st['vres']*100))}%"
         else:
-            line = f"Support Power {st.get('power_mult',1.0):.2f}x · {m.get('origin','')}"
-        d.text((x + 12, y + tile_h - 24), line, font=font(12), fill=DIM)
+            line = f"Support Power {st.get('power_mult',1.0):.2f}x · Companion"
+        d.text((x + 12, y + tile_h - 23), line, font=font(11), fill=DIM)
 
     out = os.path.join(C.DOCS_IMG, "suits_pets_showcase.png")
     img.convert("RGB").save(out, optimize=True)
@@ -279,38 +367,44 @@ def render_suits_pets_showcase(manifest, smap):
 
 def render_zombies_showcase(manifest, smap):
     zombies = [m for m in manifest if m["category"] == "zombie"]
-    pad = 18
-    tile_w, tile_h = 390, 178
-    W = pad * 2 + 3 * tile_w
-    H = 92 + tile_h + pad
+    cols = 3
+    pad = 16
+    tile_w, tile_h = 410, 146
+    rows = (len(zombies) + cols - 1) // cols
+    W = pad * 2 + cols * tile_w
+    H = 88 + rows * tile_h + pad
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 72], fill=(24, 30, 40))
-    d.text((pad, 14), "3 Iconic Sector-07 Infected & Apex Boss (Anomaly-00 Mutations)", font=font(23), fill=TXT)
-    d.text((pad, 46), "Precinct-9 Shield Husk • Orphanage Sump Trooper • Subject-00 'Overlord Dreadnought' (1050 HP)", font=font(13), fill=RED)
+    d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
+    d.text((pad, 13), "11 Realistic, Gritty, Lore-Integrated Infected & Apex Boss", font=font(23), fill=TXT)
+    d.text((pad, 44), "Weathered native TAC pixel art • Sprinters, spitters, feral K9, SWAT, riot shield & Overlord Dreadnought", font=font(13), fill=RED)
 
     for idx, z in enumerate(zombies):
-        x = pad + idx * tile_w
-        y = 88
+        r, c = divmod(idx, cols)
+        x = pad + c * tile_w
+        y = 82 + r * tile_h
         is_boss = z["res_key"].endswith("overlord")
-        outline = VIOLET if is_boss else LINE
-        fill = (38, 22, 34) if is_boss else PANEL
-        d.rounded_rectangle([x + 2, y, x + tile_w - 8, y + tile_h - 8], radius=8, fill=fill, outline=outline, width=2)
-        d.text((x + 14, y + 10), z["title"], font=font(16), fill=AMBER if is_boss else TXT)
+        outline = RED if is_boss else LINE
+        fill = (38, 22, 26) if is_boss else PANEL
+        d.rounded_rectangle([x + 2, y, x + tile_w - 8, y + tile_h - 8], radius=8, fill=fill, outline=outline, width=2 if is_boss else 1)
+        d.text((x + 12, y + 8), z["title"], font=font(15), fill=AMBER if is_boss else TXT)
         tag = "APEX BOSS" if is_boss else f"Day {z['day']}+"
-        d.text((x + tile_w - 18 - d.textlength(tag, font=font(12)), y + 12), tag, font=font(12), fill=VIOLET if is_boss else MINT)
+        d.text((x + tile_w - 16 - d.textlength(tag, font=font(11)), y + 10), tag, font=font(11), fill=RED if is_boss else MINT)
 
-        fns = sorted_part_files(smap, z["res_key"])
-        comp = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, gap=6, max_parts=4), 175, 102)
-        img.alpha_composite(comp, (x + 14, y + 40 + max(0, (96 - comp.height) // 2)))
+        if z["res_key"] in smap:
+            fns = sorted_part_files(smap, z["res_key"])
+            comp = fit_box(compose_parts(fns, C.ELITE_SPRITE_DIR, z=2, gap=6, max_parts=4), 170, 86)
+        else:
+            comp = fit_box(make_tinted_zombie_icon(z["res_key"]), 96, 84)
+        img.alpha_composite(comp, (x + 14, y + 34 + max(0, (86 - comp.height) // 2)))
 
         st = z["stats"]
-        sx = x + 204
-        d.text((sx, y + 44), f"HP:    {st['health']:.0f}", font=font(14), fill=TXT)
-        d.text((sx, y + 66), f"DMG:   {st['damage']:.1f}", font=font(14), fill=DIM)
-        d.text((sx, y + 88), f"Gold:  ${st['money']}", font=font(14), fill=AMBER)
-        d.text((sx, y + 110), f"Speed: {st.get('speed', 1.0):.2f} ({z.get('scale', 1.0):.2f}x)", font=font(12), fill=DIM)
-        d.text((x + 14, y + tile_h - 26), z.get("origin", ""), font=font(12), fill=VIOLET if is_boss else MINT)
+        sx = x + 196
+        d.text((sx, y + 36), f"HP:    {st['health']:.0f}", font=font(13), fill=TXT)
+        d.text((sx, y + 56), f"DMG:   {st['damage']:.1f}", font=font(13), fill=DIM)
+        d.text((sx, y + 76), f"Gold:  ${st['money']}", font=font(13), fill=AMBER)
+        extra_t = "Spitter" if st.get("vomit", 0) > 0 else ("Feral K9" if st.get("dog", 0) else ("Sprinter" if st.get("speed", 1) >= 2.5 else "Armored/Heavy"))
+        d.text((sx, y + 96), f"SPD {st.get('speed', 1.0):.2f} · {extra_t}", font=font(11), fill=MINT if not is_boss else RED)
 
     out = os.path.join(C.DOCS_IMG, "zombies_showcase.png")
     img.convert("RGB").save(out, optimize=True)
@@ -327,40 +421,40 @@ def render_banner():
         d.line([(0, y), (W, y)], fill=(18, 24, 34))
 
     picks = [
-        (C.SPRITE_DIR, "tactitan_body.png"),
+        (C.ELITE_SPRITE_DIR, "rwm200_body.png"),
         (C.SPRITE_DIR, "tacrail_body.png"),
-        (C.ELITE_SPRITE_DIR, "expironclad_body.png"),
-        (C.ELITE_SPRITE_DIR, "expfalcon_body.png"),
-        (C.SPRITE_DIR, "tachyperion_body.png"),
+        (C.ELITE_SPRITE_DIR, "rwspas12_body.png"),
+        (C.ELITE_SPRITE_DIR, "rwfnfal_body.png"),
+        (C.ELITE_SPRITE_DIR, "rwm202_body.png"),
     ]
-    y = 24
-    x0 = 762
+    y = 22
+    x0 = 758
     for i, (folder, fn) in enumerate(picks):
         im = Image.open(os.path.join(folder, fn)).convert("RGBA")
         im = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
-        img.alpha_composite(im, (x0 + (i % 2) * 26, y))
+        img.alpha_composite(im, (x0 + (i % 2) * 24, y))
         y += im.height + 16
 
-    mx = 1130
-    for fn in ("expobsidian_128.png", "expodachi_165.png"):
+    mx = 1138
+    for fn in ("exprwfireaxe_141.png", "exprwkatana_125.png"):
         im = Image.open(os.path.join(C.ELITE_SPRITE_DIR, fn)).convert("RGBA")
         im = im.resize((im.width * 5, im.height * 5), Image.NEAREST)
         img.alpha_composite(im, (mx, 56))
-        mx += im.width + 24
+        mx += im.width + 20
 
-    d.rectangle([0, 0, 735, H], fill=(11, 15, 22, 238))
-    d.line([(735, 24), (735, H - 24)], fill=(54, 201, 139, 140), width=2)
+    d.rectangle([0, 0, 735, H], fill=(11, 15, 22, 240))
+    d.line([(735, 24), (735, H - 24)], fill=(208, 46, 46, 170), width=2)
 
-    d.text((54, 40), "THEY ARE COMING  //  VAULT SITE-09 ARCHIVE", font=font(18), fill=MINT)
-    d.text((52, 72), "Re-TACCED", font=font(74), fill=TXT)
-    d.text((54, 166), "Curated Elite Roster  •  Off-World Lore  •  Cinematic Intro", font=font(17), fill=CYAN)
-    d.text((54, 202), "68 runtime ARM64 patches  |  37 toggles  |  In-game Field Codex", font=font(16), fill=DIM)
-    d.text((54, 228), "48 handcrafted TAC-10-grade entities: 22 guns, 8 melee, 6 suits, 6 tools, 3 pets, 3 elites", font=font(13), fill=DIM)
+    d.text((54, 40), "THEY ARE COMING 1.30.1  //  MOD & EXPANSION", font=font(18), fill=MINT)
+    d.text((52, 72), "Re-TAC", font=font(82), fill=RED)
+    d.text((54, 172), "106 Hand-Crafted Entities  •  11 Realistic Zombies  •  Cinematic Intro", font=font(16), fill=CYAN)
+    d.text((54, 206), "46 firearms & bow  |  20 melee  |  12 suits  |  14 tools  |  3 pets  |  11 zombies", font=font(13), fill=DIM)
+    d.text((54, 232), "68 runtime ARM64 patches  |  37 live toggles  |  In-game Field Codex", font=font(14), fill=DIM)
 
     d.rounded_rectangle([54, 282, 304, 326], radius=8, fill=(29, 77, 60), outline=GREEN, width=2)
-    d.text((74, 294), "v1.30.1-v12  |  arm64", font=font(17), fill=TXT)
+    d.text((74, 294), "v1.30.1-v13  |  arm64", font=font(17), fill=TXT)
 
-    d.rounded_rectangle([320, 282, 608, 326], radius=8, fill=(38, 28, 60), outline=VIOLET, width=2)
+    d.rounded_rectangle([320, 282, 622, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
     d.text((340, 294), "100% Hand-Pixelled 2x HD", font=font(17), fill=TXT)
 
     d.text((54, 368), "Developed & maintained by Partypixelparty", font=font(18), fill=AMBER)
@@ -407,17 +501,17 @@ def render_menu_preview(audio_count: int):
         y += 6
 
     rx = 516
-    d.text((rx, 42), "Re-TACCED Elite Edition", font=font(28), fill=TXT)
-    d.text((rx, 82), "Zero filler, zero lazy recolors. Every single entity is built to", font=f_t, fill=DIM)
-    d.text((rx, 104), "the strict TAC-10 standard with from-scratch absolute stats & FX.", font=f_t, fill=DIM)
+    d.text((rx, 42), "Re-TAC v13 Expansion", font=font(28), fill=TXT)
+    d.text((rx, 82), "106 hand-pixelled entities crafted from scratch to match the", font=f_t, fill=DIM)
+    d.text((rx, 104), "exact mil-spec look, balance, and feel of They Are Coming.", font=f_t, fill=DIM)
     rows = [
-        ("Hand-Pixelled Guns", 22, (236, 132, 52)),
-        ("Elite Melee", 8, (200, 206, 216)),
-        ("Combat Suits", 6, (110, 160, 240)),
-        ("Tactical Tools", 6, GREEN),
+        ("Firearms & Bow", 46, (236, 132, 52)),
+        ("Melee Weapons", 20, (200, 206, 216)),
+        ("Tactical Tools", 14, GREEN),
+        ("Combat Suits", 12, (110, 160, 240)),
+        ("Outbreak Zombies", 11, RED),
         ("Pets & Support", 3, (240, 210, 90)),
-        ("Iconic Boss/Elites", 3, RED),
-        ("FSB5 Audio Pool", audio_count, VIOLET),
+        ("FSB5 Audio Clips", audio_count, (170, 132, 232)),
     ]
     y = 148
     max_n = max(r[1] for r in rows)
@@ -429,12 +523,12 @@ def render_menu_preview(audio_count: int):
         y += 42
 
     d.line([(rx, y + 8), (W - 36, y + 8)], fill=LINE, width=2)
-    d.text((rx, y + 24), "v12 Craftsmanship & Lore", font=font(20), fill=AMBER)
+    d.text((rx, y + 24), "What's New in v13", font=font(20), fill=AMBER)
     notes = [
-        "Every firearm has hand-pixelled 2x HD art, custom casing & 3-channel FX",
-        "From-scratch absolute stats & AnimatorControllers (0 lazy multipliers)",
-        "Off-world Anomaly-00 backstory (Orphanage Basement / Vault Site-09)",
-        "60 FPS animated 'Re-TACCED' startup intro + in-game Site-09 Field Codex",
+        "+50 brand-new real-world firearms, melee, suits & tactical tools",
+        "11 realistic, gritty, lore-integrated zombies (zero neon blocks)",
+        "Short 5.6s cinematic pixel-art Re-TAC intro with authentic TAC font",
+        "Clean item names & lore descriptions (zero sector/faction prefixes)",
     ]
     for i, n in enumerate(notes):
         d.text((rx + 10, y + 58 + i * 26), "• " + n, font=f_t, fill=DIM)
@@ -455,10 +549,17 @@ def fmt_stats(m: dict) -> str:
         return f"ARM **{st.get('armor','-')}** · STR **+{st.get('strength','-')}** · SPD **{st.get('speed','-')}** · V-RES **{int(round(st.get('vres',0)*100))}%**"
     if cat in ("tool", "pet"):
         pw = st.get("power_mult", 1.0)
-        return f"Power **{pw:.2f}x** (vs `{st.get('base','vanilla')}`)"
+        return f"Power **{pw:.2f}x**"
     if cat == "zombie":
         sc = m.get("scale", 1.0)
-        return f"HP **{st.get('health','-')}** · DMG **{st.get('damage','-')}** · Gold **${st.get('money','-')}** · SPD **{st.get('speed','-')}** · Scale **{sc:.2f}x**"
+        extra = ""
+        if st.get("vomit", 0) > 0:
+            extra = " · **Spitter**"
+        elif st.get("dog", 0):
+            extra = " · **Feral K9**"
+        elif st.get("speed", 1) >= 2.5:
+            extra = " · **Sprinter**"
+        return f"HP **{st.get('health','-')}** · DMG **{st.get('damage','-')}** · Gold **${st.get('money','-')}** · SPD **{st.get('speed','-')}**{extra}" + (f" · Scale **{sc:.2f}x**" if sc != 1.0 else "")
     return "-"
 
 
@@ -469,26 +570,26 @@ def md_esc(s: str) -> str:
 def build_table(items, sprite_rel, is_zombie=False):
     lines = []
     if is_zombie:
-        lines.append("| Sprite | Name | Origin | Day | Stats | Lore & Field Notes |")
-        lines.append("|:---:|---|---|:---:|---|---|")
+        lines.append("| Sprite | Name | Deploy | Stats | Description |")
+        lines.append("|:---:|---|:---:|---|---|")
     else:
-        lines.append("| Sprite | Name | Faction / Origin | Day | Cost | Stats | In-Game Lore Description |")
-        lines.append("|:---:|---|---|:---:|---:|---|---|")
+        lines.append("| Sprite | Name | Day | Cost | Stats | Description |")
+        lines.append("|:---:|---|:---:|---:|---|---|")
     for m in items:
         sp = sprite_rel[m["res_key"]]
         img_tag = f'<img src="{sp}" alt="{md_esc(m["title"])}" height="36">'
-        orig = f"{m.get('faction','')}" + (f" · {m.get('origin','')}" if m.get("origin") else "")
         if is_zombie:
-            lines.append(f"| {img_tag} | **{md_esc(m['title'])}** | {md_esc(m.get('origin',''))} | D{m['day']}+ | {fmt_stats(m)} | {md_esc(m.get('desc',''))} |")
+            lines.append(f"| {img_tag} | **{md_esc(m['title'])}** | D{m['day']}+ | {fmt_stats(m)} | {md_esc(m.get('desc',''))} |")
         else:
-            lines.append(f"| {img_tag} | **{md_esc(m['title'])}** | {md_esc(orig)} | D{m['day']} | ${m['cost']:,} | {fmt_stats(m)} | {md_esc(m.get('desc',''))} |")
+            lines.append(f"| {img_tag} | **{md_esc(m['title'])}** | D{m['day']} | ${m['cost']:,} | {fmt_stats(m)} | {md_esc(m.get('desc',''))} |")
     return "\n".join(lines)
 
 
 def write_catalog_and_readme(manifest, sprite_rel, audio_count):
     tac_set = {"items/" + k for k in C.TAC_KEYS}
     tac_weapons = [m for m in manifest if m["res_key"] in tac_set]
-    elite_weapons = [m for m in manifest if m["category"] == "weapon" and m["res_key"] not in tac_set]
+    rw_weapons = [m for m in manifest if m["category"] == "weapon" and m["res_key"].startswith("items/exprw")]
+    elite_weapons = [m for m in manifest if m["category"] == "weapon" and m["res_key"] not in tac_set and not m["res_key"].startswith("items/exprw")]
     melee = [m for m in manifest if m["category"] == "melee"]
     suits = [m for m in manifest if m["category"] == "suit"]
     tools = [m for m in manifest if m["category"] == "tool"]
@@ -497,51 +598,57 @@ def write_catalog_and_readme(manifest, sprite_rel, audio_count):
 
     sprite_rel_docs = {k: v.replace("docs/", "") for k, v in sprite_rel.items()}
 
-    catalog = f"""# Re-TACCED — Complete 48-Entity Elite Arsenal & Lore Catalog
+    catalog = f"""# Re-TAC — Complete 106-Entity Arsenal & Bestiary Catalog
 
-Every custom item, companion, suit, tool, and enemy added by **They Are Coming: Re-TACCED** (`v1.30.1-v12`, Curated Elite Edition). Zero filler, zero lazy recolors — every single entry is hand-crafted to the **TAC-10 quality benchmark** with original 2x HD pixel art, custom bullet casings & FX, dedicated animations, and from-scratch absolute stats.
+Every custom firearm, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v13`). Every single sprite is hand-pixelled from scratch at 2x HD to match the original mil-spec art style of *They Are Coming*, paired with custom bullet casings, dedicated animations, FMOD-verified audio, and from-scratch absolute stats.
 
-> Back to [README.md](../README.md) · Read the full [Project RE-TACCED Lore Bible](../lore/LORE_BIBLE.md)
+> Back to [README.md](../README.md) · Read the full [Re-TAC World Lore Bible](../lore/LORE_BIBLE.md)
 
 ---
 
-## 1. TAC Vault Biometric Drop-Pods (10 Prototype Weapons)
+## 1. TAC Vault Prototypes (10 Weapons)
 
 {build_table(tac_weapons, sprite_rel_docs)}
 
 ---
 
-## 2. Sector-07 Elite Firearms & Bow (12 Hand-Pixelled Weapons)
+## 2. Real-World Firearms (24 New Weapons)
+
+{build_table(rw_weapons, sprite_rel_docs)}
+
+---
+
+## 3. Elite Tactical Firearms & Bow (12 Weapons)
 
 {build_table(elite_weapons, sprite_rel_docs)}
 
 ---
 
-## 3. Elite Melee Weapons (8)
+## 4. Hand-Pixelled Melee Weapons (20)
 
 {build_table(melee, sprite_rel_docs)}
 
 ---
 
-## 4. Elite Combat Suits (6)
+## 5. Combat Suits (12)
 
 {build_table(suits, sprite_rel_docs)}
 
 ---
 
-## 5. Tactical Tools & Traps (6)
+## 6. Tactical Tools & Field Gear (14)
 
 {build_table(tools, sprite_rel_docs)}
 
 ---
 
-## 6. Pets & Autonomous Support (3)
+## 7. Pets & Support Units (3)
 
 {build_table(pets, sprite_rel_docs)}
 
 ---
 
-## 7. Iconic Sector-07 Infected & Overlord Dreadnought Boss (3)
+## 8. Outbreak Infected & Apex Boss (11 Zombies)
 
 {build_table(zombies, sprite_rel_docs, is_zombie=True)}
 """
@@ -550,32 +657,32 @@ Every custom item, companion, suit, tool, and enemy added by **They Are Coming: 
         f.write(catalog)
     print(f"OK wrote {cat_path}")
 
-    readme = f"""![They Are Coming: Re-TACCED Banner](docs/images/banner.png)
+    readme = f"""![They Are Coming: Re-TAC Banner](docs/images/banner.png)
 
 <p align="center">
-  <strong>They Are Coming: Re-TACCED (Elite Edition)</strong> — A handcrafted content expansion, runtime mod menu, off-world lore overhaul, and 60 FPS animated startup cinematic for <strong>They Are Coming: Zombie Defense 1.30.1</strong> (Android <code>arm64-v8a</code>).
+  <strong>They Are Coming: Re-TAC</strong> — A massive 106-entity handcrafted content expansion, runtime ARM64 mod menu, world lore overhaul, and cinematic pixel-art startup intro for <strong>They Are Coming: Zombie Defense 1.30.1</strong> (Android <code>arm64-v8a</code>).
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v12-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v13-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
-  <img src="https://img.shields.io/badge/Curated%20Elite-+48%20Handcrafted-EC8434?style=flat-square" alt="Curated Entities">
+  <img src="https://img.shields.io/badge/Handcrafted%20Content-+106%20Entities-EC8434?style=flat-square" alt="Entities">
+  <img src="https://img.shields.io/badge/New%20Zombies-11%20Realistic%20Types-DA4A4A?style=flat-square" alt="Zombies">
   <img src="https://img.shields.io/badge/Runtime%20Patches-68%20ARM64-6EA0F0?style=flat-square" alt="Patches">
-  <img src="https://img.shields.io/badge/Custom%20Audio-{audio_count}%20FSB5%20%2B%20Intro-B482F0?style=flat-square" alt="Audio">
   <img src="https://img.shields.io/badge/License-GPL--3.0-F0B050?style=flat-square" alt="License">
 </p>
 
 ---
 
-## Table of Contents
+## Quick Links
 
 - [Download & Install](#download--install)
-- [Cinematic Startup Intro (`Re-TAC`)](#cinematic-startup-intro-re-tac)
-- [World Lore: Project RE-TACCED (Origin: Unknown)](#world-lore-project-re-tacced-origin-unknown)
-- [Mod Menu & Site-09 Field Codex](#mod-menu--site-09-field-codex)
-- [Curated Elite Roster (+48 Handcrafted Entities)](#curated-elite-roster-48-handcrafted-entities)
-  - [Full Item & Enemy Showcase (All 48 with Final Sprites, Stats & Lore)](#full-item--enemy-showcase)
-- [How It Works](#how-it-works)
+- [Cinematic Intro (`Re-TAC`)](#cinematic-intro-re-tac)
+- [World Lore (`Anomaly-00` & Vault Site-09)](#world-lore-anomaly-00--vault-site-09)
+- [Mod Menu & Field Codex](#mod-menu--field-codex)
+- [106 Hand-Crafted Entities](#106-hand-crafted-entities)
+  - [Complete Item & Zombie Tables (Sprites, Stats & Descriptions)](#complete-item--zombie-tables)
+- [Technical Architecture](#technical-architecture)
 - [Note to OnHit Studio](#note-to-onhit-studio)
 - [License](#license)
 
@@ -583,138 +690,131 @@ Every custom item, companion, suit, tool, and enemy added by **They Are Coming: 
 
 ## Download & Install
 
-Grab the pre-built, directly installable APK from the [latest GitHub release](https://github.com/Partypixelparty/TheyAreComing-Mod/releases/latest) (`TheyAreComing_1.30.1_Mod.apk`).
+Download the directly installable signed APK (`TheyAreComing_1.30.1_Mod.apk`) from the [latest GitHub release](https://github.com/Partypixelparty/TheyAreComing-Mod/releases/latest) or build it yourself using [BUILDING.md](BUILDING.md).
 
-1. Uninstall the Play Store version first if it is already installed (this APK uses a different signing key).
-2. Open `TheyAreComing_1.30.1_Mod.apk` on your Android device (Android 6.0+, `arm64-v8a`). Allow installs from unknown sources if prompted.
-3. Launch the game and grant **"Display over other apps"** so the floating **RE-TACCED MOD** button appears.
-
----
-
-## Cinematic Startup Intro (`Re-TAC`)
-
-![Re-TAC Authentic Pixel-Art Intro Storyboard](docs/images/intro_preview.png)
-
-Launching the game plays an **11.2-second authentic *They Are Coming* pixel-art cinematic** rendered on a crisp `320×180` virtual pixel framebuffer using the game's actual pixel fonts (`Graph-35-pix` & `DisposableDroidBB`) and a custom stereo soundtrack (`retacced_intro.wav`):
-
-1. **Bullet-Fired Entrance:** A heavy rifle fires from off-screen left with a blocky TAC muzzle flash, smoke plume, and spinning brass shell bouncing on the asphalt — launching **`Partypixelparty`** flying in with **`Made By`** stamped cleanly above.
-2. **Physics Shatter:** After a slow, weighty hold over the dusk street, fracture cracks spiderweb across the lettering before it shatters into ~200 real physics pixel chunks that tumble and bounce across the road.
-3. **Anomaly-00 & `Re-TAC` Reveal:** A pale violet-cyan meteorite streaks down behind the distant St. Jude Orphanage silhouette as shadowy pixel zombies begin shuffling in — flanking weapon silhouettes lock in and the iconic blood-red, black-outlined **`Re-TAC`** logo slams in letter-by-letter with pixel blood drips.
-
-- **100% Unity-safe:** Runs in its own isolated Android Activity (`ReTaccedIntroActivity`) *before* `UnityPlayerActivity` initializes, releasing its `AudioTrack` cleanly before FMOD starts.
-- **Instant tap-to-skip & Replayable:** Tap anywhere (or press Back) to skip, toggle in **Settings**, or replay anytime from the **Lore** Codex panel.
+1. Uninstall the Play Store build first if installed (custom signing key).
+2. Install `TheyAreComing_1.30.1_Mod.apk` on Android 6.0+ (`arm64-v8a`).
+3. Launch the game and allow **"Display over other apps"** so the floating **RE-TACCED MOD** button is available.
 
 ---
 
-## World Lore: Project RE-TACCED (Origin: Unknown)
+## Cinematic Intro (`Re-TAC`)
 
-> Read the complete archive in **[lore/LORE_BIBLE.md](lore/LORE_BIBLE.md)** or directly in-game via the **Lore** button inside the mod menu.
+![Re-TAC Cinematic Intro Storyboard](docs/images/intro_preview.png)
 
-Neither the pathogen nor the energy powering Dr. Reedham's experimental arsenal came from Earth.
+Every launch opens with a sleek **5.6-second widescreen pixel-art cutscene** rendered natively at `320×180` using *They Are Coming*'s authentic pixel font (`Graph-35-pix`) and a synthesized stereo soundtrack (`retacced_intro.wav`):
 
-Years before Day 1, a cold, blackened meteorite — designated **Anomaly-00** — fell north of Sector-07. No ships, no invasion: just a dead, faintly humming stone veined with pale violet-cyan filaments. **Dr. Reedham** quietly sealed it inside the locked cellar beneath the abandoned **St. Jude Orphanage** (**Vault Site-09**). When its containment glass cracked, dormant non-terrestrial spores embedded in the rock triggered the outbreak — while its unstable energy fueled Reedham's basement cloning lab and ten classified weapon prototypes.
-
-During Week 1, **Convoy RE-TACCED** (*Recovered Tactical Arsenal & Containment Cache — Emergency Directive*) tried to evacuate those **10 sealed biometric drop-pods** down Highway 9. The convoy collapsed when a live shard ruptured inside the lead armored truck, fusing **Commander Vance** inside his crimson juggernaut rig into the **Overlord Dreadnought**.
-
-- **Why experimental & energy weapons exist:** Every morning you hold the barricade, the orphanage relay decrypts another drop-pod along Highway 9 (Days 5–16). The **Helios-50 Railgun** (Pod #04) taps a stabilized Anomaly-00 capacitor cell to punch straight through armored Riot Husks; the **Hyperion-X Pulse** (Pod #10) channels raw violet discharge from the stone's core with no earthly brass required.
-- **Four Supply Lines:** Every item belongs to one of four cohesive factions — **TAC Vault**, **Ironwood Militia**, **Precinct-9 & Foundry**, and **Nightwatch Perimeter Ops** — each with integrated in-game shop lore.
-- **Off-World Mutation:** The non-terrestrial strain adapts to its fallen hosts: the **Precinct-9 Shield Husk**, **Orphanage Sump Trooper**, and **Subject-00 (Overlord Dreadnought)** past Day 10.
+- **Widescreen dusk street:** A blackened meteorite streaks down behind the distant St. Jude Orphanage silhouette as pixel zombies begin shuffling across the road.
+- **Gunshot & reveal:** A sharp rifle muzzle flash lights the street, ejecting a spinning brass shell onto the asphalt as billowing pixel smoke clears to reveal the blood-red, black-outlined **`Re-TAC`** title dripping slowly down the frame.
+- **Unity-safe & skippable:** Runs in an isolated Android Activity (`ReTaccedIntroActivity`) before Unity/FMOD initializes, releases audio cleanly, supports instant tap-to-skip, and can be toggled or replayed anytime from the mod menu.
 
 ---
 
-## Mod Menu & Site-09 Field Codex
+## World Lore (`Anomaly-00` & Vault Site-09)
+
+> Full archive in **[lore/LORE_BIBLE.md](lore/LORE_BIBLE.md)** and readable in-game via the **Lore** button inside the mod menu.
+
+Neither the pathogen nor the power behind Dr. Reedham's experimental prototypes came from Earth. Years before Day 1, a cold, blackened meteorite — **Anomaly-00** — struck the ash flats north of town. Dr. Reedham sealed it beneath the abandoned **St. Jude Orphanage** (**Vault Site-09**). When its containment glass cracked, dormant off-world spores triggered the outbreak, while shaved fragments of the stone fueled Reedham's cloning lab and ten classified **TAC Vault** weapon prototypes (**Helios-50 Railgun**, **Hyperion-X Pulse**, **Titan-108 AMR**, and more).
+
+When quarantine collapsed, an evacuation convoy tried to move Reedham's vault pods alongside police, fire, and reserve armory crates down Highway 9. The convoy fell when a live shard ruptured inside Commander Vance's armored truck, leaving him trapped inside his battle-scarred dark-crimson EOD armor as the **Overlord Dreadnought**. Every day you survive, scavengers recover more real-world firearms, emergency gear, surplus weapons, and TAC Vault pods from the fallen perimeter.
+
+---
+
+## Mod Menu & Field Codex
 
 ![RE-TACCED Mod Menu and Content Breakdown](docs/images/mod_menu_preview.png)
 
-The floating overlay can be docked, resized, adjusted in opacity (`40%–100%`), or collapsed to a tiny dot. All toggles default to **OFF** except **Ad-Free** (ON by default), and settings persist across sessions.
-
-- **Site-09 Field Codex (`Lore` button):** In-game declassified lore dossiers covering Anomaly-00, Convoy RE-TACCED, all 10 drop-pods, the 4 factions, Sector-07 threats, plus a one-tap **Replay Re-TACCED Intro** button.
-- **Shop:** Gold Multiplier (`1x–10000x`), Free Shop, Unlimited Shop Purchases (non-weapons), Kill Gold (`16x`), All Items from Day 1, Bundle Purchases (`1–250`), Ad-Free, plus instant `+1k / +10k / +100k` Gold actions.
-- **Combat:** God Mode, Infinite Ammo, One-Hit Kill, Rapid Fire (`3x`), Extra Damage (`2x–500x`), No Recoil / Shake, Auto Fire, No Weapon Cooldown, Auto Pistol, Instant Reload, Infinite Penetration, Infinite Range & Burst (`1–30`), Super Knockback & Melee.
-- **Player:** Player Speed (`1x–10x`), Max Health & Strength, No Vomit Damage, Infinite Kick, Super Pets (Fast Eggs), Max Armor / No Backlash.
-- **World:** Infinite Traps & Barriers, Zombie Speed (`0%–300%`), Zombie Freeze (`0x`), No Zombies, Custom Wave Size (`1–100`), More Time (`4x`), No Game Over, Insta Place, Super Turret & Max 999, Infinite Placement, 100% Recycle Refund, plus **Skip Day**, **Set Day (1–9999)**, and **Nuke Zombies**.
+- **37 live toggles & actions** across **Shop**, **Combat**, **Player**, **World**, **Settings**, and the in-game **Site-09 Field Codex** (`Lore`).
+- All gameplay cheats default to **OFF** (only **Ad-Free** defaults to **ON**) so vanilla progression is preserved out of the box.
+- Dockable, resizable floating overlay with opacity slider (`40%–100%`), one-tap presets, undo, and persistent config.
 
 ---
 
-## Curated Elite Roster (+48 Handcrafted Entities)
+## 106 Hand-Crafted Entities
 
-Quality over bloat. Every single one of the **48 entities** is crafted to the **TAC-10 benchmark**: original row-by-row 2x HD borderless pixel art (visually audited), custom bullet casings & 3-channel muzzle/glow/shell FX on every firearm, dedicated per-weapon `AnimatorController`s, FMOD-verified FSB5 audio, and **from-scratch hand-tuned absolute stats** (zero lazy percentage multipliers, zero duplicate recolors, zero walls/turrets clutter).
+Every single sprite is hand-pixelled from scratch at 2x HD and visually audited to match the grounded, borderless mil-spec look of *They Are Coming* — zero copy-pasted vanilla weapons, zero garish neon blocks, and zero bracketed sector/faction prefixes in item names or descriptions.
 
-| Category | Added | Craftsmanship Highlights |
+| Category | Count | Highlights |
 | --- | ---: | --- |
-| **TAC Vault Prototypes** | 10 | Biometric drop-pod signature weapons (Days 5–16) with custom casings & FX |
-| **Sector-07 Elite Firearms** | 12 | Hand-pixelled sidearms, SMG, carbines, shotguns, GPMG, .50 BMG, flamer & carbon bow |
-| **Elite Melee Weapons** | 8 | Prybar, sawback bowie, sledge, bearded axe, ripper saw, odachi, Anomaly-00 katana & halberd |
-| **Elite Combat Suits** | 6 | Full 2x HD custom armored ragdolls with absolute armor, strength, speed, kick & vomit resistance |
-| **Tactical Tools & Traps** | 6 | Steel caltrops, telemetry wristpad, bear trap, foundry floor saw, thermite & artillery flare |
-| **Pets & Support** | 3 | Sable German Shepherd K9 **Rex**, **Hawkeye Recon Drone**, and **Site-09 Auto-Mortar** |
-| **Iconic Infected & Boss** | 3 | **Precinct-9 Shield Husk**, **Orphanage Sump Trooper**, and **Overlord Dreadnought** (`1050 HP`) |
-| **Custom Audio** | {audio_count} + Intro | FMOD-verified FSB5 PCM16 SFX + stereo Re-TACCED cinematic soundtrack |
+| **Firearms & Bow** | **46** | 10 TAC Vault prototypes + 12 Elite arms + 24 real-world classics (*Colt Python, M9A3, USP .45, Skorpion, MP7A1, UMP-45, PPSh-41, SKS, Lee-Enfield, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37, Winchester 1887, Saiga-12K, RPD, MG3, SVD Dragunov, CheyTac M200, M202 FLASH*) |
+| **Melee Weapons** | **20** | *Ka-Bar USMC, Aluminum Bat, Fireman's Halligan, Combat E-Tool, Kukri Machete, Bolt Cutters, Fire Axe, Ice Axe, Trench Mace, Sledgehammer, Shirasaya Katana, Naginata, Bowie Knife, Heavy Prybar, Anvil Sledge, Bearded Axe, Hazard Ripper Saw, Crimson Odachi, Obsidian Resonance Blade, Steel Halberd* |
+| **Combat Suits** | **12** | *Highway Scavenger Coat, Firefighter Turnout Gear, Ghillie Sniper Suit, SWAT Riot Armor, Paramedic Trauma Rig, Military CBRN Suit, GIGN Tactical Suit, Powered Exo Frame, Altyn Heavy Armor, Nightwatch Ballistic Suit, Bomb Disposal EOD-9, Bastion EOD Juggernaut* |
+| **Tactical Tools** | **14** | *MRE Ration Pack, Barbed Wire Roll, Road Flare, M67 Frag Grenade, M84 Stun Grenade, Tactical Walkie-Talkie, M18A1 Claymore, C4 Satchel Charge, Steel Caltrop Pouch, Tactical Wrist Pad, Serrated Bear Trap, Industrial Floor Saw, Thermite Breach Charge, Artillery Signal Flare* |
+| **Pets & Support** | **3** | Sable German Shepherd K9 **Rex**, **Hawkeye Recon Drone**, and **Heavy Auto-Mortar** |
+| **Outbreak Zombies** | **11** | *Highway Walker, Infected Paramedic, Quarantine Sprinter, Outbreak Biker, Foundry Fireman, Feral K9 Hound, SWAT Breacher, Perimeter Trooper, Riot Shield Officer, CBRN Spitter*, and the **Overlord Dreadnought** apex boss (`1050 HP`) |
+| **Custom Audio** | **{audio_count} + Intro** | FMOD-verified FSB5 PCM16 clips + stereo cinematic intro audio |
 
 ### Visual Showcases
 
-#### All 22 Hand-Pixelled Weapons (10 TAC Vault + 12 Elite Firearms)
-![All 22 handcrafted weapons](docs/images/weapons_showcase.png)
+#### All 46 Hand-Pixelled Weapons (10 TAC Vault + 12 Elite + 24 Real-World)
+![All 46 handcrafted weapons](docs/images/weapons_showcase.png)
 
-#### All 8 Elite Melee Weapons & 6 Tactical Tools
-![All 8 elite melee weapons and 6 tools](docs/images/melee_tools_showcase.png)
+#### All 20 Hand-Pixelled Melee Weapons & 14 Tactical Tools
+![All 20 melee weapons and 14 tactical tools](docs/images/melee_tools_showcase.png)
 
-#### All 6 Elite Combat Suits & 3 Pets / Support Units
-![All 6 elite suits and 3 pets](docs/images/suits_pets_showcase.png)
+#### All 12 Realistic Combat Suits & 3 Pets / Support Units
+![All 12 combat suits and 3 pets](docs/images/suits_pets_showcase.png)
 
-#### All 3 Iconic Sector-07 Infected & Overlord Dreadnought Boss
-![All 3 iconic Sector-07 zombies and Overlord Dreadnought](docs/images/zombies_showcase.png)
+#### All 11 Realistic, Gritty, Lore-Integrated Zombies & Apex Boss
+![All 11 outbreak zombies and Overlord Dreadnought](docs/images/zombies_showcase.png)
 
 ---
 
-### Full Item & Enemy Showcase
+### Complete Item & Zombie Tables
 
-Expand any category below to inspect **every single item's final sprite, faction, unlock day, cost, absolute stats, and in-game lore** — or browse the full standalone page in **[docs/ITEMS_CATALOG.md](docs/ITEMS_CATALOG.md)**.
+Expand any section below to inspect every entity's final sprite, unlock day, price, absolute stats, and clean in-game description — or view the full page at **[docs/ITEMS_CATALOG.md](docs/ITEMS_CATALOG.md)**.
 
 <details open>
-<summary><strong>TAC Vault Biometric Drop-Pods — 10 Prototype Weapons</strong></summary>
+<summary><strong>Real-World Firearms — 24 New Weapons</strong></summary>
+
+{build_table(rw_weapons, sprite_rel)}
+
+</details>
+
+<details>
+<summary><strong>TAC Vault Prototypes — 10 Weapons</strong></summary>
 
 {build_table(tac_weapons, sprite_rel)}
 
 </details>
 
 <details>
-<summary><strong>Sector-07 Elite Firearms & Bow — 12 Hand-Pixelled Weapons</strong></summary>
+<summary><strong>Elite Tactical Firearms & Bow — 12 Weapons</strong></summary>
 
 {build_table(elite_weapons, sprite_rel)}
 
 </details>
 
 <details>
-<summary><strong>Elite Melee Weapons — 8 Items</strong></summary>
+<summary><strong>Melee Weapons — 20 Items</strong></summary>
 
 {build_table(melee, sprite_rel)}
 
 </details>
 
 <details>
-<summary><strong>Elite Combat Suits — 6 Items</strong></summary>
+<summary><strong>Combat Suits — 12 Items</strong></summary>
 
 {build_table(suits, sprite_rel)}
 
 </details>
 
 <details>
-<summary><strong>Tactical Tools & Traps — 6 Items</strong></summary>
+<summary><strong>Tactical Tools & Gear — 14 Items</strong></summary>
 
 {build_table(tools, sprite_rel)}
 
 </details>
 
 <details>
-<summary><strong>Pets & Autonomous Support — 3 Companions</strong></summary>
+<summary><strong>Pets & Support — 3 Units</strong></summary>
 
 {build_table(pets, sprite_rel)}
 
 </details>
 
-<details>
-<summary><strong>Iconic Sector-07 Infected & Overlord Dreadnought — 3 Enemies</strong></summary>
+<details open>
+<summary><strong>Outbreak Infected & Apex Boss — 11 Zombies</strong></summary>
 
 {build_table(zombies, sprite_rel, is_zombie=True)}
 
@@ -722,11 +822,11 @@ Expand any category below to inspect **every single item's final sprite, faction
 
 ---
 
-## How It Works
+## Technical Architecture
 
-- **Original Binary Integrity:** The shipped `libil2cpp.so` is kept **byte-for-byte identical** to the original Play Store game. At startup, `ModApp` loads `libmodtac.so` (16 KB ELF page-aligned), verifies every original ARM64 word before writing, installs the 68 runtime patches and code caves (`0x2439400..0x2439738`), and polls `mod_config.txt` every 250 ms.
-- **Asset & Lore Pipeline:** All 48 handcrafted entities, 2x HD multi-bucket sprite atlases, per-weapon `AnimatorController`s, FMOD-verified FSB5 `.resource` clips, Anomaly-00 lore (`lore/item_lore.json`), and the Re-TACCED intro audio (`intro/gen_intro_audio.py`) are built reproducibly via `workflow/build_all.py`.
-- **Clean Repo Policy:** No copyrighted game binaries or original APKs are stored in this repository. See **[BUILDING.md](BUILDING.md)** to build the APK yourself from your own copy of the game.
+- **Zero Binary Tampering:** `libil2cpp.so` remains **byte-for-byte identical** to Play Store `1.30.1`. `libmodtac.so` (16 KB ELF page-aligned) verifies every original ARM64 instruction word before patching `68/68` sites and code caves (`0x2439400..0x2439738`) in memory.
+- **Reproducible Asset Pipeline:** Multi-bucket 2x HD Unity sprite atlases (`14` weapon, `2` tools, `2` playerbody, `4` DogClaf), dedicated `AnimatorController`s, custom `BulletShell` casings & 3-channel FX, and FMOD-verified FSB5 `.resource` clips (stored uncompressed `ZIP_STORED`) built via `workflow/build_all.py`.
+- **Clean Repo Policy:** No copyrighted APKs, `.so` binaries, `.resource` audio, or extracted font binaries are committed.
 
 ---
 
@@ -738,7 +838,7 @@ Hey OnHit Studio, if anyone from the team ever stumbles across this repo: I got 
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE) for the full text.
+Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 
 Developed and maintained by **Partypixelparty**.
 """

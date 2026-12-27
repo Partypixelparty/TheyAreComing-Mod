@@ -763,9 +763,9 @@ class Builder:
                 if e.path == C.DOGCLAF_ATLAS_ORIG:
                     e.path = dogclaf_hex
 
-        hp_abs, dmg_abs, money_abs, spd_abs = abs_stats
+        hp_abs, dmg_abs, money_abs, spd_abs, rspd_ov, vom_ov = abs_stats
         ext_remap, anim_info, audio_info = self.remap_all_prefab_audio_and_anims(
-            psf, go_name, audio_key, anim_speed=max(0.85, min(1.15, spd_abs)), is_tac=False
+            psf, go_name, audio_key, anim_speed=max(0.85, min(1.20, spd_abs if spd_abs < 2.0 else 1.05)), is_tac=False
         )
 
         root_pid, root_tr = rename_root(penv, go_name)
@@ -794,6 +794,10 @@ class Builder:
             dmg = float(dmg_abs)
             money = int(money_abs)
             spd = float(spd_abs)
+            if rspd_ov is not None:
+                rspd = float(rspd_ov)
+            if vom_ov is not None:
+                vomit = float(vom_ov)
             if weight is not None:
                 wt = weight
             struct.pack_into("<iffiffB3xiff", new, q, day, hp, dmg, money, spd, rspd, dog, wt, vomit, sdev)
@@ -805,6 +809,8 @@ class Builder:
                 "damage": round(dmg, 1),
                 "money": money,
                 "speed": round(spd, 2),
+                "vomit": round(vomit, 2),
+                "dog": int(dog),
             }
         assert patched == 1, f"{base}: zombie MB patched {patched}"
 
@@ -1215,8 +1221,8 @@ def main():
         )
         print(f"OK pet    {res_suffix:16s} '{title:24s}' ${cost:<5d} d{day:<2d}")
 
-    # ---- 7. 3 Iconic Sector-07 Infected & Apex Boss (ABSOLUTE stats) -------
-    print("\n--- Building 3 Iconic Sector-07 Infected & Overlord Dreadnought ---")
+    # ---- 7. 11 Realistic, Gritty, Lore-Integrated Zombies & Apex Boss ------
+    print("\n--- Building 11 Realistic, Lore-Integrated Zombies ---")
     for (suf, base, title, akey, abs_day, abs_stats, wt, sc, body_rgb) in C.ELITE_ZOMBIES:
         zres = "zombies/" + C.exp_res_suffix(suf)
         dc = dc_hex[dc_assign[zres]] if zres in dc_assign else None
@@ -1277,13 +1283,13 @@ def main():
     counts = {}
     for m in B.manifest:
         counts[m["category"]] = counts.get(m["category"], 0) + 1
-    exp_counts = {"weapon": 22, "melee": 8, "suit": 6, "tool": 6, "pet": 3, "zombie": 3}
+    exp_counts = {"weapon": 46, "melee": 20, "suit": 12, "tool": 14, "pet": 3, "zombie": 11}
     assert counts == exp_counts, counts
     total = sum(os.path.getsize(os.path.join(OUT_DATA, f)) for f in os.listdir(OUT_DATA))
     print(f"OK globalgamemanagers {len(ggm_out)} B, {len(csf.externals)} externals, {len(keys)} container keys")
-    print(f"OK {len(B.manifest)} CURATED ELITE entities {counts}; {len(os.listdir(OUT_DATA))} files, {total / 1e6:.1f} MB")
+    print(f"OK {len(B.manifest)} HAND-CRAFTED RE-TAC entities {counts}; {len(os.listdir(OUT_DATA))} files, {total / 1e6:.1f} MB")
     print(f"OK atlases: {len(w_hex)} weapon + {len(t_hex)} tools + {len(pb_hex)} playerbody + {len(dc_hex)} dogclaf")
-    print("OK AUDIT PASSED: 0 naming mismatches, 0 vanilla audio/animator leaks, all 48 elite entities verified!")
+    print("OK AUDIT PASSED: 0 naming mismatches, 0 vanilla audio/animator leaks, all 106 entities verified!")
     with open(os.path.join(OUT_ROOT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(B.manifest, f, indent=1)
 

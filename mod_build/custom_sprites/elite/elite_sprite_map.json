@@ -102,6 +102,209 @@
    "74": "expravenbow_icon.png"
   }
  },
+ "items/exprwpython": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "32": "rwpython_body.png",
+   "31": "rwpython_cock.png",
+   "22": "rwpython_mag.png",
+   "34": "rwpython_shell.png"
+  }
+ },
+ "items/exprwm9a3": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "164": "rwm9a3_body.png",
+   "31": "rwm9a3_cock.png",
+   "22": "rwm9a3_mag.png",
+   "34": "rwm9a3_shell.png"
+  }
+ },
+ "items/exprwusp45": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "108": "rwusp45_body.png",
+   "101": "rwusp45_cock.png",
+   "22": "rwusp45_mag.png",
+   "34": "rwusp45_shell.png"
+  }
+ },
+ "items/exprwskorpion": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "29": "rwskorpion_body.png",
+   "172": "rwskorpion_mag.png",
+   "34": "rwskorpion_shell.png"
+  }
+ },
+ "items/exprwmp7": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "30": "rwmp7_body.png",
+   "4": "rwmp7_mag.png",
+   "34": "rwmp7_shell.png"
+  }
+ },
+ "items/exprwump45": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "132": "rwump45_body.png",
+   "9": "rwump45_mag.png",
+   "34": "rwump45_shell.png"
+  }
+ },
+ "items/exprwppsh41": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "18": "rwppsh41_body.png",
+   "113": "rwppsh41_mag.png",
+   "34": "rwppsh41_shell.png"
+  }
+ },
+ "items/exprwsks": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "37": "rwsks_body.png",
+   "173": "rwsks_cock.png",
+   "142": "rwsks_mag.png",
+   "138": "rwsks_shell.png"
+  }
+ },
+ "items/exprwenfield": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "159": "rwenfield_body.png",
+   "17": "rwenfield_top.png",
+   "41": "rwenfield_cock.png",
+   "43": "rwenfield_mag.png",
+   "138": "rwenfield_shell.png"
+  }
+ },
+ "items/exprwwin94": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "133": "rwwin94_body.png",
+   "160": "rwwin94_top.png",
+   "33": "rwwin94_cock.png",
+   "143": "rwwin94_mag.png",
+   "138": "rwwin94_shell.png"
+  }
+ },
+ "items/exprwg36c": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "53": "rwg36c_body.png",
+   "21": "rwg36c_mag.png",
+   "138": "rwg36c_shell.png"
+  }
+ },
+ "items/exprwfnfal": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "66": "rwfnfal_body.png",
+   "112": "rwfnfal_mag.png",
+   "138": "rwfnfal_shell.png"
+  }
+ },
+ "items/exprwfamas": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "150": "rwfamas_body.png",
+   "7": "rwfamas_mag.png",
+   "34": "rwfamas_shell.png"
+  }
+ },
+ "items/exprwasval": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "145": "rwasval_body.png",
+   "47": "rwasval_mag.png",
+   "34": "rwasval_shell.png"
+  }
+ },
+ "items/exprwm14ebr": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "109": "rwm14ebr_body.png",
+   "120": "rwm14ebr_mag.png",
+   "138": "rwm14ebr_shell.png"
+  }
+ },
+ "items/exprwspas12": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "106": "rwspas12_body.png",
+   "58": "rwspas12_cock.png",
+   "90": "rwspas12_shell.png"
+  }
+ },
+ "items/exprwithaca": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "54": "rwithaca_body.png",
+   "158": "rwithaca_cock.png",
+   "26": "rwithaca_shell.png"
+  }
+ },
+ "items/exprwwin1887": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "175": "rwwin1887_body.png",
+   "14": "rwwin1887_cock.png",
+   "136": "rwwin1887_shell.png"
+  }
+ },
+ "items/exprwsaiga12k": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "25": "rwsaiga12k_body.png",
+   "173": "rwsaiga12k_cock.png",
+   "2": "rwsaiga12k_mag.png",
+   "26": "rwsaiga12k_shell.png"
+  }
+ },
+ "items/exprwrpd": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "86": "rwrpd_body.png",
+   "56": "rwrpd_mag.png",
+   "138": "rwrpd_shell.png"
+  }
+ },
+ "items/exprwmg3": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "84": "rwmg3_body.png",
+   "93": "rwmg3_mag.png",
+   "96": "rwmg3_cock.png",
+   "115": "rwmg3_barrel.png",
+   "138": "rwmg3_shell.png"
+  }
+ },
+ "items/exprwsvd": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "149": "rwsvd_body.png",
+   "173": "rwsvd_cock.png",
+   "12": "rwsvd_mag.png",
+   "138": "rwsvd_shell.png"
+  }
+ },
+ "items/exprwm200": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "5": "rwm200_body.png",
+   "8": "rwm200_mag.png",
+   "151": "rwm200_shell.png"
+  }
+ },
+ "items/exprwm202": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "24": "rwm202_body.png",
+   "163": "rwm202_shell.png"
+  }
+ },
  "items/exppryking": {
   "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
   "sprites": {
@@ -150,6 +353,79 @@
    "88": "exphalberd_88.png"
   }
  },
+ "items/exprwkabar": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "148": "exprwkabar_148.png"
+  }
+ },
+ "items/exprwkukri": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "167": "exprwkukri_167.png"
+  }
+ },
+ "items/exprwhalligan": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "129": "exprwhalligan_129.png"
+  }
+ },
+ "items/exprwbat": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "6": "exprwbat_6.png"
+  }
+ },
+ "items/exprwfireaxe": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "141": "exprwfireaxe_141.png"
+  }
+ },
+ "items/exprwiceaxe": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "40": "exprwiceaxe_40.png"
+  }
+ },
+ "items/exprwmace": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "140": "exprwmace_140.png"
+  }
+ },
+ "items/exprwkatana": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "125": "exprwkatana_125.png"
+  }
+ },
+ "items/exprwsledge": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "28": "exprwsledge_28.png"
+  }
+ },
+ "items/exprwboltcut": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "38": "exprwboltcut_38.png",
+   "131": "exprwboltcut_131.png"
+  }
+ },
+ "items/exprwnaginata": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "137": "exprwnaginata_137.png"
+  }
+ },
+ "items/exprwetool": {
+  "atlas_orig": "f82e09f3a5d69a74482c7ada06376c72",
+  "sprites": {
+   "91": "exprwetool_91.png"
+  }
+ },
  "items/expcaltrops": {
   "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
   "sprites": {
@@ -190,6 +466,56 @@
   "sprites": {
    "2": "expsmokeflare_2.png",
    "30": "expsmokeflare_30.png"
+  }
+ },
+ "items/exprwm67": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "6": "exprwm67_6.png"
+  }
+ },
+ "items/exprwm84": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "16": "exprwm84_16.png"
+  }
+ },
+ "items/exprwclaymore": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "31": "exprwclaymore_31.png"
+  }
+ },
+ "items/exprwc4": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "23": "exprwc4_23.png"
+  }
+ },
+ "items/exprwflare": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "20": "exprwflare_20.png"
+  }
+ },
+ "items/exprwmre": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "17": "exprwmre_17.png"
+  }
+ },
+ "items/exprwbarbed": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "8": "exprwbarbed_8.png",
+   "9": "exprwbarbed_9.png",
+   "19": "exprwbarbed_19.png"
+  }
+ },
+ "items/exprwradio": {
+  "atlas_orig": "22c23957eebc47345b7a05851b49d74f",
+  "sprites": {
+   "15": "exprwradio_15.png"
   }
  },
  "items/expscavenger": {
@@ -313,6 +639,127 @@
    "174": "expbastion_174.png"
   }
  },
+ "items/exprwfire": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "52": "exprwfire_52.png",
+   "55": "exprwfire_55.png",
+   "57": "exprwfire_57.png",
+   "76": "exprwfire_76.png",
+   "85": "exprwfire_85.png",
+   "87": "exprwfire_87.png",
+   "106": "exprwfire_106.png",
+   "114": "exprwfire_114.png",
+   "125": "exprwfire_125.png",
+   "135": "exprwfire_135.png",
+   "138": "exprwfire_138.png",
+   "140": "exprwfire_140.png",
+   "143": "exprwfire_143.png",
+   "148": "exprwfire_148.png",
+   "171": "exprwfire_171.png"
+  }
+ },
+ "items/exprwghillie": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "5": "exprwghillie_5.png",
+   "17": "exprwghillie_17.png",
+   "22": "exprwghillie_22.png",
+   "23": "exprwghillie_23.png",
+   "199": "exprwghillie_199.png",
+   "200": "exprwghillie_200.png",
+   "208": "exprwghillie_208.png",
+   "210": "exprwghillie_210.png",
+   "215": "exprwghillie_215.png",
+   "234": "exprwghillie_234.png",
+   "236": "exprwghillie_236.png",
+   "237": "exprwghillie_237.png",
+   "239": "exprwghillie_239.png",
+   "246": "exprwghillie_246.png",
+   "248": "exprwghillie_248.png"
+  }
+ },
+ "items/exprwmedic": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "63": "exprwmedic_63.png",
+   "64": "exprwmedic_64.png",
+   "69": "exprwmedic_69.png",
+   "72": "exprwmedic_72.png",
+   "108": "exprwmedic_108.png",
+   "116": "exprwmedic_116.png",
+   "127": "exprwmedic_127.png",
+   "139": "exprwmedic_139.png",
+   "142": "exprwmedic_142.png",
+   "157": "exprwmedic_157.png",
+   "158": "exprwmedic_158.png",
+   "161": "exprwmedic_161.png",
+   "165": "exprwmedic_165.png",
+   "181": "exprwmedic_181.png",
+   "190": "exprwmedic_190.png"
+  }
+ },
+ "items/exprwgign": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "3": "exprwgign_3.png",
+   "14": "exprwgign_14.png",
+   "15": "exprwgign_15.png",
+   "19": "exprwgign_19.png",
+   "31": "exprwgign_31.png",
+   "33": "exprwgign_33.png",
+   "37": "exprwgign_37.png",
+   "41": "exprwgign_41.png",
+   "42": "exprwgign_42.png",
+   "202": "exprwgign_202.png",
+   "206": "exprwgign_206.png",
+   "219": "exprwgign_219.png",
+   "224": "exprwgign_224.png",
+   "235": "exprwgign_235.png",
+   "243": "exprwgign_243.png"
+  }
+ },
+ "items/exprwaltyn": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "12": "exprwaltyn_12.png",
+   "20": "exprwaltyn_20.png",
+   "24": "exprwaltyn_24.png",
+   "28": "exprwaltyn_28.png",
+   "195": "exprwaltyn_195.png",
+   "197": "exprwaltyn_197.png",
+   "201": "exprwaltyn_201.png",
+   "211": "exprwaltyn_211.png",
+   "212": "exprwaltyn_212.png",
+   "220": "exprwaltyn_220.png",
+   "225": "exprwaltyn_225.png",
+   "226": "exprwaltyn_226.png",
+   "229": "exprwaltyn_229.png",
+   "231": "exprwaltyn_231.png",
+   "244": "exprwaltyn_244.png"
+  }
+ },
+ "items/exprweod9": {
+  "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
+  "sprites": {
+   "46": "exprweod9_46.png",
+   "50": "exprweod9_50.png",
+   "56": "exprweod9_56.png",
+   "61": "exprweod9_61.png",
+   "65": "exprweod9_65.png",
+   "74": "exprweod9_74.png",
+   "88": "exprweod9_88.png",
+   "120": "exprweod9_120.png",
+   "121": "exprweod9_121.png",
+   "147": "exprweod9_147.png",
+   "153": "exprweod9_153.png",
+   "162": "exprweod9_162.png",
+   "163": "exprweod9_163.png",
+   "169": "exprweod9_169.png",
+   "173": "exprweod9_173.png",
+   "174": "exprweod9_174.png"
+  }
+ },
  "items/exphawkeye": {
   "atlas_orig": "6cef6c6eb14bcaa4596a4bd56ede896c",
   "sprites": {
@@ -343,23 +790,74 @@
    "249": "exprex_249.png"
   }
  },
- "zombies/expshieldhusk": {
+ "zombies/expzwalker": {
   "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
   "sprites": {
-   "3": "expshieldhusk_3.png",
-   "9": "expshieldhusk_9.png",
-   "45": "expshieldhusk_45.png",
-   "55": "expshieldhusk_55.png",
-   "61": "expshieldhusk_61.png"
+   "41": "expzwalker_41.png"
   }
  },
- "zombies/exptoxictrooper": {
+ "zombies/expzbiker": {
   "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
   "sprites": {
-   "9": "exptoxictrooper_9.png",
-   "45": "exptoxictrooper_45.png",
-   "55": "exptoxictrooper_55.png",
-   "61": "exptoxictrooper_61.png"
+   "41": "expzbiker_41.png"
+  }
+ },
+ "zombies/expzfireman": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "29": "expzfireman_29.png"
+  }
+ },
+ "zombies/expzhound": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "1": "expzhound_1.png",
+   "5": "expzhound_5.png",
+   "6": "expzhound_6.png",
+   "14": "expzhound_14.png",
+   "39": "expzhound_39.png",
+   "40": "expzhound_40.png",
+   "46": "expzhound_46.png",
+   "53": "expzhound_53.png",
+   "62": "expzhound_62.png",
+   "63": "expzhound_63.png"
+  }
+ },
+ "zombies/expzswat": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "9": "expzswat_9.png",
+   "45": "expzswat_45.png",
+   "55": "expzswat_55.png",
+   "61": "expzswat_61.png"
+  }
+ },
+ "zombies/expztrooper": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "9": "expztrooper_9.png",
+   "45": "expztrooper_45.png",
+   "55": "expztrooper_55.png",
+   "61": "expztrooper_61.png"
+  }
+ },
+ "zombies/expzshield": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "3": "expzshield_3.png",
+   "9": "expzshield_9.png",
+   "45": "expzshield_45.png",
+   "55": "expzshield_55.png",
+   "61": "expzshield_61.png"
+  }
+ },
+ "zombies/expzcbrn": {
+  "atlas_orig": "2a3cee1b49334f94893d2cc4200da570",
+  "sprites": {
+   "9": "expzcbrn_9.png",
+   "45": "expzcbrn_45.png",
+   "55": "expzcbrn_55.png",
+   "61": "expzcbrn_61.png"
   }
  },
  "zombies/expoverlord": {

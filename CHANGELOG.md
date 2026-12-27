@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.30.1-v13 — Re-TAC: Real-World Expansion, 11 Realistic Zombies & Short Cinematic Intro
+
+- **+50 Brand-New Hand-Pixelled Real-World Items (106 Total Entities):** Hand-crafted from scratch at 2x HD (zero copied vanilla sprites) to match the borderless mil-spec look of *They Are Coming*:
+  - **24 New Real-World Firearms:** *Colt Python .357, Beretta M9A3, USP .45 Tactical, Skorpion vz. 61, MP7A1, UMP-45, PPSh-41, SKS Carbine, Lee-Enfield No.4, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37 Trench, Winchester 1887, Saiga-12K Tactical, RPD Machine Gun, MG3, SVD Dragunov, CheyTac M200*, and *M202 FLASH* — each with custom magazines, custom ejected casings, 3-channel FX, and hand-tuned absolute stats.
+  - **12 New Real-World Melee Weapons:** *Ka-Bar USMC, Aluminum Bat, Fireman's Halligan, Combat E-Tool, Kukri Machete, Bolt Cutters, Fire Axe, Ice Axe, Trench Mace, Sledgehammer, Shirasaya Katana*, and *Naginata*.
+  - **6 New Real-World Combat Suits:** *Firefighter Turnout Gear, Ghillie Sniper Suit, Paramedic Trauma Rig, GIGN Tactical Suit, Altyn Heavy Armor*, and *Bomb Disposal EOD-9*.
+  - **8 New Real-World Tactical Tools:** *MRE Ration Pack, Barbed Wire Roll, Road Flare, M67 Frag Grenade, M84 Stun Grenade, Tactical Walkie-Talkie, M18A1 Claymore*, and *C4 Satchel Charge*.
+- **11 Realistic, Gritty, Lore-Integrated Zombies:** Replaced the previous neon-striped zombies with 11 grounded, weathered infected archetypes matching vanilla *They Are Coming* — *Highway Walker, Infected Paramedic, Quarantine Sprinter, Outbreak Biker, Foundry Fireman, Feral K9 Hound, SWAT Breacher, Perimeter Trooper, Riot Shield Officer, CBRN Spitter*, and a rebuilt, battle-scarred **Overlord Dreadnought** apex boss (zero neon blocks).
+- **Texture Polish Pass & Clean Naming:** Polished existing combat suits, *Rex* (German Shepherd K9 fur/harness), *Ural-74M*, *M2 Incinerator*, *Kestrel-9*, *Obsidian Resonance Blade*, and *Thermite Breach Charge*. Stripped all `[Faction]` / `[Sector]` / `[Pod]` prefix tags from every item name and description across the entire game.
+- **Short Pure-Cinematic `Re-TAC` Intro (5.6s):** Rewrote `ReTaccedIntroActivity` into a sleek 5.6-second `320×180` widescreen pixel-art cutscene using the game's authentic `Graph-35-pix` font, focusing solely on the stark blood-red **`Re-TAC`** title reveal with rifle flash, bouncing brass casing, pixel smoke, and shuffling silhouettes.
+- **Rebuilt GitHub Showcase & Full Visual QA:** Visually audited every single sprite sheet and rebuilt `README.md`, `docs/ITEMS_CATALOG.md`, `lore/LORE_BIBLE.md`, and all showcase graphics for all 106 entities.
+
 ## v1.30.1-v12 — Re-TACCED: Elite Edition (True TAC-10 Craftsmanship + Off-World Lore)
 
 - **Curated 48-Entity Elite Roster (Zero Filler / Zero Lazy Recolors):** Replaced the bloated procedural 133-item multiplier expansion with a razor-sharp, visually-verified **48-entity roster** built strictly to the **TAC-10 benchmark** (10 TAC Vault Prototypes + 12 Hand-Pixelled Elite Firearms + 8 Elite Melee + 6 Elite Combat Suits + 6 Tactical Tools + 3 Pets/Support + 3 Iconic Sector-07 Threats & Overlord Dreadnought).

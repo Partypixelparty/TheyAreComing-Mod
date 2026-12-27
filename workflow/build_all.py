@@ -52,7 +52,8 @@ def main():
         step("Synthesize FSB5 Audio", [py, "analysis/gen_custom_audio.py"])
         step("Draw TAC 10 Sprites", [py, "analysis/draw_10_weapons.py"])
         step("Draw 12 Elite Firearms", [py, "analysis/draw_elite_weapons.py"])
-        step("Draw Elite Melee/Suits/Tools/Pets/Zombies", [py, "analysis/draw_elite_roster.py"])
+        step("Draw 24 Real-World Firearms", [py, "analysis/draw_rw_weapons.py"])
+        step("Draw Gear, Suits & 11 Realistic Zombies", [py, "analysis/draw_rw_gear.py"])
 
     if args.intro_only:
         step("Intro Audio & Sprites", [py, "intro/gen_intro_audio.py"])

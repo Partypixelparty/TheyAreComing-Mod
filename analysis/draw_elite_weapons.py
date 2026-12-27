@@ -44,9 +44,9 @@ def build_all():
         "c": (40, 44, 52, 255),     # frame dark
         "d": (24, 28, 34, 255),     # recess / grip stipple
         "s": (166, 178, 192, 255),  # steel comp / barrel
-        "g": (88, 236, 136, 255),   # tritium green rear
-        "o": (248, 154, 48, 255),   # amber RMR / basepad
-        "y": (232, 194, 84, 255),   # brass casing
+        "g": (118, 198, 126, 255),  # subtle tritium green rear
+        "o": (176, 134, 88, 255),   # bronze/FDE anodized basepad & optic dot
+        "y": (228, 190, 86, 255),   # brass casing
     }
     S["expp9_body"] = make([
         "..go.dd.......",
@@ -273,10 +273,10 @@ def build_all():
         "b": (64, 70, 80, 255),     # steel mid
         "c": (38, 42, 48, 255),     # steel dark
         "d": (24, 26, 30, 255),     # recess
-        "p": (122, 74, 116, 255),   # plum polymer highlight
-        "q": (86, 48, 84, 255),     # plum polymer mid
-        "r": (56, 30, 56, 255),     # plum polymer shadow
-        "g": (84, 236, 146, 255),   # emerald optic lens
+        "p": (98, 62, 74, 255),     # authentic dark Russian plum polymer highlight
+        "q": (68, 42, 52, 255),     # dark plum mid
+        "r": (44, 26, 34, 255),     # dark plum shadow
+        "g": (126, 198, 156, 255),  # muted coated optic lens
         "k": (196, 108, 48, 255),   # bakelite orange
         "m": (146, 72, 28, 255),    # bakelite shadow
     }
@@ -515,15 +515,15 @@ def build_all():
     #     Crimson industrial housing + hazard-yellow stripes + brass pilot nozzle + twin tanks
     # ------------------------------------------------------------------
     p_fl = {
-        "a": (188, 54, 58, 255),    # crimson bright
-        "b": (138, 34, 38, 255),    # crimson mid
-        "c": (88, 22, 26, 255),     # crimson shadow
-        "s": (152, 162, 174, 255),  # steel pipe
-        "d": (86, 94, 104, 255),    # steel mid
-        "e": (42, 46, 52, 255),     # dark steel
-        "f": (24, 26, 30, 255),     # deep black
-        "y": (246, 198, 56, 255),   # hazard yellow
-        "o": (248, 128, 38, 255),   # pilot flame orange
+        "a": (152, 54, 48, 255),    # weathered industrial oxide red highlight
+        "b": (108, 38, 34, 255),    # oxide red mid
+        "c": (68, 24, 22, 255),     # oxide red shadow
+        "s": (146, 154, 164, 255),  # steel pipe
+        "d": (86, 92, 102, 255),    # steel mid
+        "e": (44, 48, 54, 255),     # dark steel
+        "f": (26, 28, 32, 255),     # deep black
+        "y": (196, 158, 66, 255),   # weathered brass / caution band
+        "o": (226, 128, 48, 255),   # pilot flame brass/amber
     }
     S["expdragon_body"] = make([
         "......................................................",

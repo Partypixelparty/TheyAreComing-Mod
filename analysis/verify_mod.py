@@ -154,9 +154,9 @@ def main():
                         rn = f"assets/bin/Data/{it['audio_resource']}"
                         assert rn in z.namelist(), f"missing audio resource {rn}"
                         assert z.getinfo(rn).compress_type == 0, f"{rn} must be ZIP_STORED!"
-                expected = {"weapon": 22, "melee": 8, "suit": 6, "tool": 6, "pet": 3, "zombie": 3}
+                expected = {"weapon": 46, "melee": 20, "suit": 12, "tool": 14, "pet": 3, "zombie": 11}
                 assert counts == expected, f"custom entity counts {counts} != {expected}"
-                print(f"OK custom content: {len(cm)} elite entities {counts} verified in APK (audio .resource stored)")
+                print(f"OK custom content: {len(cm)} hand-crafted entities {counts} verified in APK (audio .resource stored)")
             # Verify Re-TAC cinematic intro assets (audio + genuine TAC fonts + pixel sprites)
             intro_wav = "assets/intro/retacced_intro.wav"
             assert intro_wav in z.namelist(), f"missing {intro_wav}"

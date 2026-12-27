@@ -1,14 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Curated Elite 48-Entity Re-TACCED Roster (True TAC-10 Quality Standard).
+"""Hand-Crafted 106-Entity Re-TAC Roster (True TAC-10 Quality Standard).
 
-  10 TAC Vault Prototypes + 12 Elite Firearms + 8 Elite Melee + 6 Elite Suits
-  + 6 Elite Tools + 3 Elite Pets/Support + 3 Iconic Sector-07 Infected = 48 entities.
+  10 TAC Vault Prototypes + 12 Elite Firearms + 24 Real-World Firearms (46 weapons)
+  + 20 Hand-Pixelled Melee Weapons (8 Elite + 12 Real-World)
+  + 12 Combat Suits (6 Elite + 6 Real-World)
+  + 14 Tactical Tools (6 Elite + 8 Real-World)
+  + 3  Pets & Support Units
+  + 11 Realistic, Gritty, Lore-Integrated Zombies & Apex Boss
+  = 106 Total Entities (95 Shop Items + 11 Zombies).
 
 Every single entity has:
-  - Hand-crafted 2x HD pixel art (zero lazy recolors, zero duplicate filler variants)
+  - Hand-crafted 2x HD pixel art from scratch (zero lazy recolors, zero vanilla copies)
   - From-scratch hand-tuned ABSOLUTE stats (zero percentage multipliers)
   - Custom BulletShell casings + 3-channel muzzle/glow/shell FX on every firearm
   - Dedicated AnimatorController & FMOD-verified FSB5 audio
+  - Clean item names & immersive lore descriptions (zero sector/faction prefix tags)
 
 Everything here reads from mod_build/orig/base.apk and never writes to it.
 """
@@ -72,289 +78,270 @@ TAC_KEYS = [
     "tacwraith", "tactitan", "tacphantom", "tacnova", "tachyperion",
 ]
 
+
+def _w(suffix, base, title, arch, audio, cost, day, weight, rspd, cspd, flash, glow, shell, **wpn):
+    return {
+        "suffix": suffix, "base": base, "title": title, "arch": arch, "audio": audio,
+        "cost": cost, "day": day, "weight": weight, "reload_speed": rspd, "cock_speed": cspd,
+        "flash_color": flash, "glow_color": glow, "shell_color": shell, "weapon": wpn,
+    }
+
+
 # ---------------------------------------------------------------------------
-# 12 Hand-Crafted Elite Firearms & Bows (100% from-scratch ABSOLUTE stats & FX)
+# 36 Hand-Crafted Firearms & Bows (12 Elite + 24 Real-World) — ABSOLUTE stats
 # ---------------------------------------------------------------------------
 ELITE_WEAPONS = [
-    {
-        "suffix": "p9",
-        "base": "glock17",
-        "title": "Kestrel-9 Tactical",
-        "arch": "pistol",
-        "audio": "pistol",
-        "cost": 550,
-        "day": 1,
-        "weight": 1.1,
-        "reload_speed": 1.35,
-        "cock_speed": 1.35,
-        "flash_color": (1.0, 0.88, 0.56, 1.0),
-        "glow_color":  (0.95, 0.72, 0.32, 0.36),
-        "shell_color": (0.94, 0.86, 0.62, 1.0),
-        "weapon": dict(damage=4.8, recoil=4.2, shakePower=0.75, capacity=19, automatic=0,
-                       reloadTime=3.8, rpm=820.0, penetration=35.0, stoppingPower=42.0,
-                       burstCount=0, damageRange=18.0),
-    },
-    {
-        "suffix": "sheriff",
-        "base": "remington870",
-        "title": "Precinct-9 Breacher",
-        "arch": "shotgun",
-        "audio": "pump",
-        "cost": 900,
-        "day": 2,
-        "weight": 3.5,
-        "reload_speed": 1.35,
-        "cock_speed": 1.35,
-        "flash_color": (1.0, 0.62, 0.28, 1.0),
-        "glow_color":  (1.0, 0.48, 0.18, 0.44),
-        "shell_color": (0.95, 0.34, 0.34, 1.0),
-        "weapon": dict(damage=5.2, recoil=10.5, shakePower=2.4, capacity=6, automatic=0,
-                       reloadTime=4.2, rpm=135.0, penetration=45.0, stoppingPower=155.0,
-                       burstCount=6, damageRange=16.5),
-    },
-    {
-        "suffix": "chicago",
-        "base": "m1928",
-        "title": "Chicago Typewriter",
-        "arch": "smg",
-        "audio": "smg",
-        "cost": 1950,
-        "day": 4,
-        "weight": 4.7,
-        "reload_speed": 1.25,
-        "cock_speed": 1.30,
-        "flash_color": (1.0, 0.84, 0.44, 1.0),
-        "glow_color":  (1.0, 0.70, 0.28, 0.40),
-        "shell_color": (0.98, 0.84, 0.44, 1.0),
-        "weapon": dict(damage=5.2, recoil=4.4, shakePower=1.1, capacity=42, automatic=1,
-                       reloadTime=4.5, rpm=810.0, penetration=40.0, stoppingPower=58.0,
-                       burstCount=0, damageRange=19.0),
-    },
-    {
-        "suffix": "basilisk",
-        "base": "deserteagle",
-        "title": "Basilisk .50 AE",
-        "arch": "pistol",
-        "audio": "magnum",
-        "cost": 2200,
-        "day": 5,
-        "weight": 1.8,
-        "reload_speed": 1.30,
-        "cock_speed": 1.30,
-        "flash_color": (1.0, 0.74, 0.36, 1.0),
-        "glow_color":  (1.0, 0.56, 0.22, 0.46),
-        "shell_color": (1.0, 0.86, 0.42, 1.0),
-        "weapon": dict(damage=12.5, recoil=13.0, shakePower=2.5, capacity=8, automatic=0,
-                       reloadTime=4.0, rpm=390.0, penetration=175.0, stoppingPower=210.0,
-                       burstCount=0, damageRange=21.0),
-    },
-    {
-        "suffix": "goliath",
-        "base": "m500",
-        "title": "Goliath .500 Hunter",
-        "arch": "revolver",
-        "audio": "heavy50",
-        "cost": 2500,
-        "day": 7,
-        "weight": 2.1,
-        "reload_speed": 1.25,
-        "cock_speed": 1.30,
-        "flash_color": (1.0, 0.68, 0.28, 1.0),
-        "glow_color":  (1.0, 0.52, 0.18, 0.50),
-        "shell_color": (0.98, 0.76, 0.38, 1.0),
-        "weapon": dict(damage=16.0, recoil=17.0, shakePower=2.8, capacity=5, automatic=0,
-                       reloadTime=4.4, rpm=260.0, penetration=260.0, stoppingPower=290.0,
-                       burstCount=0, damageRange=23.0),
-    },
-    {
-        "suffix": "falcon",
-        "base": "m4",
-        "title": "Falcon-C4 Operator",
-        "arch": "rifle",
-        "audio": "carbine",
-        "cost": 3100,
-        "day": 9,
-        "weight": 2.9,
-        "reload_speed": 1.35,
-        "cock_speed": 1.35,
-        "flash_color": (1.0, 0.82, 0.42, 1.0),
-        "glow_color":  (1.0, 0.66, 0.24, 0.40),
-        "shell_color": (0.96, 0.80, 0.48, 1.0),
-        "weapon": dict(damage=7.2, recoil=5.0, shakePower=1.1, capacity=34, automatic=1,
-                       reloadTime=3.9, rpm=810.0, penetration=115.0, stoppingPower=115.0,
-                       burstCount=0, damageRange=23.0),
-    },
-    {
-        "suffix": "marauder",
-        "base": "benellim4",
-        "title": "Marauder M4 Combat",
-        "arch": "shotgun",
-        "audio": "pump",
-        "cost": 4200,
-        "day": 9,
-        "weight": 3.8,
-        "reload_speed": 1.35,
-        "cock_speed": 1.35,
-        "flash_color": (1.0, 0.70, 0.32, 1.0),
-        "glow_color":  (1.0, 0.54, 0.20, 0.46),
-        "shell_color": (0.92, 0.80, 0.56, 1.0),
-        "weapon": dict(damage=6.4, recoil=10.0, shakePower=2.2, capacity=7, automatic=1,
-                       reloadTime=4.1, rpm=210.0, penetration=90.0, stoppingPower=195.0,
-                       burstCount=7, damageRange=17.5),
-    },
-    {
-        "suffix": "ural",
-        "base": "akm",
-        "title": "Ural-74M Recon",
-        "arch": "rifle",
-        "audio": "battlerifle",
-        "cost": 2850,
-        "day": 10,
-        "weight": 3.5,
-        "reload_speed": 1.30,
-        "cock_speed": 1.30,
-        "flash_color": (0.96, 0.78, 0.40, 1.0),
-        "glow_color":  (0.62, 0.96, 0.68, 0.36),
-        "shell_color": (0.88, 0.60, 0.36, 1.0),
-        "weapon": dict(damage=8.8, recoil=9.5, shakePower=1.3, capacity=32, automatic=1,
-                       reloadTime=4.2, rpm=660.0, penetration=145.0, stoppingPower=140.0,
-                       burstCount=0, damageRange=24.0),
-    },
-    {
-        "suffix": "ironwall",
-        "base": "m240l",
-        "title": "Ironwall-240 GPMG",
-        "arch": "lmg",
-        "audio": "lmg",
-        "cost": 7400,
-        "day": 13,
-        "weight": 9.4,
-        "reload_speed": 1.25,
-        "cock_speed": 1.30,
-        "flash_color": (1.0, 0.86, 0.44, 1.0),
-        "glow_color":  (1.0, 0.74, 0.28, 0.44),
-        "shell_color": (0.98, 0.84, 0.42, 1.0),
-        "weapon": dict(damage=9.2, recoil=11.5, shakePower=1.7, capacity=120, automatic=1,
-                       reloadTime=5.2, rpm=800.0, penetration=185.0, stoppingPower=145.0,
-                       burstCount=0, damageRange=24.0),
-    },
-    {
-        "suffix": "ravenbow",
-        "base": "bow",
-        "title": "Raven Carbon Bow",
-        "arch": "bow",
-        "audio": "bow_med",
-        "cost": 2400,
-        "day": 7,
-        "weight": 2.0,
-        "reload_speed": 1.25,
-        "cock_speed": 1.25,
-        "flash_color": (0.48, 0.98, 0.68, 1.0),
-        "glow_color":  (0.32, 0.90, 0.56, 0.40),
-        "shell_color": (0.56, 0.96, 0.72, 1.0),
-        "weapon": dict(damage=9.5, recoil=3.5, shakePower=0.30, capacity=1, automatic=0,
-                       reloadTime=4.2, rpm=140.0, penetration=55.0, stoppingPower=48.0,
-                       burstCount=0, damageRange=24.0),
-    },
-    {
-        "suffix": "ironclad",
-        "base": "flintmk1",
-        "title": "Ironclad .50 BMG",
-        "arch": "sniper",
-        "audio": "sniper",
-        "cost": 31000,
-        "day": 22,
-        "weight": 11.2,
-        "reload_speed": 1.25,
-        "cock_speed": 1.30,
-        "flash_color": (1.0, 0.64, 0.26, 1.0),
-        "glow_color":  (0.56, 0.92, 1.0, 0.50),
-        "shell_color": (1.0, 0.74, 0.36, 1.0),
-        "weapon": dict(damage=68.0, recoil=16.5, shakePower=3.1, capacity=10, automatic=0,
-                       reloadTime=4.8, rpm=175.0, penetration=1450.0, stoppingPower=420.0,
-                       burstCount=0, damageRange=36.0),
-    },
-    {
-        "suffix": "dragon",
-        "base": "flamethrower2",
-        "title": "Foundry Incinerator",
-        "arch": "flamer",
-        "audio": "flamer",
-        "cost": 36500,
-        "day": 35,
-        "weight": 8.4,
-        "reload_speed": 1.25,
-        "cock_speed": 1.25,
-        "flash_color": (1.0, 0.52, 0.16, 1.0),
-        "glow_color":  (1.0, 0.40, 0.10, 0.55),
-        "shell_color": (1.0, 0.72, 0.24, 1.0),
-        "weapon": dict(damage=5.4, recoil=0.0, shakePower=0.35, capacity=65, automatic=1,
-                       reloadTime=5.0, rpm=560.0, penetration=420.0, stoppingPower=135.0,
-                       burstCount=0, damageRange=18.5),
-    },
+    # --- 12 Elite Tactical Firearms & Bow ---
+    _w("p9", "glock17", "Kestrel-9 Tactical", "pistol", "pistol", 550, 1, 1.1, 1.35, 1.35,
+       (1.0, 0.88, 0.56, 1.0), (0.95, 0.72, 0.32, 0.36), (0.94, 0.86, 0.62, 1.0),
+       damage=4.8, recoil=4.2, shakePower=0.75, capacity=19, automatic=0, reloadTime=3.8, rpm=820.0,
+       penetration=35.0, stoppingPower=42.0, burstCount=0, damageRange=18.0),
+    _w("sheriff", "remington870", "M870 Police", "shotgun", "pump", 900, 2, 3.5, 1.35, 1.35,
+       (1.0, 0.62, 0.28, 1.0), (1.0, 0.48, 0.18, 0.44), (0.95, 0.34, 0.34, 1.0),
+       damage=5.2, recoil=10.5, shakePower=2.4, capacity=6, automatic=0, reloadTime=4.2, rpm=135.0,
+       penetration=45.0, stoppingPower=155.0, burstCount=6, damageRange=16.5),
+    _w("chicago", "m1928", "Chicago Typewriter", "smg", "smg", 1950, 4, 4.7, 1.25, 1.30,
+       (1.0, 0.84, 0.44, 1.0), (1.0, 0.70, 0.28, 0.40), (0.98, 0.84, 0.44, 1.0),
+       damage=5.2, recoil=4.4, shakePower=1.1, capacity=42, automatic=1, reloadTime=4.5, rpm=810.0,
+       penetration=40.0, stoppingPower=58.0, burstCount=0, damageRange=19.0),
+    _w("basilisk", "deserteagle", "Basilisk .50 AE", "pistol", "magnum", 2200, 5, 1.8, 1.30, 1.30,
+       (1.0, 0.74, 0.36, 1.0), (1.0, 0.56, 0.22, 0.46), (1.0, 0.86, 0.42, 1.0),
+       damage=12.5, recoil=13.0, shakePower=2.5, capacity=8, automatic=0, reloadTime=4.0, rpm=390.0,
+       penetration=175.0, stoppingPower=210.0, burstCount=0, damageRange=21.0),
+    _w("goliath", "m500", "Goliath .500 Hunter", "revolver", "heavy50", 2500, 7, 2.1, 1.25, 1.30,
+       (1.0, 0.68, 0.28, 1.0), (1.0, 0.52, 0.18, 0.50), (0.98, 0.76, 0.38, 1.0),
+       damage=16.0, recoil=17.0, shakePower=2.8, capacity=5, automatic=0, reloadTime=4.4, rpm=260.0,
+       penetration=260.0, stoppingPower=290.0, burstCount=0, damageRange=23.0),
+    _w("falcon", "m4", "Falcon-C4 Operator", "rifle", "carbine", 3100, 9, 2.9, 1.35, 1.35,
+       (1.0, 0.82, 0.42, 1.0), (1.0, 0.66, 0.24, 0.40), (0.96, 0.80, 0.48, 1.0),
+       damage=7.2, recoil=5.0, shakePower=1.1, capacity=34, automatic=1, reloadTime=3.9, rpm=810.0,
+       penetration=115.0, stoppingPower=115.0, burstCount=0, damageRange=23.0),
+    _w("marauder", "benellim4", "Marauder M4 Combat", "shotgun", "pump", 4200, 9, 3.8, 1.35, 1.35,
+       (1.0, 0.70, 0.32, 1.0), (1.0, 0.54, 0.20, 0.46), (0.92, 0.80, 0.56, 1.0),
+       damage=6.4, recoil=10.0, shakePower=2.2, capacity=7, automatic=1, reloadTime=4.1, rpm=210.0,
+       penetration=90.0, stoppingPower=195.0, burstCount=7, damageRange=17.5),
+    _w("ural", "akm", "Ural-74M Recon", "rifle", "battlerifle", 2850, 10, 3.5, 1.30, 1.30,
+       (0.96, 0.78, 0.40, 1.0), (0.96, 0.68, 0.32, 0.36), (0.88, 0.60, 0.36, 1.0),
+       damage=8.8, recoil=9.5, shakePower=1.3, capacity=32, automatic=1, reloadTime=4.2, rpm=660.0,
+       penetration=145.0, stoppingPower=140.0, burstCount=0, damageRange=24.0),
+    _w("ironwall", "m240l", "Ironwall-240 GPMG", "lmg", "lmg", 7400, 13, 9.4, 1.25, 1.30,
+       (1.0, 0.86, 0.44, 1.0), (1.0, 0.74, 0.28, 0.44), (0.98, 0.84, 0.42, 1.0),
+       damage=9.2, recoil=11.5, shakePower=1.7, capacity=120, automatic=1, reloadTime=5.2, rpm=800.0,
+       penetration=185.0, stoppingPower=145.0, burstCount=0, damageRange=24.0),
+    _w("ravenbow", "bow", "Raven Carbon Bow", "bow", "bow_med", 2400, 7, 2.0, 1.25, 1.25,
+       (0.48, 0.98, 0.68, 1.0), (0.32, 0.90, 0.56, 0.40), (0.56, 0.96, 0.72, 1.0),
+       damage=9.5, recoil=3.5, shakePower=0.30, capacity=1, automatic=0, reloadTime=4.2, rpm=140.0,
+       penetration=55.0, stoppingPower=48.0, burstCount=0, damageRange=24.0),
+    _w("ironclad", "flintmk1", "Ironclad .50 BMG", "sniper", "sniper", 31000, 22, 11.2, 1.25, 1.30,
+       (1.0, 0.64, 0.26, 1.0), (0.92, 0.68, 0.36, 0.48), (1.0, 0.74, 0.36, 1.0),
+       damage=68.0, recoil=16.5, shakePower=3.1, capacity=10, automatic=0, reloadTime=4.8, rpm=175.0,
+       penetration=1450.0, stoppingPower=420.0, burstCount=0, damageRange=36.0),
+    _w("dragon", "flamethrower2", "M2 Incinerator", "flamer", "flamer", 36500, 35, 8.4, 1.25, 1.25,
+       (1.0, 0.52, 0.16, 1.0), (1.0, 0.40, 0.10, 0.55), (1.0, 0.72, 0.24, 1.0),
+       damage=5.4, recoil=0.0, shakePower=0.35, capacity=65, automatic=1, reloadTime=5.0, rpm=560.0,
+       penetration=420.0, stoppingPower=135.0, burstCount=0, damageRange=18.5),
+
+    # --- 24 Brand-New Hand-Pixelled Real-World Firearms ---
+    _w("rwpython", "m686", "Colt Python .357", "revolver", "revolver", 950, 2, 1.3, 1.25, 1.30,
+       (1.0, 0.76, 0.36, 1.0), (1.0, 0.58, 0.22, 0.44), (0.96, 0.82, 0.46, 1.0),
+       damage=9.8, recoil=10.5, shakePower=1.9, capacity=6, automatic=0, reloadTime=4.1, rpm=310.0,
+       penetration=115.0, stoppingPower=145.0, burstCount=0, damageRange=21.0),
+    _w("rwm9a3", "glock17", "Beretta M9A3", "pistol", "pistol", 480, 1, 1.0, 1.35, 1.35,
+       (1.0, 0.86, 0.50, 1.0), (0.95, 0.72, 0.34, 0.34), (0.94, 0.82, 0.54, 1.0),
+       damage=4.5, recoil=3.8, shakePower=0.70, capacity=17, automatic=0, reloadTime=3.6, rpm=840.0,
+       penetration=32.0, stoppingPower=38.0, burstCount=0, damageRange=18.0),
+    _w("rwusp45", "m1911", "USP .45 Tactical", "pistol", "pistol_45", 780, 2, 1.1, 1.35, 1.35,
+       (1.0, 0.80, 0.44, 1.0), (0.96, 0.64, 0.28, 0.38), (0.94, 0.80, 0.48, 1.0),
+       damage=6.4, recoil=5.8, shakePower=1.05, capacity=12, automatic=0, reloadTime=3.7, rpm=680.0,
+       penetration=52.0, stoppingPower=76.0, burstCount=0, damageRange=19.0),
+    _w("rwskorpion", "mac11", "Skorpion vz. 61", "smg", "smg_fast", 1150, 3, 1.6, 1.35, 1.35,
+       (1.0, 0.86, 0.48, 1.0), (0.96, 0.70, 0.30, 0.34), (0.94, 0.84, 0.52, 1.0),
+       damage=3.6, recoil=3.6, shakePower=0.75, capacity=20, automatic=1, reloadTime=3.6, rpm=950.0,
+       penetration=28.0, stoppingPower=34.0, burstCount=0, damageRange=16.5),
+    _w("rwmp7", "p90", "MP7A1", "smg", "smg_fast", 2350, 6, 2.0, 1.35, 1.35,
+       (1.0, 0.84, 0.46, 1.0), (0.94, 0.72, 0.34, 0.38), (0.96, 0.84, 0.50, 1.0),
+       damage=5.4, recoil=4.2, shakePower=0.90, capacity=40, automatic=1, reloadTime=3.8, rpm=950.0,
+       penetration=88.0, stoppingPower=62.0, burstCount=0, damageRange=20.0),
+    _w("rwump45", "mp40", "UMP-45", "smg", "smg", 1650, 4, 2.5, 1.30, 1.30,
+       (1.0, 0.82, 0.42, 1.0), (0.96, 0.66, 0.28, 0.38), (0.94, 0.80, 0.46, 1.0),
+       damage=6.2, recoil=4.9, shakePower=1.10, capacity=25, automatic=1, reloadTime=3.9, rpm=650.0,
+       penetration=52.0, stoppingPower=86.0, burstCount=0, damageRange=19.0),
+    _w("rwppsh41", "m1928u", "PPSh-41", "smg", "smg_fast", 2100, 5, 3.6, 1.25, 1.25,
+       (1.0, 0.82, 0.40, 1.0), (0.98, 0.66, 0.26, 0.40), (0.96, 0.82, 0.44, 1.0),
+       damage=4.6, recoil=4.6, shakePower=1.00, capacity=35, automatic=1, reloadTime=4.3, rpm=980.0,
+       penetration=42.0, stoppingPower=52.0, burstCount=0, damageRange=18.5),
+    _w("rwsks", "m1", "SKS Carbine", "rifle", "ww2rifle", 1550, 4, 3.8, 1.25, 1.30,
+       (1.0, 0.78, 0.38, 1.0), (0.98, 0.62, 0.24, 0.42), (0.92, 0.74, 0.42, 1.0),
+       damage=10.8, recoil=8.2, shakePower=1.45, capacity=10, automatic=0, reloadTime=4.1, rpm=420.0,
+       penetration=135.0, stoppingPower=145.0, burstCount=0, damageRange=25.0),
+    _w("rwenfield", "rifle2", "Lee-Enfield No.4", "rifle", "ww2rifle", 1850, 5, 4.1, 1.25, 1.35,
+       (1.0, 0.74, 0.34, 1.0), (1.0, 0.58, 0.22, 0.46), (0.96, 0.82, 0.44, 1.0),
+       damage=17.5, recoil=10.5, shakePower=1.85, capacity=10, automatic=0, reloadTime=4.2, rpm=195.0,
+       penetration=215.0, stoppingPower=210.0, burstCount=0, damageRange=28.0),
+    _w("rwwin94", "rifle1", "Winchester 1894", "rifle", "ww2rifle", 1350, 3, 3.1, 1.30, 1.35,
+       (1.0, 0.78, 0.38, 1.0), (0.98, 0.62, 0.24, 0.42), (0.98, 0.84, 0.46, 1.0),
+       damage=14.2, recoil=9.0, shakePower=1.60, capacity=7, automatic=0, reloadTime=4.0, rpm=230.0,
+       penetration=165.0, stoppingPower=185.0, burstCount=0, damageRange=25.0),
+    _w("rwg36c", "m4", "G36C", "rifle", "carbine", 2950, 8, 2.8, 1.35, 1.35,
+       (1.0, 0.84, 0.44, 1.0), (0.96, 0.68, 0.28, 0.40), (0.96, 0.82, 0.46, 1.0),
+       damage=6.9, recoil=4.7, shakePower=1.05, capacity=30, automatic=1, reloadTime=3.8, rpm=780.0,
+       penetration=108.0, stoppingPower=110.0, burstCount=0, damageRange=22.5),
+    _w("rwfnfal", "scarh", "FN FAL", "rifle", "battlerifle", 4650, 11, 4.3, 1.25, 1.30,
+       (1.0, 0.74, 0.32, 1.0), (1.0, 0.58, 0.20, 0.46), (0.98, 0.82, 0.42, 1.0),
+       damage=12.4, recoil=10.5, shakePower=1.75, capacity=20, automatic=1, reloadTime=4.2, rpm=650.0,
+       penetration=225.0, stoppingPower=195.0, burstCount=0, damageRange=26.5),
+    _w("rwfamas", "aug", "FAMAS F1", "rifle", "carbine", 3400, 9, 3.6, 1.30, 1.30,
+       (1.0, 0.84, 0.42, 1.0), (0.96, 0.68, 0.28, 0.40), (0.96, 0.82, 0.46, 1.0),
+       damage=6.6, recoil=5.4, shakePower=1.10, capacity=25, automatic=1, reloadTime=4.0, rpm=940.0,
+       penetration=105.0, stoppingPower=105.0, burstCount=0, damageRange=22.5),
+    _w("rwasval", "vss", "AS VAL", "rifle", "smg_sub", 5200, 12, 2.5, 1.35, 1.35,
+       (0.84, 0.90, 0.96, 0.75), (0.70, 0.78, 0.86, 0.24), (0.86, 0.74, 0.48, 1.0),
+       damage=10.2, recoil=5.8, shakePower=0.95, capacity=20, automatic=1, reloadTime=3.8, rpm=880.0,
+       penetration=195.0, stoppingPower=155.0, burstCount=0, damageRange=23.5),
+    _w("rwm14ebr", "m16a1", "M14 EBR", "rifle", "battlerifle", 5800, 13, 5.1, 1.25, 1.30,
+       (1.0, 0.76, 0.34, 1.0), (1.0, 0.60, 0.22, 0.46), (0.98, 0.84, 0.44, 1.0),
+       damage=14.5, recoil=10.8, shakePower=1.80, capacity=20, automatic=0, reloadTime=4.2, rpm=460.0,
+       penetration=255.0, stoppingPower=215.0, burstCount=0, damageRange=28.5),
+    _w("rwspas12", "ks23", "SPAS-12", "shotgun", "pump", 3850, 9, 4.4, 1.30, 1.35,
+       (1.0, 0.64, 0.28, 1.0), (1.0, 0.48, 0.18, 0.46), (0.94, 0.34, 0.34, 1.0),
+       damage=7.0, recoil=11.5, shakePower=2.5, capacity=8, automatic=0, reloadTime=4.3, rpm=190.0,
+       penetration=105.0, stoppingPower=225.0, burstCount=7, damageRange=17.5),
+    _w("rwithaca", "remington870", "Ithaca 37 Trench", "shotgun", "pump", 1250, 3, 3.2, 1.35, 1.40,
+       (1.0, 0.68, 0.30, 1.0), (1.0, 0.52, 0.20, 0.44), (0.44, 0.76, 0.48, 1.0),
+       damage=5.8, recoil=10.0, shakePower=2.2, capacity=5, automatic=0, reloadTime=4.0, rpm=165.0,
+       penetration=55.0, stoppingPower=170.0, burstCount=6, damageRange=16.5),
+    _w("rwwin1887", "browningcitori", "Winchester 1887", "shotgun", "doublebarrel", 1600, 4, 3.4, 1.35, 1.40,
+       (1.0, 0.66, 0.28, 1.0), (1.0, 0.50, 0.18, 0.46), (0.92, 0.36, 0.34, 1.0),
+       damage=6.8, recoil=12.0, shakePower=2.5, capacity=5, automatic=0, reloadTime=4.2, rpm=150.0,
+       penetration=70.0, stoppingPower=195.0, burstCount=7, damageRange=16.0),
+    _w("rwsaiga12k", "saiga12", "Saiga-12K Tactical", "shotgun", "pump", 6400, 14, 3.9, 1.35, 1.35,
+       (1.0, 0.68, 0.30, 1.0), (1.0, 0.50, 0.18, 0.48), (0.94, 0.34, 0.34, 1.0),
+       damage=6.6, recoil=11.0, shakePower=2.3, capacity=10, automatic=1, reloadTime=4.1, rpm=285.0,
+       penetration=115.0, stoppingPower=210.0, burstCount=7, damageRange=18.0),
+    _w("rwrpd", "m1922", "RPD Machine Gun", "lmg", "lmg", 6900, 12, 7.4, 1.25, 1.30,
+       (1.0, 0.82, 0.40, 1.0), (1.0, 0.68, 0.26, 0.44), (0.94, 0.78, 0.40, 1.0),
+       damage=8.6, recoil=9.8, shakePower=1.55, capacity=100, automatic=1, reloadTime=5.0, rpm=720.0,
+       penetration=155.0, stoppingPower=145.0, burstCount=0, damageRange=24.0),
+    _w("rwmg3", "mg42", "MG3", "lmg", "minigun", 11800, 17, 11.5, 1.20, 1.25,
+       (1.0, 0.84, 0.42, 1.0), (1.0, 0.70, 0.26, 0.48), (0.98, 0.84, 0.42, 1.0),
+       damage=9.8, recoil=12.5, shakePower=1.85, capacity=120, automatic=1, reloadTime=5.4, rpm=1120.0,
+       penetration=210.0, stoppingPower=165.0, burstCount=0, damageRange=25.5),
+    _w("rwsvd", "srsa2", "SVD Dragunov", "sniper", "sniper", 7800, 14, 4.3, 1.30, 1.30,
+       (1.0, 0.72, 0.30, 1.0), (1.0, 0.56, 0.20, 0.48), (0.96, 0.80, 0.42, 1.0),
+       damage=28.0, recoil=12.5, shakePower=2.2, capacity=10, automatic=0, reloadTime=4.3, rpm=280.0,
+       penetration=480.0, stoppingPower=275.0, burstCount=0, damageRange=32.0),
+    _w("rwm200", "barrettm107", "CheyTac M200", "sniper", "sniper", 26500, 20, 13.8, 1.25, 1.30,
+       (1.0, 0.68, 0.28, 1.0), (1.0, 0.52, 0.18, 0.50), (0.98, 0.82, 0.42, 1.0),
+       damage=62.0, recoil=15.5, shakePower=2.9, capacity=7, automatic=0, reloadTime=4.7, rpm=165.0,
+       penetration=1350.0, stoppingPower=395.0, burstCount=0, damageRange=38.0),
+    _w("rwm202", "m32", "M202 FLASH", "launcher", "rocket", 24000, 19, 12.0, 1.20, 1.25,
+       (1.0, 0.54, 0.18, 1.0), (1.0, 0.40, 0.12, 0.55), (0.86, 0.40, 0.34, 1.0),
+       damage=44.0, recoil=14.0, shakePower=3.2, capacity=4, automatic=0, reloadTime=5.4, rpm=120.0,
+       penetration=320.0, stoppingPower=360.0, burstCount=0, damageRange=28.0),
 ]
-assert len(ELITE_WEAPONS) == 12
+assert len(ELITE_WEAPONS) == 36
 
 # ---------------------------------------------------------------------------
-# 8 Hand-Crafted Elite Melee Weapons — ABSOLUTE (damage, range, knockback)
+# 20 Hand-Pixelled Melee Weapons (8 Elite + 12 Real-World) — ABSOLUTE (dmg, rng, kb)
 # ---------------------------------------------------------------------------
 ELITE_MELEE = [
-    ("pryking",   "crowbar",     "Foundry Prybar",           "melee_metal",  420,  1, (14.0, 0.55,  68.0)),
-    ("bowie",     "combatknife", "Sector-7 Bowie",           "melee_slash", 1200,  3, (25.0, 0.56,  18.0)),
-    ("forgemaul", "hammer",      "Anvil Sledge",             "melee_blunt", 1050,  5, (21.0, 0.40, 260.0)),
-    ("bearded",   "vikingaxe",   "Ironwood Bearded Axe",     "melee_chop",  2300,  8, (27.0, 0.42,  82.0)),
-    ("ripper",    "chainsaw",    "Hazard Ripper Saw",        "melee_saw",   4200, 12, (38.0, 0.88,  95.0)),
-    ("odachi",    "muramasa",    "Crimson Odachi",           "melee_slash",17500, 19, (48.0, 1.12,  65.0)),
-    ("obsidian",  "darksaber",   "Obsidian Resonance Blade", "melee_energy",21000, 26, (56.0, 1.30, 185.0)),
-    ("halberd",   "spear2",      "Site-09 Halberd",          "melee_chop", 20500, 30, (42.0, 1.05,  95.0)),
+    # 8 Polished Elite Melee (clean names!)
+    ("pryking",    "crowbar",       "Heavy Prybar",            "melee_metal",  420,  1, (14.0, 0.55,  68.0)),
+    ("bowie",      "combatknife",   "Bowie Knife",             "melee_slash", 1200,  3, (25.0, 0.56,  18.0)),
+    ("forgemaul",  "hammer",        "Anvil Sledge",            "melee_blunt", 1050,  5, (21.0, 0.40, 260.0)),
+    ("bearded",    "vikingaxe",     "Bearded Axe",             "melee_chop",  2300,  8, (27.0, 0.42,  82.0)),
+    ("ripper",     "chainsaw",      "Hazard Ripper Saw",       "melee_saw",   4200, 12, (38.0, 0.88,  95.0)),
+    ("odachi",     "muramasa",      "Crimson Odachi",          "melee_slash",17500, 19, (48.0, 1.12,  65.0)),
+    ("obsidian",   "darksaber",     "Obsidian Resonance Blade","melee_energy",21000,26, (56.0, 1.30, 185.0)),
+    ("halberd",    "spear2",        "Steel Halberd",           "melee_chop", 20500, 30, (42.0, 1.05,  95.0)),
+    # 12 Brand-New Real-World Melee Weapons
+    ("rwkabar",    "combatknife",   "Ka-Bar USMC",             "melee_slash",  680,  1, (20.0, 0.52,  16.0)),
+    ("rwbat",      "baseballbat",   "Aluminum Bat",            "melee_blunt",  360,  1, (13.0, 0.58, 125.0)),
+    ("rwhalligan", "crowbar",       "Fireman's Halligan",      "melee_metal",  620,  2, (17.0, 0.60,  84.0)),
+    ("rwetool",    "spoon",         "Combat E-Tool",           "melee_chop",   880,  3, (19.0, 0.64,  95.0)),
+    ("rwkukri",    "axe",           "Kukri Machete",           "melee_slash", 1450,  4, (26.0, 0.58,  42.0)),
+    ("rwboltcut",  "pruningshear",  "Bolt Cutters",            "melee_metal", 1100,  4, (22.0, 0.52,  58.0)),
+    ("rwfireaxe",  "vikingaxe",     "Fire Axe",                "melee_chop",  1950,  6, (29.0, 0.56,  92.0)),
+    ("rwiceaxe",   "pickaxe",       "Ice Axe",                 "melee_metal", 1650,  6, (26.0, 0.54,  74.0)),
+    ("rwmace",     "hammer",        "Trench Mace",             "melee_blunt", 2150,  7, (28.0, 0.48, 220.0)),
+    ("rwsledge",   "waraxe",        "Sledgehammer",            "melee_blunt", 3400, 10, (36.0, 0.72, 310.0)),
+    ("rwkatana",   "japanesesword", "Shirasaya Katana",        "melee_slash", 8900, 15, (42.0, 0.98,  52.0)),
+    ("rwnaginata", "spear",         "Naginata",                "melee_slash", 6200, 14, (34.0, 1.15,  72.0)),
 ]
-assert len(ELITE_MELEE) == 8
+assert len(ELITE_MELEE) == 20
 
 # ---------------------------------------------------------------------------
-# 6 Hand-Crafted Elite Combat Suits — ABSOLUTE (armor, strength, speed, kick, vres)
+# 12 Hand-Crafted Combat Suits (6 Elite + 6 Real-World) — ABSOLUTE (arm, str, spd, kick, vres)
 # ---------------------------------------------------------------------------
 ELITE_SUITS = [
-    ("scavenger",  "survivorsuit",         "Highway Scavenger Coat",   "step_light",   380,  1, ( 60.0, 0.5,  0.12, 0, 0.10)),
-    ("precinct",   "riotsuit",             "Precinct-9 Riot Armor",    "step_heavy",  2100,  7, (475.0, 0.5, -0.05, 1, 0.25)),
-    ("cbrn",       "militarychemicalsuit", "SPECTER CBRN Rig",         "step_tac",    3200, 10, (375.0, 0.5,  0.04, 0, 0.99)),
-    ("titanexo",   "poweredsuit",          "Site-09 Exo Frame",        "step_heavy", 11500, 15, (620.0, 7.5,  0.05, 1, 0.30)),
-    ("nightwatch", "azsuit",               "Nightwatch Ballistic Suit","step_heavy", 12000, 18, (820.0, 1.0, -0.18, 1, 0.50)),
-    ("bastion",    "juggernautsuit",       "Bastion EOD Juggernaut",   "step_heavy", 21500, 28, (1520.0, 1.5, -1.10, 2, 0.45)),
+    # 6 Polished Existing Suits
+    ("scavenger",  "survivorsuit",         "Highway Scavenger Coat",    "step_light",   380,  1, (  60.0, 0.5,  0.12, 0, 0.10)),
+    ("precinct",   "riotsuit",             "SWAT Riot Armor",           "step_heavy",  2100,  7, ( 475.0, 0.5, -0.05, 1, 0.25)),
+    ("cbrn",       "militarychemicalsuit", "Military CBRN Suit",        "step_tac",    3200, 10, ( 375.0, 0.5,  0.04, 0, 0.99)),
+    ("titanexo",   "poweredsuit",          "Powered Exo Frame",         "step_heavy", 11500, 15, ( 620.0, 7.5,  0.05, 1, 0.30)),
+    ("nightwatch", "azsuit",               "Nightwatch Ballistic Suit", "step_heavy", 12000, 18, ( 820.0, 1.0, -0.18, 1, 0.50)),
+    ("bastion",    "juggernautsuit",       "Bastion EOD Juggernaut",    "step_heavy", 21500, 28, (1520.0, 1.5, -1.10, 2, 0.45)),
+    # 6 Brand-New Real-World Suits
+    ("rwfire",     "buildersuit",          "Firefighter Turnout Gear",  "step_tac",     650,  2, ( 135.0, 0.5,  0.02, 0, 0.35)),
+    ("rwghillie",  "survivorsuit",         "Ghillie Sniper Suit",       "step_light",  1450,  5, ( 165.0, 0.5,  0.22, 0, 0.20)),
+    ("rwmedic",    "chemicalsuit",         "Paramedic Trauma Rig",      "step_light",  1950,  8, ( 225.0, 0.5,  0.10, 0, 0.85)),
+    ("rwgign",     "riotsuit",             "GIGN Tactical Suit",        "step_heavy",  4600, 12, ( 590.0, 0.8, -0.08, 1, 0.35)),
+    ("rwaltyn",    "azsuit",               "Altyn Heavy Armor",         "step_heavy",  8900, 16, ( 760.0, 1.0, -0.16, 1, 0.45)),
+    ("rweod9",     "juggernautsuit",       "Bomb Disposal EOD-9",       "step_heavy", 17500, 24, (1320.0, 1.2, -0.92, 2, 0.50)),
 ]
-assert len(ELITE_SUITS) == 6
+assert len(ELITE_SUITS) == 12
 
 # ---------------------------------------------------------------------------
-# 6 Hand-Crafted Elite Tactical Tools (zero walls/turrets)
+# 14 Hand-Pixelled Tactical Tools (6 Elite + 8 Real-World)
 # ---------------------------------------------------------------------------
 ELITE_TOOLS = [
-    ("caltrops",   "banana",     "Steel Caltrop Pouch",    "tool_pop",     260,  1, 1.20),
-    ("wristpad",   "smartwatch", "Site-09 Telemetry Pad",  "tool_beep",   1200,  3, 1.00),
-    ("jawtrap",    "animaltrap", "Serrated Bear Trap",     "tool_metal",  1150,  6, 1.25),
-    ("buzzsaw",    "groundsaw",  "Foundry Floor Saw",      "tool_saw",    3500,  9, 1.22),
-    ("thermite",   "molotov",    "Thermite Breach Charge", "tool_flame",  1500, 13, 1.35),
-    ("smokeflare", "airsupport", "Artillery Signal Flare", "tool_strike", 3100, 14, 1.25),
+    # 6 Polished Existing Tools
+    ("caltrops",   "banana",        "Steel Caltrop Pouch",    "tool_pop",     260,  1, 1.20),
+    ("wristpad",   "smartwatch",    "Tactical Wrist Pad",     "tool_beep",   1200,  3, 1.00),
+    ("jawtrap",    "animaltrap",    "Serrated Bear Trap",     "tool_metal",  1150,  6, 1.25),
+    ("buzzsaw",    "groundsaw",     "Industrial Floor Saw",   "tool_saw",    3500,  9, 1.22),
+    ("thermite",   "molotov",       "Thermite Breach Charge", "tool_flame",  1500, 13, 1.35),
+    ("smokeflare", "airsupport",    "Artillery Signal Flare", "tool_strike", 3100, 14, 1.25),
+    # 8 Brand-New Real-World Tools
+    ("rwmre",      "milk",          "MRE Ration Pack",        "tool_pop",     320,  1, 1.15),
+    ("rwbarbed",   "banana",        "Barbed Wire Roll",       "tool_metal",   380,  2, 1.25),
+    ("rwflare",    "molotov",       "Road Flare",             "tool_flame",   460,  2, 1.10),
+    ("rwm67",      "grenade",       "M67 Frag Grenade",       "tool_blast",   750,  4, 1.22),
+    ("rwm84",      "flashbang",     "M84 Stun Grenade",       "tool_stun",    680,  5, 1.20),
+    ("rwradio",    "cellphone",     "Tactical Walkie-Talkie", "tool_beep",   1650,  7, 1.15),
+    ("rwclaymore", "claymoremine",  "M18A1 Claymore",         "tool_blast",  1350,  8, 1.28),
+    ("rwc4",       "impactgrenade", "C4 Satchel Charge",      "tool_blast",  1950, 11, 1.35),
 ]
-assert len(ELITE_TOOLS) == 6
+assert len(ELITE_TOOLS) == 14
 
 # ---------------------------------------------------------------------------
-# 3 Hand-Crafted Elite Pets & Support Units
+# 3 Hand-Crafted Pets & Support Units (clean names!)
 # ---------------------------------------------------------------------------
 ELITE_PETS = [
-    ("rex",     "pet1",   "Rex (Precinct-9 K9)",  "pet_dog",     2500,  5, 1.20),
-    ("hawkeye", "drone1", "Hawkeye Recon Drone",  "pet_drone",  25500, 20, 1.22),
-    ("longbow", "mortar", "Site-09 Auto-Mortar",  "pet_mortar", 39500, 34, 1.20),
+    ("rex",     "pet1",   "Rex",                 "pet_dog",     2500,  5, 1.20),
+    ("hawkeye", "drone1", "Hawkeye Recon Drone", "pet_drone",  25500, 20, 1.22),
+    ("longbow", "mortar", "Heavy Auto-Mortar",   "pet_mortar", 39500, 34, 1.20),
 ]
 assert len(ELITE_PETS) == 3
 
 # ---------------------------------------------------------------------------
-# 3 Iconic Sector-07 Infected & Apex Boss — ABSOLUTE (day, hp, dmg, money, speed, weight, scale)
+# 11 Realistic, Gritty, Lore-Integrated Zombies & Apex Boss
+# Format: (suf, base, title, audio, day, (hp, dmg, money, spd, rspd_or_None, vomit_or_None), wt, scale, body_rgb)
 # ---------------------------------------------------------------------------
 ELITE_ZOMBIES = [
-    ("shieldhusk",   "zombieshieldwalking",    "Precinct-9 Shield Husk", "zmb_armor", 12, (280.0, 48.0,  95, 1.02), None, 1.00, (56, 118, 128)),
-    ("toxictrooper", "zombiegearvomiter",      "Orphanage Sump Trooper", "zmb_spit",  16, (290.0, 52.0, 105, 1.04), None, 1.00, (88, 124, 72)),
-    ("overlord",     "zombieheavygearwalking", "Overlord Dreadnought",   "zmb_heavy", 10, (1050.0, 92.0, 350, 0.86), 1,    1.26, (152, 48, 54)),
+    ("zwalker",   "zombieriderwalking",    "Highway Walker",      "zmb_groan",  3, ( 135.0, 32.0,  50, 1.00, None, None), None, 1.00, (166, 170, 164)),
+    ("zmedic",    "zombievomiterwalking",  "Infected Paramedic",  "zmb_spit",   5, ( 120.0, 32.0,  55, 1.05, None, 0.28), None, 1.00, (148, 168, 188)),
+    ("zsprinter", "zombierunning",         "Quarantine Sprinter", "zmb_rush",   6, ( 115.0, 24.0,  60, 3.15, None, None), None, 1.00, (164, 182, 166)),
+    ("zbiker",    "zombieriderruning",     "Outbreak Biker",      "zmb_rush",   9, ( 145.0, 26.0,  70, 3.55, None, None), None, 1.00, (152, 146, 144)),
+    ("zfireman",  "zombiefirefighter",     "Foundry Fireman",     "zmb_heavy", 11, ( 340.0, 38.0,  75, 2.85, None, None), None, 1.04, (144, 142, 138)),
+    ("zhound",    "zombiedog",             "Feral K9 Hound",      "zmb_dog",   12, (  95.0, 26.0,  55, 3.65, None, None), None, 1.02, (168, 158, 148)),
+    ("zswat",     "zombiegearwalking",     "SWAT Breacher",       "zmb_armor", 14, ( 240.0, 44.0,  80, 1.05, None, None), None, 1.02, (142, 152, 168)),
+    ("ztrooper",  "zombiegearrunning",     "Perimeter Trooper",   "zmb_rush",  16, ( 230.0, 42.0,  85, 3.10, None, None), None, 1.00, (152, 164, 142)),
+    ("zshield",   "zombieshieldwalking",   "Riot Shield Officer", "zmb_armor", 18, ( 290.0, 46.0,  95, 1.00, None, None), None, 1.02, (144, 150, 162)),
+    ("zcbrn",     "zombiegearvomiter",     "CBRN Spitter",        "zmb_spit",  21, ( 260.0, 48.0, 100, 1.02, None, 0.55), None, 1.02, (156, 166, 136)),
+    ("overlord",  "zombieheavygearwalking","Overlord Dreadnought","zmb_heavy", 10, (1050.0, 90.0, 350, 0.88, None, None), 1,    1.22, (136, 128, 130)),
 ]
-assert len(ELITE_ZOMBIES) == 3
+assert len(ELITE_ZOMBIES) == 11
 
 
 # ---------------------------------------------------------------------------

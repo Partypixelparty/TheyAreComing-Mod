@@ -199,10 +199,10 @@ def build_melee():
     rows += ["...yy...", "...dd..."]
     M["items/expodachi"] = {165: save_sp("expodachi_165", make(rows, p_oda, (8, 62)))}
 
-    # 7) Obsidian Resonance Blade (darksaber: 12x58) — black-forged carbon edge veined with pale violet Anomaly-00 glow
+    # 7) Obsidian Resonance Blade (darksaber: 12x58) — dark volcanic-carbon blade with steel bevel & faint violet fuller glint
     p_obs = {
-        "v": (206, 134, 255, 255), "p": (146, 72, 232, 255), "c": (110, 236, 252, 255),
-        "a": (86, 92, 104, 255), "b": (44, 48, 56, 255), "d": (22, 24, 30, 255), "y": (238, 192, 74, 255),
+        "v": (156, 132, 182, 255), "p": (98, 82, 122, 255), "c": (162, 174, 192, 255),
+        "a": (96, 102, 114, 255), "b": (52, 56, 66, 255), "d": (24, 26, 32, 255), "y": (184, 152, 82, 255),
     }
     rows = [
         "......v.....",
@@ -409,11 +409,11 @@ def build_tools():
         35: save_sp("expbuzzsaw_35", disc36),
     }
 
-    # 5) Thermite Breach Charge (molotov: 20=20x20) — copper-cased cylindrical thermite canister with glowing white-hot fuse
+    # 5) Thermite Breach Charge (molotov: 20=20x20) — weathered olive/copper AN-M14 thermite canister with glowing fuse
     p_th = {
-        "a": (218, 134, 78, 255), "b": (166, 92, 48, 255), "c": (108, 56, 28, 255),
-        "s": (182, 192, 204, 255), "d": (42, 46, 54, 255), "w": (255, 250, 224, 255),
-        "o": (252, 152, 46, 255), "k": (96, 232, 248, 255),
+        "a": (176, 118, 72, 255), "b": (132, 82, 46, 255), "c": (84, 52, 28, 255),
+        "s": (168, 176, 188, 255), "d": (42, 46, 54, 255), "w": (252, 244, 212, 255),
+        "o": (236, 146, 52, 255), "k": (188, 62, 54, 255),
     }
     rows_th = [
         "........ww..........",
@@ -590,10 +590,10 @@ def build_pets(b: C.Base):
         "sprites": {12: save_sp("explongbow_12", make(rows_mo, p_mo, (32, 32)))},
     }
 
-    # 3) Rex — Precinct-9 German Shepherd K9 (PLAYERBODY_ATLAS_ORIG: pet1 articulated dog parts)
-    #    Uses exact vanilla dog silhouette masks (so ragdoll joints align 100% seamlessly!),
-    #    hand-painted with authentic German Shepherd sable-tan fur, charcoal saddle, pointed ears,
-    #    dark muzzle, amber eye, and navy/red Precinct-9 tactical collar!
+    # 3) Rex — German Shepherd K9 (PLAYERBODY_ATLAS_ORIG: pet1 articulated dog parts)
+    #    Structure-preserving fur shading on exact vanilla dog silhouette masks (so ragdoll joints align 100% seamlessly!),
+    #    hand-painted with authentic multi-tone German Shepherd sable-tan fur, charcoal saddle, dark muzzle, ears,
+    #    subtle amber-brown eye, and muted tactical leather/navy K9 collar!
     _, _, pb_imgs = b.atlas_info(C.PLAYERBODY_ATLAS_ORIG)
     _, pet_painted, _ = b.discover("pet1", (C.PLAYERBODY_ATLAS_ORIG,))
     rex_sprites = {}
@@ -601,62 +601,60 @@ def build_pets(b: C.Base):
         orig = pb_imgs[pid].resize((w2, h2), Image.NEAREST)
         out = Image.new("RGBA", (w2, h2), (0, 0, 0, 0))
         opx, npx = orig.load(), out.load()
-        # Shading colors: German Shepherd sable-tan & dark charcoal saddle
-        tan_hi = (212, 162, 102, 255)
-        tan_md = (176, 124, 68, 255)
-        tan_sh = (126, 82, 42, 255)
-        sad_hi = (68, 62, 58, 255)
-        sad_md = (44, 40, 38, 255)
-        sad_dk = (28, 26, 26, 255)
-        collar = (42, 92, 168, 255)
-        badge = (244, 198, 68, 255)
-        eye = (248, 196, 62, 255)
         for y in range(h2):
             for x in range(w2):
-                if opx[x, y][3] < 128:
+                r0, g0, b0, a0 = opx[x, y]
+                if a0 < 128:
                     continue
+                if role == "Mouth":
+                    npx[x, y] = (142, 64, 68, 255) if y == 0 else (92, 38, 42, 255)
+                    continue
+                # Extract vanilla organic shading luminance (0..1) so fur volume & muscle contour look 100% native!
+                lum = (0.299 * r0 + 0.587 * g0 + 0.114 * b0) / 255.0
+                shade = 0.72 + 0.52 * max(0.0, min(1.0, (lum - 0.18) / 0.65))
+                grain = 0.94 if ((x * 5 + y * 3) % 7 == 0) else (1.05 if ((x * 3 + y * 7) % 11 == 0) else 1.0)
                 ny = y / max(1, h2 - 1)
                 nx = x / max(1, w2 - 1)
-                # Edge shadow check
-                top_edge = (y == 0 or opx[x, y - 1][3] < 128)
-                bot_edge = (y == h2 - 1 or opx[x, y + 1][3] < 128)
+
+                # Base German Shepherd sable-tan coat
+                br, bg, bb = 178, 128, 76
                 if role == "Chest":
-                    # Dark Shepherd saddle across upper back, warm tan chest/belly
-                    if ny < 0.48 and 0.15 < nx < 0.88:
-                        c = sad_hi if top_edge else (sad_dk if (x + y) % 5 == 0 else sad_md)
-                    elif ny < 0.56 and (x + y) % 2 == 0:
-                        c = tan_sh
-                    else:
-                        c = tan_hi if top_edge else (tan_sh if bot_edge else tan_md)
+                    # Dark Shepherd saddle on upper back + subtle olive tactical K9 harness strap
+                    if 0.34 <= nx <= 0.44 and ny > 0.12:
+                        br, bg, bb = 58, 66, 54  # tactical harness girth strap
+                    elif ny < 0.48 and 0.14 < nx < 0.86:
+                        br, bg, bb = 56, 48, 42  # charcoal-black Shepherd saddle
+                    elif ny < 0.58 and ((x + y) % 2 == 0):
+                        br, bg, bb = 108, 74, 44  # feathered transition fur
                 elif role == "Head":
-                    # Dark Shepherd mask on snout (left/right side), pointed dark ears on top, warm tan cheeks
-                    if ny < 0.34:
-                        c = sad_hi if top_edge else sad_md
-                    elif nx > 0.65 and ny > 0.38:
-                        c = sad_dk if nx > 0.82 else sad_md
-                    else:
-                        c = tan_hi if top_edge else (tan_sh if bot_edge else tan_md)
-                    # Crisp amber eye + black pupil
-                    if int(w2 * 0.54) <= x <= int(w2 * 0.62) and int(h2 * 0.36) <= y <= int(h2 * 0.44):
-                        c = eye
+                    # Preserve vanilla dark ear/eye/nose zones while styling as German Shepherd
+                    if lum < 0.28:
+                        br, bg, bb = 38, 34, 32  # dark nose/ears/mask
+                    elif ny < 0.32:
+                        br, bg, bb = 56, 48, 42  # dark pointed ear tips
+                    elif nx > 0.68 and ny > 0.40:
+                        br, bg, bb = 48, 42, 38  # dark Shepherd muzzle
                 elif role == "Neck":
-                    # Precinct-9 tactical collar band with gold K9 tag!
-                    if 0.38 <= ny <= 0.62:
-                        c = badge if (0.42 <= nx <= 0.58 and 0.44 <= ny <= 0.56) else collar
-                    elif ny < 0.38:
-                        c = sad_md if nx < 0.5 else tan_md
-                    else:
-                        c = tan_sh if bot_edge else tan_md
+                    # Muted leather/navy K9 collar with brass tag
+                    if 0.42 <= ny <= 0.60:
+                        if 0.44 <= nx <= 0.58 and 0.46 <= ny <= 0.56:
+                            br, bg, bb = 204, 168, 78  # brass ID tag
+                        else:
+                            br, bg, bb = 52, 68, 96  # muted navy K9 collar
+                    elif ny < 0.40 and nx < 0.55:
+                        br, bg, bb = 68, 56, 46
                 elif role == "Tail":
-                    c = sad_md if ny < 0.55 else tan_sh
+                    br, bg, bb = (62, 52, 44) if ny < 0.52 else (138, 96, 58)
                 elif role == "Hip":
-                    c = sad_md if ny < 0.42 else (tan_hi if top_edge else (tan_sh if bot_edge else tan_md))
+                    if ny < 0.44:
+                        br, bg, bb = 64, 54, 46
                 else:
-                    # Legs: warm tan with dark paws
-                    c = tan_hi if top_edge else (tan_sh if bot_edge else tan_md)
-                    if ny > 0.80:
-                        c = sad_md
-                npx[x, y] = c
+                    if ny > 0.78:
+                        br, bg, bb = 112, 82, 52  # darker paws
+                cr = max(14, min(245, int(br * shade * grain)))
+                cg = max(14, min(245, int(bg * shade * grain)))
+                cb = max(14, min(245, int(bb * shade * grain)))
+                npx[x, y] = (cr, cg, cb, 255)
         rex_sprites[pid] = save_sp(f"exprex_{pid}", out)
     P["items/exprex"] = {"atlas_orig": C.PLAYERBODY_ATLAS_ORIG, "sprites": rex_sprites}
     return P

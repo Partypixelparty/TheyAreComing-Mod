@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build script for They Are Coming 1.30.1 arm64-v8a MOD MENU APKM."""
-import glob, json, os, re, shutil, struct, subprocess, sys, zipfile, hashlib
+import glob, json, os, re, shutil, struct, subprocess, sys, tempfile, zipfile, hashlib
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -9,7 +9,7 @@ BUILD = os.path.join(ROOT, "mod_build")
 ORIG = os.path.join(BUILD, "orig")
 MENU = os.path.join(BUILD, "menu")
 BASE_DEC = os.path.join(MENU, "base_dec")
-STANDALONE_DEC = os.path.join(MENU, "standalone_dec")
+STANDALONE_DEC = os.path.join(tempfile.gettempdir(), "tac_re_standalone_dec")
 WORK = os.path.join(BUILD, "menu_work")
 OUT = os.path.join(ROOT, "mod_out")
 APKS_OUT = os.path.join(OUT, "apks")
@@ -123,8 +123,8 @@ def repack(src, dst, replacements=None, additions=None):
 def prepare_standalone_dec(lib_bytes):
     """Decoded base + arm64 libs + Manifest ohne Split-Attribute -> direkt installierbare Einzel-APK."""
     if os.path.isdir(STANDALONE_DEC):
-        shutil.rmtree(STANDALONE_DEC)
-    shutil.copytree(BASE_DEC, STANDALONE_DEC)
+        shutil.rmtree(STANDALONE_DEC, ignore_errors=True)
+    shutil.copytree(BASE_DEC, STANDALONE_DEC, dirs_exist_ok=True)
 
     mpath = os.path.join(STANDALONE_DEC, "AndroidManifest.xml")
     with open(mpath, encoding="utf-8") as f:
@@ -174,7 +174,8 @@ def build_java_and_base():
     if not java_files:
         raise SystemExit("no java sources in " + src_dir)
     if os.path.isdir(classes_dir):
-        shutil.rmtree(classes_dir)
+        for f in glob.glob(os.path.join(classes_dir, "**", "*.class"), recursive=True):
+            os.remove(f)
     os.makedirs(classes_dir, exist_ok=True)
     run([JAVAC, "-source", "8", "-target", "8", "-encoding", "UTF-8",
          "-cp", ANDROID_JAR, "-d", classes_dir] + java_files)
