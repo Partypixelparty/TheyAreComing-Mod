@@ -53,6 +53,7 @@ def main():
         step("Draw TAC 10 Sprites", [py, "analysis/draw_10_weapons.py"])
         step("Draw 12 Elite Firearms", [py, "analysis/draw_elite_weapons.py"])
         step("Draw 24 Real-World Firearms", [py, "analysis/draw_rw_weapons.py"])
+        step("Draw 5 Original Animated Endgame Items", [py, "analysis/draw_endgame_5.py"])
         step("Draw Gear, Suits & 11 Realistic Zombies", [py, "analysis/draw_rw_gear.py"])
 
     if args.intro_only:

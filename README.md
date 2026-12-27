@@ -1,15 +1,15 @@
 ![They Are Coming: Re-TAC Banner](docs/images/banner.png)
 
 <p align="center">
-  <strong>They Are Coming: Re-TAC</strong> — A massive 106-entity handcrafted content expansion, runtime ARM64 mod menu, world lore overhaul, and cinematic pixel-art startup intro for <strong>They Are Coming: Zombie Defense 1.30.1</strong> (Android <code>arm64-v8a</code>).
+  <strong>They Are Coming: Re-TAC</strong> — A massive 111-entity handcrafted content expansion (including 5 original custom-animated Endgame prototypes), runtime ARM64 mod menu, world lore overhaul, and cinematic pixel-art startup intro for <strong>They Are Coming: Zombie Defense 1.30.1</strong> (Android <code>arm64-v8a</code>).
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v13-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v14-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
-  <img src="https://img.shields.io/badge/Handcrafted%20Content-+106%20Entities-EC8434?style=flat-square" alt="Entities">
+  <img src="https://img.shields.io/badge/Handcrafted%20Content-+111%20Entities-EC8434?style=flat-square" alt="Entities">
+  <img src="https://img.shields.io/badge/Animated%20Endgame-5%20Original%20Items-B482F0?style=flat-square" alt="Endgame">
   <img src="https://img.shields.io/badge/New%20Zombies-11%20Realistic%20Types-DA4A4A?style=flat-square" alt="Zombies">
-  <img src="https://img.shields.io/badge/Runtime%20Patches-68%20ARM64-6EA0F0?style=flat-square" alt="Patches">
   <img src="https://img.shields.io/badge/License-GPL--3.0-F0B050?style=flat-square" alt="License">
 </p>
 
@@ -21,7 +21,7 @@
 - [Cinematic Intro (`Re-TAC`)](#cinematic-intro-re-tac)
 - [World Lore (`Anomaly-00` & Vault Site-09)](#world-lore-anomaly-00--vault-site-09)
 - [Mod Menu & Field Codex](#mod-menu--field-codex)
-- [106 Hand-Crafted Entities](#106-hand-crafted-entities)
+- [111 Hand-Crafted Entities](#111-hand-crafted-entities)
   - [Complete Item & Zombie Tables (Sprites, Stats & Descriptions)](#complete-item--zombie-tables)
 - [Technical Architecture](#technical-architecture)
 - [Note to OnHit Studio](#note-to-onhit-studio)
@@ -71,14 +71,15 @@ When quarantine collapsed, an evacuation convoy tried to move Reedham's vault po
 
 ---
 
-## 106 Hand-Crafted Entities
+## 111 Hand-Crafted Entities
 
-Every single sprite is hand-pixelled from scratch at 2x HD and visually audited to match the grounded, borderless mil-spec look of *They Are Coming* — zero copy-pasted vanilla weapons, zero garish neon blocks, and zero bracketed sector/faction prefixes in item names or descriptions.
+Every single sprite is hand-pixelled from scratch and visually audited — including **5 completely original, custom-animated Endgame items** built at true native `PPU=16` pixel density with bespoke Unity `AnimationClip` keyframes (`m_DenseClip`), zero copy-pasted vanilla weapons, zero neon blocks, and zero bracketed prefixes.
 
 | Category | Count | Highlights |
 | --- | ---: | --- |
-| **Firearms & Bow** | **46** | 10 TAC Vault prototypes + 12 Elite arms + 24 real-world classics (*Colt Python, M9A3, USP .45, Skorpion, MP7A1, UMP-45, PPSh-41, SKS, Lee-Enfield, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37, Winchester 1887, Saiga-12K, RPD, MG3, SVD Dragunov, CheyTac M200, M202 FLASH*) |
-| **Melee Weapons** | **20** | *Ka-Bar USMC, Aluminum Bat, Fireman's Halligan, Combat E-Tool, Kukri Machete, Bolt Cutters, Fire Axe, Ice Axe, Trench Mace, Sledgehammer, Shirasaya Katana, Naginata, Bowie Knife, Heavy Prybar, Anvil Sledge, Bearded Axe, Hazard Ripper Saw, Crimson Odachi, Obsidian Resonance Blade, Steel Halberd* |
+| **Animated Endgame Apex** | **5** | *Hydra-800 Rotary Cannon* (reciprocating drive), *Valkyrie Arc-Bow* (flexing limbs), *Ragnarok Siege Launcher* (weighted heft), *Aetherion Singularity Cannon* (oscillating magnetic rings + 4-stage beam), *Eclipse Void-Blade* (3 custom melee clips + pulsing glow) |
+| **Firearms & Bows (Total)** | **50** | 4 Endgame + 10 TAC Vault + 12 Elite + 24 real-world classics |
+| **Melee Weapons (Total)** | **21** | *Eclipse Void-Blade* + 20 hand-pixelled blades, axes & breaching tools |
 | **Combat Suits** | **12** | *Highway Scavenger Coat, Firefighter Turnout Gear, Ghillie Sniper Suit, SWAT Riot Armor, Paramedic Trauma Rig, Military CBRN Suit, GIGN Tactical Suit, Powered Exo Frame, Altyn Heavy Armor, Nightwatch Ballistic Suit, Bomb Disposal EOD-9, Bastion EOD Juggernaut* |
 | **Tactical Tools** | **14** | *MRE Ration Pack, Barbed Wire Roll, Road Flare, M67 Frag Grenade, M84 Stun Grenade, Tactical Walkie-Talkie, M18A1 Claymore, C4 Satchel Charge, Steel Caltrop Pouch, Tactical Wrist Pad, Serrated Bear Trap, Industrial Floor Saw, Thermite Breach Charge, Artillery Signal Flare* |
 | **Pets & Support** | **3** | Sable German Shepherd K9 **Rex**, **Hawkeye Recon Drone**, and **Heavy Auto-Mortar** |
@@ -87,11 +88,11 @@ Every single sprite is hand-pixelled from scratch at 2x HD and visually audited 
 
 ### Visual Showcases
 
-#### All 46 Hand-Pixelled Weapons (10 TAC Vault + 12 Elite + 24 Real-World)
-![All 46 handcrafted weapons](docs/images/weapons_showcase.png)
+#### All 50 Hand-Pixelled Weapons (4 Endgame + 10 TAC Vault + 12 Elite + 24 Real-World)
+![All 50 handcrafted weapons](docs/images/weapons_showcase.png)
 
-#### All 20 Hand-Pixelled Melee Weapons & 14 Tactical Tools
-![All 20 melee weapons and 14 tactical tools](docs/images/melee_tools_showcase.png)
+#### All 21 Hand-Pixelled Melee Weapons & 14 Tactical Tools
+![All 21 melee weapons and 14 tactical tools](docs/images/melee_tools_showcase.png)
 
 #### All 12 Realistic Combat Suits & 3 Pets / Support Units
 ![All 12 combat suits and 3 pets](docs/images/suits_pets_showcase.png)
@@ -106,6 +107,19 @@ Every single sprite is hand-pixelled from scratch at 2x HD and visually audited 
 Expand any section below to inspect every entity's final sprite, unlock day, price, absolute stats, and clean in-game description — or view the full page at **[docs/ITEMS_CATALOG.md](docs/ITEMS_CATALOG.md)**.
 
 <details open>
+<summary><strong>Custom-Animated Endgame Apex Prototypes — 5 Original Items</strong></summary>
+
+| Sprite | Name | Day | Cost | Stats | Description |
+|:---:|---|:---:|---:|---|---|
+| <img src="docs/images/sprites/items_expeghydra.png" alt="Hydra-800 Rotary Cannon" height="36"> | **Hydra-800 Rotary Cannon** | D25 | $32,000 | DMG **11.5** · CAP **240** · RPM **2600.0** · PEN **210.0** | Six-barrel underslung industrial rotary cannon with reciprocating drive and heat-blued barrels. Unleashes 2,600 RPM of sustained lead. |
+| <img src="docs/images/sprites/items_expegvalkyrie.png" alt="Valkyrie Arc-Bow" height="36"> | **Valkyrie Arc-Bow** | D28 | $39,500 | DMG **18.5** · CAP **1** · RPM **165.0** · PEN **420.0** | Matte-obsidian electromagnetic warbow with flexing arc limbs. Accelerates tungsten-plasma lances straight through armored waves. |
+| <img src="docs/images/sprites/items_expegragnarok.png" alt="Ragnarok Siege Launcher" height="36"> | **Ragnarok Siege Launcher** | D30 | $44,000 | DMG **950.0** · CAP **1** · RPM **72.0** · PEN **550.0** | Shoulder-fired dual-rail siege launcher armed with an oversized tandem thermobaric warhead built to vaporize heavy bosses. |
+| <img src="docs/images/sprites/items_expegaetherion.png" alt="Aetherion Singularity Cannon" height="36"> | **Aetherion Singularity Cannon** | D32 | $48,000 | DMG **38.0** · CAP **120** · RPM **480.0** · PEN **650.0** | Vault Site-09's forbidden Anomaly-00 particle beam cannon with oscillating magnetic rings and four-stage overload discharge. |
+| <img src="docs/images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance. |
+
+</details>
+
+<details>
 <summary><strong>Real-World Firearms — 24 New Weapons</strong></summary>
 
 | Sprite | Name | Day | Cost | Stats | Description |
@@ -200,6 +214,7 @@ Expand any section below to inspect every entity's final sprite, unlock day, pri
 | <img src="docs/images/sprites/items_exprwsledge.png" alt="Sledgehammer" height="36"> | **Sledgehammer** | D10 | $3,400 | DMG **36.0** · RNG **0.72** · KB **310.0** | Twelve-pound cast-iron octagonal demolition hammer on a long hickory handle. Crushes armor and launches swarms backward. |
 | <img src="docs/images/sprites/items_exprwkatana.png" alt="Shirasaya Katana" height="36"> | **Shirasaya Katana** | D15 | $8,900 | DMG **42.0** · RNG **0.98** · KB **52.0** | Mirror-polished curved steel katana fitted in clean pale magnolia wood. Effortless balance and lethal slashing speed. |
 | <img src="docs/images/sprites/items_exprwnaginata.png" alt="Naginata" height="36"> | **Naginata** | D14 | $6,200 | DMG **34.0** · RNG **1.15** · KB **72.0** | Long lacquered walnut polearm tipped with a curved steel blade. Sweeps crowds back from well behind the front line. |
+| <img src="docs/images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance. |
 
 </details>
 

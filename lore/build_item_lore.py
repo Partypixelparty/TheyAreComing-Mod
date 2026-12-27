@@ -213,6 +213,30 @@ LORE = {
     },
 
     # =========================================================================
+    # 5 ORIGINAL CUSTOM-ANIMATED ENDGAME ITEMS (Vault Site-09 Apex Prototypes)
+    # =========================================================================
+    "items/expeghydra": {
+        "faction": "TAC Vault", "origin": "Endgame Prototype",
+        "desc": "Six-barrel underslung industrial rotary cannon with reciprocating drive and heat-blued barrels. Unleashes 2,600 RPM of sustained lead.",
+    },
+    "items/expegvalkyrie": {
+        "faction": "TAC Vault", "origin": "Endgame Prototype",
+        "desc": "Matte-obsidian electromagnetic warbow with flexing arc limbs. Accelerates tungsten-plasma lances straight through armored waves.",
+    },
+    "items/expegragnarok": {
+        "faction": "TAC Vault", "origin": "Endgame Prototype",
+        "desc": "Shoulder-fired dual-rail siege launcher armed with an oversized tandem thermobaric warhead built to vaporize heavy bosses.",
+    },
+    "items/expegaetherion": {
+        "faction": "TAC Vault", "origin": "Anomaly-00 Apex",
+        "desc": "Vault Site-09's forbidden Anomaly-00 particle beam cannon with oscillating magnetic rings and four-stage overload discharge.",
+    },
+    "items/expegeclipse": {
+        "faction": "TAC Vault", "origin": "Anomaly-00 Apex",
+        "desc": "Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance.",
+    },
+
+    # =========================================================================
     # 20 HAND-PIXELLED MELEE WEAPONS (8 Elite + 12 Real-World)
     # =========================================================================
     "items/exppryking": {

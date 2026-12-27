@@ -238,8 +238,26 @@ ELITE_WEAPONS = [
        (1.0, 0.54, 0.18, 1.0), (1.0, 0.40, 0.12, 0.55), (0.86, 0.40, 0.34, 1.0),
        damage=44.0, recoil=14.0, shakePower=3.2, capacity=4, automatic=0, reloadTime=5.4, rpm=120.0,
        penetration=320.0, stoppingPower=360.0, burstCount=0, damageRange=28.0),
+
+    # --- 4 Brand-New Original Custom-Animated Endgame Weapons (Native TAC Density) ---
+    _w("eghydra", "minigun", "Hydra-800 Rotary Cannon", "lmg", "minigun", 32000, 25, 13.5, 1.25, 1.30,
+       (1.0, 0.72, 0.30, 1.0), (1.0, 0.54, 0.18, 0.52), (0.98, 0.82, 0.42, 1.0),
+       damage=11.5, recoil=-2.5, shakePower=1.35, capacity=240, automatic=1, reloadTime=5.4, rpm=2600.0,
+       penetration=210.0, stoppingPower=155.0, burstCount=0, damageRange=22.0),
+    _w("egvalkyrie", "bow3", "Valkyrie Arc-Bow", "bow", "helios", 39500, 28, 2.8, 1.35, 1.35,
+       (0.46, 0.90, 1.0, 1.0), (0.34, 0.80, 0.98, 0.52), (0.58, 0.94, 1.0, 1.0),
+       damage=18.5, recoil=5.5, shakePower=0.45, capacity=1, automatic=0, reloadTime=3.9, rpm=165.0,
+       penetration=420.0, stoppingPower=180.0, burstCount=0, damageRange=32.0),
+    _w("egragnarok", "rpg7", "Ragnarok Siege Launcher", "launcher", "rocket", 44000, 30, 11.0, 1.25, 1.30,
+       (1.0, 0.58, 0.22, 1.0), (1.0, 0.42, 0.14, 0.58), (0.88, 0.44, 0.34, 1.0),
+       damage=950.0, recoil=22.0, shakePower=2.8, capacity=1, automatic=0, reloadTime=5.2, rpm=72.0,
+       penetration=550.0, stoppingPower=420.0, burstCount=0, damageRange=30.0),
+    _w("egaetherion", "pir4", "Aetherion Singularity Cannon", "rifle", "hyperion", 48000, 32, 9.6, 1.25, 1.30,
+       (0.76, 0.56, 1.0, 1.0), (0.52, 0.86, 1.0, 0.56), (0.76, 0.62, 1.0, 1.0),
+       damage=38.0, recoil=4.2, shakePower=0.40, capacity=120, automatic=1, reloadTime=5.0, rpm=480.0,
+       penetration=650.0, stoppingPower=190.0, burstCount=0, damageRange=26.0),
 ]
-assert len(ELITE_WEAPONS) == 36
+assert len(ELITE_WEAPONS) == 40
 
 # ---------------------------------------------------------------------------
 # 20 Hand-Pixelled Melee Weapons (8 Elite + 12 Real-World) — ABSOLUTE (dmg, rng, kb)
@@ -267,8 +285,10 @@ ELITE_MELEE = [
     ("rwsledge",   "waraxe",        "Sledgehammer",            "melee_blunt", 3400, 10, (36.0, 0.72, 310.0)),
     ("rwkatana",   "japanesesword", "Shirasaya Katana",        "melee_slash", 8900, 15, (42.0, 0.98,  52.0)),
     ("rwnaginata", "spear",         "Naginata",                "melee_slash", 6200, 14, (34.0, 1.15,  72.0)),
+    # 1 Brand-New Original Custom-Animated Endgame Melee Weapon
+    ("egeclipse",  "lightsaber",    "Eclipse Void-Blade",      "melee_energy",46000,34, (72.0, 1.35, 210.0)),
 ]
-assert len(ELITE_MELEE) == 20
+assert len(ELITE_MELEE) == 21
 
 # ---------------------------------------------------------------------------
 # 12 Hand-Crafted Combat Suits (6 Elite + 6 Real-World) — ABSOLUTE (arm, str, spd, kick, vres)

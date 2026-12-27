@@ -2135,10 +2135,10 @@ public class ModOverlayService extends Service {
 
         addCodexCard(
                 "FILE 03 // FIELD ARSENAL",
-                "95 Hand-Crafted Weapons, Melee, Suits & Gear",
-                "• VAULT SITE-09: 10 TAC prototypes, Obsidian Resonance Blade, Powered Exo Frame, Bastion EOD, Hawkeye Recon Drone & Heavy Auto-Mortar.\n"
-                        + "• REAL-WORLD FIREARMS: Colt Python, Beretta M9A3, USP .45, Skorpion, MP7A1, UMP-45, PPSh-41, SKS, Lee-Enfield, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37, Winchester 1887, Saiga-12K, RPD, MG3, SVD Dragunov, CheyTac M200 & M202 FLASH.\n"
-                        + "• MELEE, SUITS & TOOLS: 20 hand-pixelled melee blades/tools, 12 real-world & tactical suits (Firefighter, Ghillie, Paramedic, GIGN, Altyn, EOD-9), 14 field tools & K9 Rex.",
+                "100 Hand-Crafted Weapons, Melee, Suits & Gear",
+                "• APEX ENDGAME (5 Custom-Animated): Aetherion Singularity Cannon, Valkyrie Arc-Bow, Hydra-800 Rotary Cannon, Ragnarok Siege Launcher & Eclipse Void-Blade.\n"
+                        + "• VAULT SITE-09: 10 TAC prototypes, Obsidian Resonance Blade, Powered Exo Frame, Bastion EOD, Hawkeye Recon Drone & Heavy Auto-Mortar.\n"
+                        + "• REAL-WORLD ARSENAL: 24 real-world firearms, 20 melee weapons, 12 combat suits (Firefighter, Ghillie, Paramedic, GIGN, Altyn, EOD-9), 14 field tools & K9 Rex.",
                 0xFFF0B050
         );
 

@@ -1055,7 +1055,29 @@ def main():
         "items/exprwm200":     {5: "rwm200_body.png", 8: "rwm200_mag.png", 151: "rwm200_shell.png"},
         "items/exprwm202":     {24: "rwm202_body.png", 163: "rwm202_shell.png"},
     }
-    for dmap in (W_ELITE, W_RW):
+    # 4 New Endgame Firearms + 1 Endgame Melee (native TAC PPU=16 pixel density, zero mixels)
+    W_EG = {
+        "items/expegaetherion": {
+            85: "eg_aetherion_body.png", 114: "eg_aetherion_part2.png", 62: "eg_aetherion_part3.png",
+            72: "eg_aetherion_part4.png", 73: "eg_aetherion_last.png", 80: "eg_aetherion_chg3.png",
+            105: "eg_aetherion_chg4.png", 161: "eg_aetherion_mag.png",
+        },
+        "items/expegvalkyrie": {
+            82: "eg_valkyrie_top.png", 77: "eg_valkyrie_bottom.png", 89: "eg_valkyrie_main.png",
+            103: "eg_valkyrie_string.png", 107: "eg_valkyrie_arrow.png", 94: "eg_valkyrie_icon.png",
+            163: "eg_valkyrie_shell.png",
+        },
+        "items/expeghydra": {
+            153: "eg_hydra_body.png", 10: "eg_hydra_cock.png", 23: "eg_hydra_mag.png", 138: "eg_hydra_shell.png",
+        },
+        "items/expegragnarok": {
+            130: "eg_ragnarok_body.png", 55: "eg_ragnarok_proj.png", 34: "eg_ragnarok_shell.png",
+        },
+        "items/expegeclipse": {
+            152: "eg_eclipse_152.png",
+        },
+    }
+    for dmap in (W_ELITE, W_RW, W_EG):
         for rk, sps in dmap.items():
             for fn in sps.values():
                 assert os.path.exists(os.path.join(OUT_DIR, fn)), f"missing sprite {fn}"

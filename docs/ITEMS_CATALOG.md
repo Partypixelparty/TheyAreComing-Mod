@@ -1,8 +1,20 @@
-# Re-TAC — Complete 106-Entity Arsenal & Bestiary Catalog
+# Re-TAC — Complete 111-Entity Arsenal & Bestiary Catalog
 
-Every custom firearm, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v13`). Every single sprite is hand-pixelled from scratch at 2x HD to match the original mil-spec art style of *They Are Coming*, paired with custom bullet casings, dedicated animations, FMOD-verified audio, and from-scratch absolute stats.
+Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v14`).
 
 > Back to [README.md](../README.md) · Read the full [Re-TAC World Lore Bible](../lore/LORE_BIBLE.md)
+
+---
+
+## 0. Custom-Animated Endgame Apex Prototypes (5 Original Items)
+
+| Sprite | Name | Day | Cost | Stats | Description |
+|:---:|---|:---:|---:|---|---|
+| <img src="images/sprites/items_expeghydra.png" alt="Hydra-800 Rotary Cannon" height="36"> | **Hydra-800 Rotary Cannon** | D25 | $32,000 | DMG **11.5** · CAP **240** · RPM **2600.0** · PEN **210.0** | Six-barrel underslung industrial rotary cannon with reciprocating drive and heat-blued barrels. Unleashes 2,600 RPM of sustained lead. |
+| <img src="images/sprites/items_expegvalkyrie.png" alt="Valkyrie Arc-Bow" height="36"> | **Valkyrie Arc-Bow** | D28 | $39,500 | DMG **18.5** · CAP **1** · RPM **165.0** · PEN **420.0** | Matte-obsidian electromagnetic warbow with flexing arc limbs. Accelerates tungsten-plasma lances straight through armored waves. |
+| <img src="images/sprites/items_expegragnarok.png" alt="Ragnarok Siege Launcher" height="36"> | **Ragnarok Siege Launcher** | D30 | $44,000 | DMG **950.0** · CAP **1** · RPM **72.0** · PEN **550.0** | Shoulder-fired dual-rail siege launcher armed with an oversized tandem thermobaric warhead built to vaporize heavy bosses. |
+| <img src="images/sprites/items_expegaetherion.png" alt="Aetherion Singularity Cannon" height="36"> | **Aetherion Singularity Cannon** | D32 | $48,000 | DMG **38.0** · CAP **120** · RPM **480.0** · PEN **650.0** | Vault Site-09's forbidden Anomaly-00 particle beam cannon with oscillating magnetic rings and four-stage overload discharge. |
+| <img src="images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance. |
 
 ---
 
@@ -97,6 +109,7 @@ Every custom firearm, melee weapon, combat suit, tactical tool, companion, and z
 | <img src="images/sprites/items_exprwsledge.png" alt="Sledgehammer" height="36"> | **Sledgehammer** | D10 | $3,400 | DMG **36.0** · RNG **0.72** · KB **310.0** | Twelve-pound cast-iron octagonal demolition hammer on a long hickory handle. Crushes armor and launches swarms backward. |
 | <img src="images/sprites/items_exprwkatana.png" alt="Shirasaya Katana" height="36"> | **Shirasaya Katana** | D15 | $8,900 | DMG **42.0** · RNG **0.98** · KB **52.0** | Mirror-polished curved steel katana fitted in clean pale magnolia wood. Effortless balance and lethal slashing speed. |
 | <img src="images/sprites/items_exprwnaginata.png" alt="Naginata" height="36"> | **Naginata** | D14 | $6,200 | DMG **34.0** · RNG **1.15** · KB **72.0** | Long lacquered walnut polearm tipped with a curved steel blade. Sweeps crowds back from well behind the front line. |
+| <img src="images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance. |
 
 ---
 

@@ -35,6 +35,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import expansion_common as C  # noqa: E402
 import gen_custom_items as TAC  # noqa: E402
+import gen_endgame_anims as EGA  # noqa: E402
 
 OUT_ROOT = os.path.join(C.ROOT, "mod_build", "custom_assets")
 OUT_DATA = os.path.join(OUT_ROOT, "assets", "bin", "Data")
@@ -263,6 +264,7 @@ class Builder:
         self.orig_deps = list(self.rm["m_DependentAssets"])
         self.ext_index = {e.path: i + 1 for i, e in enumerate(self.ggm_sf.externals)}
         self.template_ext = self.ggm_sf.externals[0]
+        self.custom_clip_deps = {}  # new_ac_hex -> [(orig_clip_hex, new_clip_hex), ...]
         self.added_fids = {}
         self.manifest = []
         self.audio_meta = json.load(open(os.path.join(C.AUDIO_DIR, "audio_manifest.json"), encoding="utf-8"))
@@ -517,6 +519,15 @@ class Builder:
         ac["m_TOS"] = tos
         ac_obj.save_typetree(ac)
         h = hexid("anim:" + go_name)
+        # Endgame animated guns: attach custom-keyframed m_DenseClip Idle animation!
+        res_suffix = go_name.lower()
+        custom_idle = EGA.build_gun_idle_clip(self.b, hexid, self.write, res_suffix)
+        if custom_idle:
+            for e in sf.externals:
+                if e.path == EGA.GUN_IDLE_HEX:
+                    e.path = custom_idle
+            self.custom_clip_deps[h] = [(EGA.GUN_IDLE_HEX, custom_idle)]
+            print(f"   + custom animated Idle clip -> {custom_idle[:8]} ({res_suffix})")
         self.write(h, sf.save())
         return h
 
@@ -534,6 +545,19 @@ class Builder:
                         d["m_Speed"] = float(d["m_Speed"] * speed_scale)
         ac_obj.save_typetree(ac)
         h = hexid(f"anim:{go_name}:{idx}")
+        # Endgame Eclipse Void-Blade: replace all 3 Lightsaber clips with bespoke custom-keyframed animations!
+        if go_name.lower() == "expegeclipse" and idx == 0:
+            # Build dedicated custom swing audio clip for EclipseAttack's PlayOneShot event
+            ls_atk_env, ls_atk_sf = self.b.load(EGA.LS_ATTACK_HEX)
+            orig_swing_audio = ls_atk_sf.externals[0].path
+            atk_aud_hex, _, _ = self.build_audio_clip(orig_swing_audio, "melee_energy", go_name, slot_idx=9)
+            clip_remap = EGA.build_eclipse_clips(self.b, hexid, self.write, atk_aud_hex)
+            for e in sf.externals:
+                if e.path in clip_remap:
+                    e.path = clip_remap[e.path]
+            deps_list = list(clip_remap.items()) + [(orig_swing_audio, atk_aud_hex)]
+            self.custom_clip_deps[h] = deps_list
+            print(f"   + 3 custom Eclipse Void-Blade clips + swing SFX wired -> {h[:8]}")
         self.write(h, sf.save())
         return h
 
@@ -736,6 +760,12 @@ class Builder:
             nfid = self.ensure_ext(new_ep, self.ext_index.get(orig_ep))
             if orig_ep in self.ext_index:
                 remap[self.ext_index[orig_ep]] = nfid
+            # Register any custom AnimationClips (and clip audio) attached to this AnimatorController
+            for orig_ch, new_ch in self.custom_clip_deps.get(new_ep, []):
+                cfid = self.ensure_ext(new_ch, self.ext_index.get(orig_ch))
+                if orig_ch in self.ext_index:
+                    remap[self.ext_index[orig_ch]] = cfid
+                extra_deps.setdefault(fid_pref, []).append({"m_FileID": cfid, "m_PathID": 1})
 
         info["deps_added"] = self.clone_deps({base_item_fid, base_prefab_fid}, remap, extra_deps)
         info["item_file"], info["prefab_file"] = new_item, new_prefab
@@ -858,6 +888,12 @@ class Builder:
             nfid = self.ensure_ext(new_ep, self.ext_index.get(orig_ep))
             if orig_ep in self.ext_index:
                 remap[self.ext_index[orig_ep]] = nfid
+            # Register any custom AnimationClips (and clip audio) attached to this AnimatorController
+            for orig_ch, new_ch in self.custom_clip_deps.get(new_ep, []):
+                cfid = self.ensure_ext(new_ch, self.ext_index.get(orig_ch))
+                if orig_ch in self.ext_index:
+                    remap[self.ext_index[orig_ch]] = cfid
+                extra_deps.setdefault(fid_pref, []).append({"m_FileID": cfid, "m_PathID": 1})
 
         n = self.clone_deps({base_fid}, remap, extra_deps)
         z_key = f"zombies/{res_suffix}"
@@ -1096,6 +1132,20 @@ def main():
                 n += 1
                 info["stats"] = {"damage": round(dmg_abs, 1), "range": round(rng_abs, 2), "knockback": round(kb_abs, 1)}
             assert n == 1, f"melee MB count {n}"
+            # Eclipse Void-Blade: tint Glow SpriteRenderer & Point Light to crimson-violet!
+            if res_suffix == "expegeclipse":
+                objs_m = {o.path_id: o for o in env.objects}
+                for o in env.objects:
+                    if o.type.name == "SpriteRenderer":
+                        tt = o.read_typetree()
+                        gn = objs_m[tt["m_GameObject"]["m_PathID"]].read_typetree()["m_Name"]
+                        if gn == "Glow":
+                            tt["m_Color"] = {"r": 0.86, "g": 0.24, "b": 0.56, "a": 0.62}
+                            o.save_typetree(tt)
+                    elif o.type.name == "Light":
+                        tt = o.read_typetree()
+                        tt["m_Color"] = {"r": 0.88, "g": 0.26, "b": 0.58, "a": 1.0}
+                        o.save_typetree(tt)
 
         B.build(
             category="melee", cat_prefix="meleeweapons", res_suffix=res_suffix, go_name=go_name,
@@ -1283,13 +1333,13 @@ def main():
     counts = {}
     for m in B.manifest:
         counts[m["category"]] = counts.get(m["category"], 0) + 1
-    exp_counts = {"weapon": 46, "melee": 20, "suit": 12, "tool": 14, "pet": 3, "zombie": 11}
+    exp_counts = {"weapon": 50, "melee": 21, "suit": 12, "tool": 14, "pet": 3, "zombie": 11}
     assert counts == exp_counts, counts
     total = sum(os.path.getsize(os.path.join(OUT_DATA, f)) for f in os.listdir(OUT_DATA))
     print(f"OK globalgamemanagers {len(ggm_out)} B, {len(csf.externals)} externals, {len(keys)} container keys")
     print(f"OK {len(B.manifest)} HAND-CRAFTED RE-TAC entities {counts}; {len(os.listdir(OUT_DATA))} files, {total / 1e6:.1f} MB")
     print(f"OK atlases: {len(w_hex)} weapon + {len(t_hex)} tools + {len(pb_hex)} playerbody + {len(dc_hex)} dogclaf")
-    print("OK AUDIT PASSED: 0 naming mismatches, 0 vanilla audio/animator leaks, all 106 entities verified!")
+    print("OK AUDIT PASSED: 0 naming mismatches, 0 vanilla audio/animator leaks, all 111 entities verified!")
     with open(os.path.join(OUT_ROOT, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(B.manifest, f, indent=1)
 

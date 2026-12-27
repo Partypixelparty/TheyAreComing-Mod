@@ -54,10 +54,11 @@ Every morning you hold the barricade, the old relay dish on the orphanage roof d
 
 ---
 
-## 4. The 106-Entity Hand-Crafted Roster
+## 4. The 111-Entity Hand-Crafted Roster
 
-- **46 Firearms & Bows:** 10 TAC Vault prototypes + 12 Elite tactical arms + 24 iconic real-world firearms (*Colt Python .357, Beretta M9A3, USP .45 Tactical, Skorpion vz. 61, MP7A1, UMP-45, PPSh-41, SKS Carbine, Lee-Enfield No.4, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37 Trench, Winchester 1887, Saiga-12K Tactical, RPD Machine Gun, MG3, SVD Dragunov, CheyTac M200, M202 FLASH*).
-- **20 Hand-Pixelled Melee Weapons:** From everyday rescue tools (*Heavy Prybar, Aluminum Bat, Fireman's Halligan, Fire Axe, Bolt Cutters, Sledgehammer*) and military steel (*Ka-Bar USMC, Combat E-Tool, Kukri Machete, Ice Axe, Trench Mace*) to masterwork blades (*Shirasaya Katana, Naginata, Crimson Odachi, Obsidian Resonance Blade, Steel Halberd*).
+- **5 Custom-Animated Endgame Apex Prototypes (Days 25–34):** Built on true native `PPU=16` pixel density with bespoke Unity `AnimationClip`s (`m_DenseClip`) — *Hydra-800 Rotary Cannon* (reciprocating drive & 2,600 RPM), *Valkyrie Arc-Bow* (flexing electromagnetic limbs), *Ragnarok Siege Launcher* (weighted shoulder-heft tandem warhead), *Aetherion Singularity Cannon* (oscillating magnetic rings & 4-stage Anomaly-00 overload beam), and *Eclipse Void-Blade* (custom 3-clip hover idle, draw flourish & overhead cleave).
+- **50 Firearms & Bows:** 10 TAC Vault prototypes + 12 Elite tactical arms + 24 iconic real-world firearms + 4 custom-animated endgame weapons.
+- **21 Hand-Pixelled Melee Weapons:** Everyday rescue tools, military steel, masterwork blades, and the custom-animated *Eclipse Void-Blade*.
 - **12 Combat Suits:** Grounded civilian, emergency, and military protection — *Highway Scavenger Coat, Firefighter Turnout Gear, Ghillie Sniper Suit, SWAT Riot Armor, Paramedic Trauma Rig, Military CBRN Suit, GIGN Tactical Suit, Powered Exo Frame, Altyn Heavy Armor, Nightwatch Ballistic Suit, Bomb Disposal EOD-9*, and *Bastion EOD Juggernaut*.
 - **14 Tactical Tools & 3 Pets/Support Units:** *MRE Ration Pack, Barbed Wire Roll, Road Flare, M67 Frag Grenade, M84 Stun Grenade, Tactical Walkie-Talkie, M18A1 Claymore, C4 Satchel Charge, Steel Caltrop Pouch, Tactical Wrist Pad, Serrated Bear Trap, Industrial Floor Saw, Thermite Breach Charge, Artillery Signal Flare*, plus *Rex* (German Shepherd K9), *Hawkeye Recon Drone*, and *Heavy Auto-Mortar*.
 

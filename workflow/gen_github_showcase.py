@@ -86,6 +86,11 @@ ELITE_WEAPON_PARTS = {
     "items/exprwsvd":      ["rwsvd_body", "rwsvd_mag", "rwsvd_shell"],
     "items/exprwm200":     ["rwm200_body", "rwm200_mag", "rwm200_shell"],
     "items/exprwm202":     ["rwm202_body", "rwm202_shell"],
+    # 4 Custom-Animated Native-Density Endgame Firearms
+    "items/expeghydra":    ["eg_hydra_body", "eg_hydra_mag", "eg_hydra_shell"],
+    "items/expegvalkyrie": ["eg_valkyrie_icon", "eg_valkyrie_arrow"],
+    "items/expegragnarok": ["eg_ragnarok_body", "eg_ragnarok_proj"],
+    "items/expegaetherion":["eg_aetherion_body", "eg_aetherion_part4", "eg_aetherion_mag"],
 }
 
 
@@ -232,7 +237,7 @@ def export_all_sprites(manifest, smap):
         im.save(out_path, optimize=True)
         saved[rk] = f"docs/images/sprites/{slug}.png"
 
-    assert len(saved) == 106, f"expected 106 exported sprites, got {len(saved)}"
+    assert len(saved) == 111, f"expected 111 exported sprites, got {len(saved)}"
     print(f"OK exported all {len(saved)} individual sprites -> {SPRITES_OUT}")
     return saved
 
@@ -248,7 +253,7 @@ def render_weapons_showcase(manifest):
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
-    d.text((pad, 13), "All 46 Hand-Pixelled Weapons (10 TAC Vault + 12 Elite + 24 Real-World)", font=font(23), fill=TXT)
+    d.text((pad, 13), "All 50 Hand-Pixelled Weapons (10 TAC + 12 Elite + 24 Real-World + 4 Endgame)", font=font(21), fill=TXT)
     d.text((pad, 44), "100% original 2x HD pixel art • Custom magazines & casings • Hand-tuned absolute stats & FX", font=font(13), fill=MINT)
 
     for idx, m in enumerate(weapons):
@@ -292,7 +297,7 @@ def render_melee_tools_showcase(manifest, smap):
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
-    d.text((pad, 13), "20 Hand-Pixelled Melee Weapons & 14 Tactical Tools (2x HD)", font=font(23), fill=TXT)
+    d.text((pad, 13), "21 Hand-Pixelled Melee Weapons & 14 Tactical Tools (Incl. Eclipse Void-Blade)", font=font(22), fill=TXT)
     d.text((pad, 44), "Real-world blades, breaching gear, grenades, mines, rations & traps • Custom SFX", font=font(13), fill=MINT)
 
     for idx, m in enumerate(items):
@@ -421,11 +426,11 @@ def render_banner():
         d.line([(0, y), (W, y)], fill=(18, 24, 34))
 
     picks = [
+        (C.ELITE_SPRITE_DIR, "eg_hydra_body.png"),
+        (C.ELITE_SPRITE_DIR, "eg_ragnarok_body.png"),
+        (C.ELITE_SPRITE_DIR, "eg_valkyrie_icon.png"),
         (C.ELITE_SPRITE_DIR, "rwm200_body.png"),
         (C.SPRITE_DIR, "tacrail_body.png"),
-        (C.ELITE_SPRITE_DIR, "rwspas12_body.png"),
-        (C.ELITE_SPRITE_DIR, "rwfnfal_body.png"),
-        (C.ELITE_SPRITE_DIR, "rwm202_body.png"),
     ]
     y = 22
     x0 = 758
@@ -433,10 +438,10 @@ def render_banner():
         im = Image.open(os.path.join(folder, fn)).convert("RGBA")
         im = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
         img.alpha_composite(im, (x0 + (i % 2) * 24, y))
-        y += im.height + 16
+        y += im.height + 14
 
     mx = 1138
-    for fn in ("exprwfireaxe_141.png", "exprwkatana_125.png"):
+    for fn in ("eg_eclipse_152.png", "exprwfireaxe_141.png"):
         im = Image.open(os.path.join(C.ELITE_SPRITE_DIR, fn)).convert("RGBA")
         im = im.resize((im.width * 5, im.height * 5), Image.NEAREST)
         img.alpha_composite(im, (mx, 56))
@@ -447,15 +452,15 @@ def render_banner():
 
     d.text((54, 40), "THEY ARE COMING 1.30.1  //  MOD & EXPANSION", font=font(18), fill=MINT)
     d.text((52, 72), "Re-TAC", font=font(82), fill=RED)
-    d.text((54, 172), "106 Hand-Crafted Entities  •  11 Realistic Zombies  •  Cinematic Intro", font=font(16), fill=CYAN)
-    d.text((54, 206), "46 firearms & bow  |  20 melee  |  12 suits  |  14 tools  |  3 pets  |  11 zombies", font=font(13), fill=DIM)
-    d.text((54, 232), "68 runtime ARM64 patches  |  37 live toggles  |  In-game Field Codex", font=font(14), fill=DIM)
+    d.text((54, 172), "111 Hand-Crafted Entities  •  5 Animated Endgame  •  11 Zombies", font=font(16), fill=CYAN)
+    d.text((54, 206), "50 firearms & bows  |  21 melee  |  12 suits  |  14 tools  |  3 pets  |  11 zombies", font=font(13), fill=DIM)
+    d.text((54, 232), "68 runtime ARM64 patches  |  37 live toggles  |  Custom Unity AnimationClips", font=font(14), fill=DIM)
 
     d.rounded_rectangle([54, 282, 304, 326], radius=8, fill=(29, 77, 60), outline=GREEN, width=2)
-    d.text((74, 294), "v1.30.1-v13  |  arm64", font=font(17), fill=TXT)
+    d.text((74, 294), "v1.30.1-v14  |  arm64", font=font(17), fill=TXT)
 
-    d.rounded_rectangle([320, 282, 622, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
-    d.text((340, 294), "100% Hand-Pixelled 2x HD", font=font(17), fill=TXT)
+    d.rounded_rectangle([320, 282, 636, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
+    d.text((340, 294), "Custom Animated Endgame", font=font(17), fill=TXT)
 
     d.text((54, 368), "Developed & maintained by Partypixelparty", font=font(18), fill=AMBER)
 
@@ -501,12 +506,12 @@ def render_menu_preview(audio_count: int):
         y += 6
 
     rx = 516
-    d.text((rx, 42), "Re-TAC v13 Expansion", font=font(28), fill=TXT)
-    d.text((rx, 82), "106 hand-pixelled entities crafted from scratch to match the", font=f_t, fill=DIM)
-    d.text((rx, 104), "exact mil-spec look, balance, and feel of They Are Coming.", font=f_t, fill=DIM)
+    d.text((rx, 42), "Re-TAC v14 Expansion", font=font(28), fill=TXT)
+    d.text((rx, 82), "111 hand-pixelled entities including 5 brand-new custom-animated", font=f_t, fill=DIM)
+    d.text((rx, 104), "endgame prototypes built at true native PPU=16 pixel density.", font=f_t, fill=DIM)
     rows = [
-        ("Firearms & Bow", 46, (236, 132, 52)),
-        ("Melee Weapons", 20, (200, 206, 216)),
+        ("Firearms & Bows", 50, (236, 132, 52)),
+        ("Melee Weapons", 21, (200, 206, 216)),
         ("Tactical Tools", 14, GREEN),
         ("Combat Suits", 12, (110, 160, 240)),
         ("Outbreak Zombies", 11, RED),
@@ -523,12 +528,12 @@ def render_menu_preview(audio_count: int):
         y += 42
 
     d.line([(rx, y + 8), (W - 36, y + 8)], fill=LINE, width=2)
-    d.text((rx, y + 24), "What's New in v13", font=font(20), fill=AMBER)
+    d.text((rx, y + 24), "What's New in v14", font=font(20), fill=AMBER)
     notes = [
-        "+50 brand-new real-world firearms, melee, suits & tactical tools",
-        "11 realistic, gritty, lore-integrated zombies (zero neon blocks)",
+        "5 original custom-animated Endgame items (bespoke Unity AnimationClips)",
+        "Native PPU=16 pixel density & matte dark TAC palette (zero mixels)",
+        "+50 real-world items + 11 realistic gritty zombies (zero neon blocks)",
         "Short 5.6s cinematic pixel-art Re-TAC intro with authentic TAC font",
-        "Clean item names & lore descriptions (zero sector/faction prefixes)",
     ]
     for i, n in enumerate(notes):
         d.text((rx + 10, y + 58 + i * 26), "• " + n, font=f_t, fill=DIM)
@@ -587,9 +592,10 @@ def build_table(items, sprite_rel, is_zombie=False):
 
 def write_catalog_and_readme(manifest, sprite_rel, audio_count):
     tac_set = {"items/" + k for k in C.TAC_KEYS}
+    eg_items = [m for m in manifest if m["res_key"].startswith("items/expeg")]
     tac_weapons = [m for m in manifest if m["res_key"] in tac_set]
     rw_weapons = [m for m in manifest if m["category"] == "weapon" and m["res_key"].startswith("items/exprw")]
-    elite_weapons = [m for m in manifest if m["category"] == "weapon" and m["res_key"] not in tac_set and not m["res_key"].startswith("items/exprw")]
+    elite_weapons = [m for m in manifest if m["category"] == "weapon" and m["res_key"] not in tac_set and not m["res_key"].startswith("items/exprw") and not m["res_key"].startswith("items/expeg")]
     melee = [m for m in manifest if m["category"] == "melee"]
     suits = [m for m in manifest if m["category"] == "suit"]
     tools = [m for m in manifest if m["category"] == "tool"]
@@ -598,11 +604,17 @@ def write_catalog_and_readme(manifest, sprite_rel, audio_count):
 
     sprite_rel_docs = {k: v.replace("docs/", "") for k, v in sprite_rel.items()}
 
-    catalog = f"""# Re-TAC — Complete 106-Entity Arsenal & Bestiary Catalog
+    catalog = f"""# Re-TAC — Complete 111-Entity Arsenal & Bestiary Catalog
 
-Every custom firearm, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v13`). Every single sprite is hand-pixelled from scratch at 2x HD to match the original mil-spec art style of *They Are Coming*, paired with custom bullet casings, dedicated animations, FMOD-verified audio, and from-scratch absolute stats.
+Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v14`).
 
 > Back to [README.md](../README.md) · Read the full [Re-TAC World Lore Bible](../lore/LORE_BIBLE.md)
+
+---
+
+## 0. Custom-Animated Endgame Apex Prototypes (5 Original Items)
+
+{build_table(eg_items, sprite_rel_docs)}
 
 ---
 
@@ -660,15 +672,15 @@ Every custom firearm, melee weapon, combat suit, tactical tool, companion, and z
     readme = f"""![They Are Coming: Re-TAC Banner](docs/images/banner.png)
 
 <p align="center">
-  <strong>They Are Coming: Re-TAC</strong> — A massive 106-entity handcrafted content expansion, runtime ARM64 mod menu, world lore overhaul, and cinematic pixel-art startup intro for <strong>They Are Coming: Zombie Defense 1.30.1</strong> (Android <code>arm64-v8a</code>).
+  <strong>They Are Coming: Re-TAC</strong> — A massive 111-entity handcrafted content expansion (including 5 original custom-animated Endgame prototypes), runtime ARM64 mod menu, world lore overhaul, and cinematic pixel-art startup intro for <strong>They Are Coming: Zombie Defense 1.30.1</strong> (Android <code>arm64-v8a</code>).
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v13-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v14-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
-  <img src="https://img.shields.io/badge/Handcrafted%20Content-+106%20Entities-EC8434?style=flat-square" alt="Entities">
+  <img src="https://img.shields.io/badge/Handcrafted%20Content-+111%20Entities-EC8434?style=flat-square" alt="Entities">
+  <img src="https://img.shields.io/badge/Animated%20Endgame-5%20Original%20Items-B482F0?style=flat-square" alt="Endgame">
   <img src="https://img.shields.io/badge/New%20Zombies-11%20Realistic%20Types-DA4A4A?style=flat-square" alt="Zombies">
-  <img src="https://img.shields.io/badge/Runtime%20Patches-68%20ARM64-6EA0F0?style=flat-square" alt="Patches">
   <img src="https://img.shields.io/badge/License-GPL--3.0-F0B050?style=flat-square" alt="License">
 </p>
 
@@ -680,7 +692,7 @@ Every custom firearm, melee weapon, combat suit, tactical tool, companion, and z
 - [Cinematic Intro (`Re-TAC`)](#cinematic-intro-re-tac)
 - [World Lore (`Anomaly-00` & Vault Site-09)](#world-lore-anomaly-00--vault-site-09)
 - [Mod Menu & Field Codex](#mod-menu--field-codex)
-- [106 Hand-Crafted Entities](#106-hand-crafted-entities)
+- [111 Hand-Crafted Entities](#111-hand-crafted-entities)
   - [Complete Item & Zombie Tables (Sprites, Stats & Descriptions)](#complete-item--zombie-tables)
 - [Technical Architecture](#technical-architecture)
 - [Note to OnHit Studio](#note-to-onhit-studio)
@@ -730,14 +742,15 @@ When quarantine collapsed, an evacuation convoy tried to move Reedham's vault po
 
 ---
 
-## 106 Hand-Crafted Entities
+## 111 Hand-Crafted Entities
 
-Every single sprite is hand-pixelled from scratch at 2x HD and visually audited to match the grounded, borderless mil-spec look of *They Are Coming* — zero copy-pasted vanilla weapons, zero garish neon blocks, and zero bracketed sector/faction prefixes in item names or descriptions.
+Every single sprite is hand-pixelled from scratch and visually audited — including **5 completely original, custom-animated Endgame items** built at true native `PPU=16` pixel density with bespoke Unity `AnimationClip` keyframes (`m_DenseClip`), zero copy-pasted vanilla weapons, zero neon blocks, and zero bracketed prefixes.
 
 | Category | Count | Highlights |
 | --- | ---: | --- |
-| **Firearms & Bow** | **46** | 10 TAC Vault prototypes + 12 Elite arms + 24 real-world classics (*Colt Python, M9A3, USP .45, Skorpion, MP7A1, UMP-45, PPSh-41, SKS, Lee-Enfield, Winchester 1894, G36C, FN FAL, FAMAS F1, AS VAL, M14 EBR, SPAS-12, Ithaca 37, Winchester 1887, Saiga-12K, RPD, MG3, SVD Dragunov, CheyTac M200, M202 FLASH*) |
-| **Melee Weapons** | **20** | *Ka-Bar USMC, Aluminum Bat, Fireman's Halligan, Combat E-Tool, Kukri Machete, Bolt Cutters, Fire Axe, Ice Axe, Trench Mace, Sledgehammer, Shirasaya Katana, Naginata, Bowie Knife, Heavy Prybar, Anvil Sledge, Bearded Axe, Hazard Ripper Saw, Crimson Odachi, Obsidian Resonance Blade, Steel Halberd* |
+| **Animated Endgame Apex** | **5** | *Hydra-800 Rotary Cannon* (reciprocating drive), *Valkyrie Arc-Bow* (flexing limbs), *Ragnarok Siege Launcher* (weighted heft), *Aetherion Singularity Cannon* (oscillating magnetic rings + 4-stage beam), *Eclipse Void-Blade* (3 custom melee clips + pulsing glow) |
+| **Firearms & Bows (Total)** | **50** | 4 Endgame + 10 TAC Vault + 12 Elite + 24 real-world classics |
+| **Melee Weapons (Total)** | **21** | *Eclipse Void-Blade* + 20 hand-pixelled blades, axes & breaching tools |
 | **Combat Suits** | **12** | *Highway Scavenger Coat, Firefighter Turnout Gear, Ghillie Sniper Suit, SWAT Riot Armor, Paramedic Trauma Rig, Military CBRN Suit, GIGN Tactical Suit, Powered Exo Frame, Altyn Heavy Armor, Nightwatch Ballistic Suit, Bomb Disposal EOD-9, Bastion EOD Juggernaut* |
 | **Tactical Tools** | **14** | *MRE Ration Pack, Barbed Wire Roll, Road Flare, M67 Frag Grenade, M84 Stun Grenade, Tactical Walkie-Talkie, M18A1 Claymore, C4 Satchel Charge, Steel Caltrop Pouch, Tactical Wrist Pad, Serrated Bear Trap, Industrial Floor Saw, Thermite Breach Charge, Artillery Signal Flare* |
 | **Pets & Support** | **3** | Sable German Shepherd K9 **Rex**, **Hawkeye Recon Drone**, and **Heavy Auto-Mortar** |
@@ -746,11 +759,11 @@ Every single sprite is hand-pixelled from scratch at 2x HD and visually audited 
 
 ### Visual Showcases
 
-#### All 46 Hand-Pixelled Weapons (10 TAC Vault + 12 Elite + 24 Real-World)
-![All 46 handcrafted weapons](docs/images/weapons_showcase.png)
+#### All 50 Hand-Pixelled Weapons (4 Endgame + 10 TAC Vault + 12 Elite + 24 Real-World)
+![All 50 handcrafted weapons](docs/images/weapons_showcase.png)
 
-#### All 20 Hand-Pixelled Melee Weapons & 14 Tactical Tools
-![All 20 melee weapons and 14 tactical tools](docs/images/melee_tools_showcase.png)
+#### All 21 Hand-Pixelled Melee Weapons & 14 Tactical Tools
+![All 21 melee weapons and 14 tactical tools](docs/images/melee_tools_showcase.png)
 
 #### All 12 Realistic Combat Suits & 3 Pets / Support Units
 ![All 12 combat suits and 3 pets](docs/images/suits_pets_showcase.png)
@@ -765,6 +778,13 @@ Every single sprite is hand-pixelled from scratch at 2x HD and visually audited 
 Expand any section below to inspect every entity's final sprite, unlock day, price, absolute stats, and clean in-game description — or view the full page at **[docs/ITEMS_CATALOG.md](docs/ITEMS_CATALOG.md)**.
 
 <details open>
+<summary><strong>Custom-Animated Endgame Apex Prototypes — 5 Original Items</strong></summary>
+
+{build_table(eg_items, sprite_rel)}
+
+</details>
+
+<details>
 <summary><strong>Real-World Firearms — 24 New Weapons</strong></summary>
 
 {build_table(rw_weapons, sprite_rel)}

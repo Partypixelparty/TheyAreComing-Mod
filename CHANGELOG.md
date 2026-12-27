@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.30.1-v14 — 5 Original Custom-Animated Endgame Items (Native TAC Pixel Density)
+
+- **5 Completely Original, Custom-Animated Endgame Items (111 Total Entities):** Hand-pixelled from scratch at **true native `PPU=16` pixel density** (zero mixels vs. vanilla game world, matte dark *They Are Coming* palette) with **7 bespoke keyframed Unity `AnimationClip`s (`m_DenseClip`)** and never-before-used engine archetypes:
+  1. **Hydra-800 Rotary Cannon** (`minigun`, Day 25, `$32,000`): 6-barrel heat-blued rotary gatling cannon (`2,600 RPM`, `240` cap) with custom animated reciprocating drive & idle engine thrum (`HydraIdle`).
+  2. **Valkyrie Arc-Bow** (`bow3`, Day 28, `$39,500`): Matte-obsidian & bronze electromagnetic warbow firing piercing tungsten-plasma lances (non-explosive) with custom flexing magnetic limb animation (`ValkyrieIdle`).
+  3. **Ragnarok Siege Launcher** (`rpg7`, Day 30, `$44,000`): Shoulder-fired tandem thermobaric boss-killer (`950 DMG`) with custom weighted shoulder-heft sway & optic bob (`RagnarokIdle`).
+  4. **Aetherion Singularity Cannon** (`pir4`, Day 32, `$48,000`): 8-part modular Anomaly-00 particle beam cannon with 4-stage overload discharge and custom counter-phase oscillating magnetic containment rings (`AetherionIdle`).
+  5. **Eclipse Void-Blade** (`lightsaber`, Day 34, `$46,000`): Asymmetrical meteorite-alloy energy warblade (`72 DMG`, `1.35` reach, crimson-violet `Glow` & `Point Light`) with **3 bespoke melee `AnimationClip`s** (`EclipseIdle` w/ pulsing aura, `EclipseChange` whip-draw flourish, `EclipseAttack` overhead wind-up → brutal lunge cleave → crisp recovery).
+
 ## v1.30.1-v13 — Re-TAC: Real-World Expansion, 11 Realistic Zombies & Short Cinematic Intro
 
 - **+50 Brand-New Hand-Pixelled Real-World Items (106 Total Entities):** Hand-crafted from scratch at 2x HD (zero copied vanilla sprites) to match the borderless mil-spec look of *They Are Coming*:
