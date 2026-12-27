@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v14-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v15-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
   <img src="https://img.shields.io/badge/Handcrafted%20Content-+111%20Entities-EC8434?style=flat-square" alt="Entities">
   <img src="https://img.shields.io/badge/Animated%20Endgame-5%20Original%20Items-B482F0?style=flat-square" alt="Endgame">
@@ -73,7 +73,7 @@ When quarantine collapsed, an evacuation convoy tried to move Reedham's vault po
 
 ## 111 Hand-Crafted Entities
 
-Every single sprite is hand-pixelled from scratch and visually audited — including **5 completely original, custom-animated Endgame items** built at true native `PPU=16` pixel density with bespoke Unity `AnimationClip` keyframes (`m_DenseClip`), zero copy-pasted vanilla weapons, zero neon blocks, and zero bracketed prefixes.
+Every single sprite across all **111 entities** is hand-pixelled from scratch, visually audited, and unified to **true native `PPU=16` pixel density** with calibrated matte *They Are Coming* color grading (**zero mixels** next to vanilla weapons, hands, and zombies) — including **5 completely original, custom-animated Endgame items** powered by 7 bespoke Unity `AnimationClip`s (`m_DenseClip`).
 
 | Category | Count | Highlights |
 | --- | ---: | --- |

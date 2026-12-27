@@ -1,6 +1,6 @@
 # Re-TAC — Complete 111-Entity Arsenal & Bestiary Catalog
 
-Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v14`).
+Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v15`) — unified to true native `PPU=16` pixel density (zero mixels) and matte *They Are Coming* color grading.
 
 > Back to [README.md](../README.md) · Read the full [Re-TAC World Lore Bible](../lore/LORE_BIBLE.md)
 

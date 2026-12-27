@@ -55,6 +55,7 @@ def main():
         step("Draw 24 Real-World Firearms", [py, "analysis/draw_rw_weapons.py"])
         step("Draw 5 Original Animated Endgame Items", [py, "analysis/draw_endgame_5.py"])
         step("Draw Gear, Suits & 11 Realistic Zombies", [py, "analysis/draw_rw_gear.py"])
+        step("Quantize All Sprites to Native TAC PPU=16", [py, "analysis/convert_native_ppu16.py"])
 
     if args.intro_only:
         step("Intro Audio & Sprites", [py, "intro/gen_intro_audio.py"])

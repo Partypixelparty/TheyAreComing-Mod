@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.30.1-v15 — Native TAC `PPU=16` Pixel Density & Matte Palette Unification (Zero Mixels)
+
+- **100% Native Pixel-Density Unification (`453/453` Sprites):** Converted all remaining 2x HD sprites across the entire 111-entity roster (`27` TAC Vault + `403` Elite/Real-World/Melee/Suit/Tool/Pet/Zombie sprites, alongside the `23` already-native Endgame sprites) onto the exact native *They Are Coming* `PPU=16` texel grid (`analysis/convert_native_ppu16.py`) with binary alpha and contrast-preserving detail selection — completely eliminating mixels between modded items, player hands, and vanilla assets.
+- **Authentic Matte Mil-Spec Color Grading:** Matched every weapon, melee tool, suit, companion, and zombie to the darker, moodier matte steel/wood/olive luminance profile of vanilla `base.apk` while preserving crisp optic sights, metallic blade bevels, and TAC Vault / Anomaly-00 energy cores.
+- **Full Visual Audit & Fresh Showcase:** Re-exported all 111 individual sprites, regenerated all showcase graphics & `README.md`, rebuilt and deep-audited the signed APK (`111` entities, `100/100` clean lore, `68/68` patches).
+
 ## v1.30.1-v14 — 5 Original Custom-Animated Endgame Items (Native TAC Pixel Density)
 
 - **5 Completely Original, Custom-Animated Endgame Items (111 Total Entities):** Hand-pixelled from scratch at **true native `PPU=16` pixel density** (zero mixels vs. vanilla game world, matte dark *They Are Coming* palette) with **7 bespoke keyframed Unity `AnimationClip`s (`m_DenseClip`)** and never-before-used engine archetypes:

@@ -254,7 +254,7 @@ def render_weapons_showcase(manifest):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
     d.text((pad, 13), "All 50 Hand-Pixelled Weapons (10 TAC + 12 Elite + 24 Real-World + 4 Endgame)", font=font(21), fill=TXT)
-    d.text((pad, 44), "100% original 2x HD pixel art • Custom magazines & casings • Hand-tuned absolute stats & FX", font=font(13), fill=MINT)
+    d.text((pad, 44), "100% native TAC PPU=16 pixel density (zero mixels) • Matte mil-spec palette • Custom casings & FX", font=font(13), fill=MINT)
 
     for idx, m in enumerate(weapons):
         r, c = divmod(idx, cols)
@@ -336,7 +336,7 @@ def render_suits_pets_showcase(manifest, smap):
     img = Image.new("RGBA", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 70], fill=(24, 30, 40))
-    d.text((pad, 13), "12 Realistic Combat Suits & 3 Pets / Support Units (2x HD)", font=font(23), fill=TXT)
+    d.text((pad, 13), "12 Realistic Combat Suits & 3 Pets / Support Units (Native TAC Density)", font=font(22), fill=TXT)
     d.text((pad, 44), "Firefighter, Ghillie, Paramedic, GIGN, Altyn, EOD-9, Riot, CBRN, Exo + K9 Rex, Drone & Mortar", font=font(13), fill=MINT)
 
     for idx, m in enumerate(items):
@@ -457,10 +457,10 @@ def render_banner():
     d.text((54, 232), "68 runtime ARM64 patches  |  37 live toggles  |  Custom Unity AnimationClips", font=font(14), fill=DIM)
 
     d.rounded_rectangle([54, 282, 304, 326], radius=8, fill=(29, 77, 60), outline=GREEN, width=2)
-    d.text((74, 294), "v1.30.1-v14  |  arm64", font=font(17), fill=TXT)
+    d.text((74, 294), "v1.30.1-v15  |  arm64", font=font(17), fill=TXT)
 
-    d.rounded_rectangle([320, 282, 636, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
-    d.text((340, 294), "Custom Animated Endgame", font=font(17), fill=TXT)
+    d.rounded_rectangle([320, 282, 650, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
+    d.text((340, 294), "Native PPU=16 (Zero Mixels)", font=font(17), fill=TXT)
 
     d.text((54, 368), "Developed & maintained by Partypixelparty", font=font(18), fill=AMBER)
 
@@ -506,9 +506,9 @@ def render_menu_preview(audio_count: int):
         y += 6
 
     rx = 516
-    d.text((rx, 42), "Re-TAC v14 Expansion", font=font(28), fill=TXT)
-    d.text((rx, 82), "111 hand-pixelled entities including 5 brand-new custom-animated", font=f_t, fill=DIM)
-    d.text((rx, 104), "endgame prototypes built at true native PPU=16 pixel density.", font=f_t, fill=DIM)
+    d.text((rx, 42), "Re-TAC v15 Native Polish", font=font(28), fill=TXT)
+    d.text((rx, 82), "All 111 entities unified to true native TAC PPU=16 pixel density", font=f_t, fill=DIM)
+    d.text((rx, 104), "and authentic matte mil-spec colors — zero mixels anywhere.", font=f_t, fill=DIM)
     rows = [
         ("Firearms & Bows", 50, (236, 132, 52)),
         ("Melee Weapons", 21, (200, 206, 216)),
@@ -528,12 +528,12 @@ def render_menu_preview(audio_count: int):
         y += 42
 
     d.line([(rx, y + 8), (W - 36, y + 8)], fill=LINE, width=2)
-    d.text((rx, y + 24), "What's New in v14", font=font(20), fill=AMBER)
+    d.text((rx, y + 24), "What's New in v15", font=font(20), fill=AMBER)
     notes = [
-        "5 original custom-animated Endgame items (bespoke Unity AnimationClips)",
-        "Native PPU=16 pixel density & matte dark TAC palette (zero mixels)",
-        "+50 real-world items + 11 realistic gritty zombies (zero neon blocks)",
-        "Short 5.6s cinematic pixel-art Re-TAC intro with authentic TAC font",
+        "ALL 111 entities unified to native PPU=16 pixel density (zero mixels)",
+        "Calibrated matte dark TAC color grading matching vanilla base.apk",
+        "5 original custom-animated Endgame items (7 bespoke Unity clips)",
+        "11 realistic gritty zombies + short 5.6s pixel-art Re-TAC intro",
     ]
     for i, n in enumerate(notes):
         d.text((rx + 10, y + 58 + i * 26), "• " + n, font=f_t, fill=DIM)
@@ -606,7 +606,7 @@ def write_catalog_and_readme(manifest, sprite_rel, audio_count):
 
     catalog = f"""# Re-TAC — Complete 111-Entity Arsenal & Bestiary Catalog
 
-Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v14`).
+Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v15`) — unified to true native `PPU=16` pixel density (zero mixels) and matte *They Are Coming* color grading.
 
 > Back to [README.md](../README.md) · Read the full [Re-TAC World Lore Bible](../lore/LORE_BIBLE.md)
 
@@ -676,7 +676,7 @@ Every custom firearm, custom-animated endgame prototype, melee weapon, combat su
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v14-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v15-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
   <img src="https://img.shields.io/badge/Handcrafted%20Content-+111%20Entities-EC8434?style=flat-square" alt="Entities">
   <img src="https://img.shields.io/badge/Animated%20Endgame-5%20Original%20Items-B482F0?style=flat-square" alt="Endgame">
@@ -744,7 +744,7 @@ When quarantine collapsed, an evacuation convoy tried to move Reedham's vault po
 
 ## 111 Hand-Crafted Entities
 
-Every single sprite is hand-pixelled from scratch and visually audited — including **5 completely original, custom-animated Endgame items** built at true native `PPU=16` pixel density with bespoke Unity `AnimationClip` keyframes (`m_DenseClip`), zero copy-pasted vanilla weapons, zero neon blocks, and zero bracketed prefixes.
+Every single sprite across all **111 entities** is hand-pixelled from scratch, visually audited, and unified to **true native `PPU=16` pixel density** with calibrated matte *They Are Coming* color grading (**zero mixels** next to vanilla weapons, hands, and zombies) — including **5 completely original, custom-animated Endgame items** powered by 7 bespoke Unity `AnimationClip`s (`m_DenseClip`).
 
 | Category | Count | Highlights |
 | --- | ---: | --- |
