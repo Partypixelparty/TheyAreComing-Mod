@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.30.1-v16 — True Runtime ARM64/C Custom Weapon Mechanics & Zero `PPtrCurve` Leaks
+
+- **Fixed `M202 FLASH` & `Hawkeye Recon Drone` Vanilla Sprite Reverts (`PPtrCurve` Leaks):**
+  - Replaced vanilla `MagazineM32` (`98fddd17`, which had a `PPtrCurve` overwriting `M202 FLASH` with vanilla M32 sprites after 1 reload) with a custom-keyframed `ReloadM202Flash` clip (`0 PPtrCurves`, `0` vanilla atlas refs).
+  - Replaced vanilla `DroneWing` (`853cb091`, which swapped Hawkeye's spinning rotor back to vanilla `6cef6c6e`) with a custom `HawkeyeWingSpin` scale-oscillation clip.
+  - Added **4 bespoke custom reload `AnimationClip`s** (`ReloadHydra`, `ReloadValkyrie`, `ReloadRagnarok`, `ReloadAetherion` — 13 custom-keyframed clips total) plus a hard CI/APK `PPtrCurve` leak assertion in `gen_expansion_pack.py` and `audit_release.py`.
+- **True Custom Non-Vanilla Weapon Mechanics in C/ARM64 (`libmodtac.so`):** Added 3 Capstone-verified runtime ARM64 C-hook trampolines (`0x02439740..0x024397C4` on `CampaignGame::FixedUpdate`, `Zombie::OnHit`, and `MeleeWeapon::OnTriggerEnter2D`, keeping all 68 mod-menu patches & `libil2cpp.so` on disk 100% intact):
+  - **Hydra-800 Rotary Cannon:** Live dynamic RPM spin-up (`1,400 → 3,400 RPM` while holding fire, smooth spin-down on release) + Tungsten Armor Shred (`DropItem()` every 3rd hit).
+  - **Valkyrie Arc-Bow:** EMP Chain-Arc Lightning jumping to 3 additional zombies (`65%` bonus damage + `2.2s` stun).
+  - **Ragnarok Siege Launcher:** 6-target Thermobaric Overpressure Wave (armor strip + `140` blast damage + `1.8s` stun + 4s burn DoT).
+  - **Aetherion Singularity Cannon:** Sustained beam overcharge (`38 → 62 DMG`), Singularity Stasis (`1.8s` root + slow), and 5-hit Void Collapse AoE (`85 DMG` + `2.0s` stun across 4 zombies).
+  - **Eclipse Void-Blade:** Void Siphon (`+18` suit armor lifesteal per cleave) + Crimson Void Shockwave hitting & stunning 2 zombies behind the target.
+  - **M202 FLASH:** True Incendiary Napalm Burn DoT (`4s` burn across 4 clustered targets).
+  - **Helios-50 Railgun & Hyperion-X Pulse:** Electromagnetic armor strip + `1.0s` EMP stagger (`Helios-50`), and Anomaly-00 Cryo-Slow (`Hyperion-X`).
+
 ## v1.30.1-v15 — Native TAC `PPU=16` Pixel Density & Matte Palette Unification (Zero Mixels)
 
 - **100% Native Pixel-Density Unification (`453/453` Sprites):** Converted all remaining 2x HD sprites across the entire 111-entity roster (`27` TAC Vault + `403` Elite/Real-World/Melee/Suit/Tool/Pet/Zombie sprites, alongside the `23` already-native Endgame sprites) onto the exact native *They Are Coming* `PPU=16` texel grid (`analysis/convert_native_ppu16.py`) with binary alpha and contrast-preserving detail selection — completely eliminating mixels between modded items, player hands, and vanilla assets.

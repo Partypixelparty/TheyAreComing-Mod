@@ -48,6 +48,34 @@
 #define EXT_CAVE_END_VA    0x02439738u
 #define MAIN_HOOK_PATCH 61
 
+/* Custom Weapon Mechanics Engine (3 ARM64 C-hook trampolines @ 0x02439740..0x024397C4) */
+#define MECH_BASE_VA       0x02439740u
+#define MECH_FN_FIXED_VA   0x02439740u
+#define MECH_FN_HIT_VA     0x02439748u
+#define MECH_FN_MELEE_VA   0x02439750u
+#define MECH_FIXED_TRAMP_VA 0x02439758u
+#define MECH_FIXED_WORDS   7
+#define MECH_HIT_TRAMP_VA  0x02439774u
+#define MECH_HIT_WORDS     10
+#define MECH_MELEE_TRAMP_VA 0x0243979Cu
+#define MECH_MELEE_WORDS   10
+#define MECH_END_VA        0x024397C4u
+
+#define MECH_HOOK_FIXED_VA   0x010BAE50u
+#define MECH_HOOK_FIXED_ORIG 0xB941EE68u
+#define MECH_HOOK_FIXED_PAT  0x144DFA42u
+#define MECH_HOOK_HIT_VA     0x010EA7A8u
+#define MECH_HOOK_HIT_ORIG   0xB4001FF5u
+#define MECH_HOOK_HIT_PAT    0x144D3BF3u
+#define MECH_HOOK_MELEE_VA   0x010D2B80u
+#define MECH_HOOK_MELEE_ORIG 0xAA0003F4u
+#define MECH_HOOK_MELEE_PAT  0x144D9B07u
+
+#define IL2CPP_OBJ_GETNAME_VA 0x0221FECCu
+#define IL2CPP_TIME_GET_VA    0x022228F8u
+#define IL2CPP_ZMB_DIE_VA     0x010EA144u
+#define IL2CPP_ZMB_DROP_VA    0x010EA278u
+
 typedef struct {
     uint32_t va;
     uint32_t orig;
@@ -205,6 +233,17 @@ static const uint32_t g_multi2_cave[MULTI2_CAVE_WORDS] = {
     0xB9402E08u, 0x17B218D4u, 0xB9406668u, 0x17B218D2u,
 };
 
+/* Capstone-verified via analysis/gen_mech_caves.py */
+static const uint32_t g_mech_fixed_tramp[MECH_FIXED_WORDS] = {
+    0xA9BF7BFDu, 0xAA1303E0u, 0x58FFFF10u, 0xD63F0200u, 0xA8C17BFDu, 0xB941EE68u, 0x17B205B9u,
+};
+static const uint32_t g_mech_hit_tramp[MECH_HIT_WORDS] = {
+    0xB5000055u, 0x17B2C50Bu, 0xA9BF7BFDu, 0xAA1303E0u, 0xAA1503E1u, 0xAA1403E2u, 0x58FFFDF0u, 0xD63F0200u, 0xA8C17BFDu, 0x17B2C405u,
+};
+static const uint32_t g_mech_melee_tramp[MECH_MELEE_WORDS] = {
+    0xAA0003F4u, 0xB4000114u, 0xA9BF7BE8u, 0xAA1303E0u, 0xAA1403E1u, 0x58FFFD10u, 0xD63F0200u, 0xA8C17BE8u, 0xD503201Fu, 0x17B264F1u,
+};
+
 /*
  * Generiert und mit Capstone verifiziert via analysis/gen_buys_cave.py.
  * Laesst Limit-/Bestand-/Bought-Bypasses nur fuer Item.type != 0 && Item.type != 1 zu
@@ -329,6 +368,347 @@ static volatile int g_engine_state = 0;   /* 0 = waiting, 1 = active, 2 = patch 
 static volatile int g_patch_count = 0;
 static int g_buys_cave_ready = 0;         /* 0 = uninit, 1 = ready, -1 = failed */
 static int g_ext_cave_ready = 0;          /* 0 = uninit, 1 = ready, -1 = failed */
+static int g_mech_ready = 0;              /* 0 = uninit, 1 = ready, -1 = failed */
+static volatile uintptr_t g_il2cpp_base = 0;
+static volatile uintptr_t g_active_cg = 0;
+
+/* =========================================================================
+ * Custom Weapon Mechanics Engine (runs on Unity main thread, 0 heap allocs)
+ *   - Hydra-800 Rotary Cannon : dynamic RPM spin-up (1400 -> 3400) + armor shred
+ *   - Valkyrie Arc-Bow        : EMP Chain-Arc lightning (3 targets + 2.2s stun)
+ *   - Ragnarok Siege Launcher : thermobaric shockwave (6 targets + armor strip + burn)
+ *   - Aetherion Singularity   : sustained beam charge (38 -> 62 dmg) + stasis + 5-hit void collapse
+ *   - Eclipse Void-Blade      : Void Siphon (+18 armor lifesteal) + ranged crimson shockwave (2 targets)
+ *   - M202 FLASH              : incendiary napalm burn DoT (4s burn across cluster)
+ *   - Helios-50 Railgun       : electromagnetic armor strip + 1.0s EMP stagger
+ *   - Hyperion-X Pulse        : Anomaly-00 cryo-slow (0.65x speed)
+ * ========================================================================= */
+#define BURN_SLOTS 24
+typedef struct {
+    uintptr_t zombie;
+    float until_time;
+    float dps;
+} burn_slot_t;
+
+static burn_slot_t g_burns[BURN_SLOTS];
+static int g_in_mech = 0;
+static uint32_t g_hydra_hits = 0;
+static uint32_t g_aeth_hits = 0;
+static float g_hydra_rpm = 1400.0f;
+static float g_aeth_dmg = 38.0f;
+static uintptr_t g_eclipse_max_body = 0;
+static float g_eclipse_max_armor = 0.0f;
+
+static inline int ptr_ok(uintptr_t p) {
+    return (p > 0x10000u) && ((p & 7u) == 0);
+}
+
+static float il2cpp_now(void) {
+    uintptr_t b = g_il2cpp_base;
+    if (!b) return 0.0f;
+    typedef float (*fn_t)(void *);
+    return ((fn_t)(b + IL2CPP_TIME_GET_VA))(NULL);
+}
+
+static int il2cpp_name_prefix(void *obj, const char *prefix) {
+    uintptr_t b = g_il2cpp_base;
+    if (!b || !ptr_ok((uintptr_t)obj)) return 0;
+    typedef void *(*fn_t)(void *, void *);
+    uintptr_t str = (uintptr_t)((fn_t)(b + IL2CPP_OBJ_GETNAME_VA))(obj, NULL);
+    if (!ptr_ok(str)) return 0;
+    int32_t len = *(const int32_t *)(str + 0x10);
+    if (len <= 0 || len > 128) return 0;
+    const uint16_t *chars = (const uint16_t *)(str + 0x14);
+    for (int i = 0; prefix[i]; i++) {
+        if (i >= len || chars[i] != (uint16_t)(unsigned char)prefix[i]) return 0;
+    }
+    return 1;
+}
+
+static void mech_damage_zombie(uintptr_t z, float dmg) {
+    if (!ptr_ok(z) || dmg <= 0.0f) return;
+    uintptr_t body = *(const uintptr_t *)(z + 0x28);
+    if (!ptr_ok(body)) return;
+    if (*(const uint8_t *)(body + 0x91) != 0) return; /* already dead */
+    float hp = *(volatile float *)(body + 0x28);
+    hp -= dmg;
+    *(volatile float *)(body + 0x28) = hp;
+    if (hp <= 0.0f && g_il2cpp_base) {
+        typedef void (*fn_die_t)(void *, void *);
+        ((fn_die_t)(g_il2cpp_base + IL2CPP_ZMB_DIE_VA))((void *)z, NULL);
+    }
+}
+
+static void mech_strip_armor(uintptr_t z) {
+    if (!ptr_ok(z) || !g_il2cpp_base) return;
+    typedef void (*fn_drop_t)(void *, void *);
+    ((fn_drop_t)(g_il2cpp_base + IL2CPP_ZMB_DROP_VA))((void *)z, NULL);
+}
+
+static void mech_add_burn(uintptr_t z, float until_t, float dps) {
+    if (!ptr_ok(z)) return;
+    *(volatile uint8_t *)(z + 0x66) = 1; /* Zombie.isBurning = true */
+    int empty = -1;
+    for (int i = 0; i < BURN_SLOTS; i++) {
+        if (g_burns[i].zombie == z) {
+            if (until_t > g_burns[i].until_time) g_burns[i].until_time = until_t;
+            if (dps > g_burns[i].dps) g_burns[i].dps = dps;
+            return;
+        }
+        if (g_burns[i].zombie == 0 && empty < 0) empty = i;
+    }
+    int idx = (empty >= 0) ? empty : (int)(z % BURN_SLOTS);
+    g_burns[idx].zombie = z;
+    g_burns[idx].until_time = until_t;
+    g_burns[idx].dps = dps;
+}
+
+static void mech_aoe_zombies(uintptr_t skip_z, int max_targets, float dmg, float stun_until, int do_burn, float burn_until, float burn_dps, int do_strip) {
+    uintptr_t cg = g_active_cg;
+    if (!ptr_ok(cg)) return;
+    uintptr_t zlist = *(const uintptr_t *)(cg + 0x128);
+    if (!ptr_ok(zlist)) return;
+    uintptr_t items = *(const uintptr_t *)(zlist + 0x10);
+    int32_t sz = *(const int32_t *)(zlist + 0x18);
+    if (!ptr_ok(items) || sz <= 0) return;
+    uint32_t cap = *(const uint32_t *)(items + 0x18);
+    if (sz > (int32_t)cap) sz = (int32_t)cap;
+    if (sz > 256) sz = 256;
+    int hit = 0;
+    for (int i = sz - 1; i >= 0 && hit < max_targets; i--) {
+        uintptr_t z = *(const uintptr_t *)(items + 0x20 + (uintptr_t)i * 8u);
+        if (!ptr_ok(z) || z == skip_z) continue;
+        uintptr_t body = *(const uintptr_t *)(z + 0x28);
+        if (!ptr_ok(body) || *(const uint8_t *)(body + 0x91) != 0) continue;
+        if (stun_until > 0.0f) {
+            if (stun_until > *(volatile float *)(z + 0x68)) {
+                *(volatile float *)(z + 0x68) = stun_until; /* flummoxUntil */
+            }
+        }
+        if (do_strip) mech_strip_armor(z);
+        if (do_burn) mech_add_burn(z, burn_until, burn_dps);
+        if (dmg > 0.0f) mech_damage_zombie(z, dmg);
+        hit++;
+    }
+}
+
+static void tac_on_fixed_update(void *cg_ptr) {
+    if (g_in_mech) return;
+    g_in_mech = 1;
+    uintptr_t cg = (uintptr_t)cg_ptr;
+    g_active_cg = cg;
+
+    /* 1. Active weapon live mechanics (Hydra-800 rotary spin-up, Aetherion sustained core charge) */
+    if (g_plr_sf && ptr_ok(g_plr_sf)) {
+        uintptr_t plr = *(const uintptr_t *)(g_plr_sf + PLAYER_INSTANCE_OFF);
+        if (ptr_ok(plr)) {
+            uintptr_t w = *(const uintptr_t *)(plr + 0x50); /* Player.weapon */
+            if (ptr_ok(w)) {
+                uint8_t firing = *(const uint8_t *)(w + 0x12C); /* Weapon.onFire */
+                if (il2cpp_name_prefix((void *)w, "ExpEghydra")) {
+                    if (firing) {
+                        g_hydra_rpm += 45.0f;
+                        if (g_hydra_rpm > 3400.0f) g_hydra_rpm = 3400.0f;
+                    } else {
+                        g_hydra_rpm -= 65.0f;
+                        if (g_hydra_rpm < 1400.0f) g_hydra_rpm = 1400.0f;
+                    }
+                    *(volatile float *)(w + 0xB4) = g_hydra_rpm;
+                } else if (il2cpp_name_prefix((void *)w, "ExpEgaetherion")) {
+                    if (firing) {
+                        g_aeth_dmg += 0.55f;
+                        if (g_aeth_dmg > 62.0f) g_aeth_dmg = 62.0f;
+                    } else {
+                        g_aeth_dmg -= 1.0f;
+                        if (g_aeth_dmg < 38.0f) g_aeth_dmg = 38.0f;
+                    }
+                    *(volatile float *)(w + 0x9C) = g_aeth_dmg;
+                }
+            }
+        }
+    }
+
+    /* 2. Safe incendiary napalm DoT ticks (ONLY dereferences zombies verified present in live cg->zombies!) */
+    int any_burn = 0;
+    for (int i = 0; i < BURN_SLOTS; i++) {
+        if (g_burns[i].zombie != 0) { any_burn = 1; break; }
+    }
+    if (any_burn && ptr_ok(cg)) {
+        float now = il2cpp_now();
+        uintptr_t zlist = *(const uintptr_t *)(cg + 0x128);
+        if (ptr_ok(zlist)) {
+            uintptr_t items = *(const uintptr_t *)(zlist + 0x10);
+            int32_t sz = *(const int32_t *)(zlist + 0x18);
+            if (ptr_ok(items) && sz > 0) {
+                uint32_t cap = *(const uint32_t *)(items + 0x18);
+                if (sz > (int32_t)cap) sz = (int32_t)cap;
+                if (sz > 256) sz = 256;
+                for (int s = 0; s < BURN_SLOTS; s++) {
+                    uintptr_t bz = g_burns[s].zombie;
+                    if (!bz) continue;
+                    if (now >= g_burns[s].until_time) {
+                        g_burns[s].zombie = 0;
+                        continue;
+                    }
+                    int alive_in_list = 0;
+                    for (int i = 0; i < sz; i++) {
+                        if (*(const uintptr_t *)(items + 0x20 + (uintptr_t)i * 8u) == bz) {
+                            alive_in_list = 1;
+                            break;
+                        }
+                    }
+                    if (!alive_in_list) {
+                        g_burns[s].zombie = 0;
+                        continue;
+                    }
+                    mech_damage_zombie(bz, g_burns[s].dps * 0.02f); /* 50Hz FixedUpdate */
+                }
+            }
+        }
+    }
+    g_in_mech = 0;
+}
+
+static void tac_on_zombie_hit(void *z_ptr, void *bp_ptr, void *w_ptr) {
+    (void)bp_ptr;
+    if (g_in_mech || !ptr_ok((uintptr_t)z_ptr) || !ptr_ok((uintptr_t)w_ptr)) return;
+    g_in_mech = 1;
+    uintptr_t z = (uintptr_t)z_ptr;
+    uintptr_t w = (uintptr_t)w_ptr;
+    float now = il2cpp_now();
+
+    if (il2cpp_name_prefix((void *)w, "ExpEgvalkyrie")) {
+        /* EMP Chain-Arc Lightning: arcs to up to 3 other zombies + 2.2s EMP stun */
+        float wdmg = *(const float *)(w + 0x9C);
+        *(volatile float *)(z + 0x68) = now + 2.2f;
+        mech_aoe_zombies(z, 3, wdmg * 0.65f, now + 2.2f, 0, 0.0f, 0.0f, 0);
+    } else if (il2cpp_name_prefix((void *)w, "ExpEghydra")) {
+        /* Tungsten Armor Shred: every 3rd hit strips helmets/shields */
+        g_hydra_hits++;
+        if ((g_hydra_hits % 3u) == 0u) {
+            mech_strip_armor(z);
+        }
+    } else if (il2cpp_name_prefix((void *)w, "ExpEgragnarok")) {
+        /* Thermobaric Overpressure Wave: armor strip + ignition + 6-target blast wave */
+        mech_strip_armor(z);
+        mech_add_burn(z, now + 4.0f, 28.0f);
+        mech_aoe_zombies(z, 6, 140.0f, now + 1.8f, 1, now + 4.0f, 24.0f, 1);
+    } else if (il2cpp_name_prefix((void *)w, "ExpEgaetherion")) {
+        /* Singularity Stasis + 5-hit Void Collapse AoE */
+        *(volatile float *)(z + 0x90) = now + 1.8f; /* cannotMoveBeforeTime */
+        float spd = *(volatile float *)(z + 0x48);
+        if (spd > 0.35f) *(volatile float *)(z + 0x48) = spd * 0.55f;
+        g_aeth_hits++;
+        if ((g_aeth_hits % 5u) == 0u) {
+            mech_aoe_zombies(z, 4, 85.0f, now + 2.0f, 0, 0.0f, 0.0f, 0);
+        }
+    } else if (il2cpp_name_prefix((void *)w, "ExpRwm202")) {
+        /* M202 FLASH: True Incendiary Napalm Burn DoT across 4 targets */
+        mech_add_burn(z, now + 4.0f, 22.0f);
+        mech_aoe_zombies(z, 3, 18.0f, 0.0f, 1, now + 4.0f, 20.0f, 0);
+    } else if (il2cpp_name_prefix((void *)w, "TacRail")) {
+        /* Helios-50 Railgun: Electromagnetic Armor Strip + 1.0s EMP stagger */
+        mech_strip_armor(z);
+        *(volatile float *)(z + 0x68) = now + 1.0f;
+    } else if (il2cpp_name_prefix((void *)w, "TacHyperion")) {
+        /* Hyperion-X Pulse: Anomaly-00 Cryo-Slow */
+        float spd = *(volatile float *)(z + 0x48);
+        if (spd > 0.45f) *(volatile float *)(z + 0x48) = spd * 0.65f;
+    }
+    g_in_mech = 0;
+}
+
+static void tac_on_melee_hit(void *mw_ptr, void *bp_ptr) {
+    if (g_in_mech || !ptr_ok((uintptr_t)mw_ptr) || !ptr_ok((uintptr_t)bp_ptr)) return;
+    g_in_mech = 1;
+    if (il2cpp_name_prefix(mw_ptr, "ExpEgeclipse")) {
+        float now = il2cpp_now();
+        /* 1. Void Siphon: restore +18 suit armor (capped at suit starting max) */
+        if (g_plr_sf && ptr_ok(g_plr_sf)) {
+            uintptr_t plr = *(const uintptr_t *)(g_plr_sf + PLAYER_INSTANCE_OFF);
+            if (ptr_ok(plr)) {
+                uintptr_t pb = *(const uintptr_t *)(plr + PLAYER_BODY_OFF);
+                if (ptr_ok(pb)) {
+                    float cur = *(volatile float *)(pb + BODY_ARMOR_OFF);
+                    if (pb != g_eclipse_max_body) {
+                        g_eclipse_max_body = pb;
+                        g_eclipse_max_armor = (cur > 200.0f ? cur : 200.0f);
+                    }
+                    if (cur > g_eclipse_max_armor) g_eclipse_max_armor = cur;
+                    float next = cur + 18.0f;
+                    if (next > g_eclipse_max_armor) next = g_eclipse_max_armor;
+                    *(volatile float *)(pb + BODY_ARMOR_OFF) = next;
+                }
+            }
+        }
+        /* 2. Crimson Void Shockwave: slice + stun next 2 zombies downrange */
+        uintptr_t hit_body = *(const uintptr_t *)((uintptr_t)bp_ptr + 0x20);
+        uintptr_t hit_z = ptr_ok(hit_body) ? *(const uintptr_t *)(hit_body + 0x20) : 0;
+        mech_aoe_zombies(hit_z, 2, 45.0f, now + 1.5f, 0, 0.0f, 0.0f, 0);
+    }
+    g_in_mech = 0;
+}
+
+static int is_range_perms(uintptr_t p, size_t n, int need_exec);
+static int read_insn(uintptr_t addr, uint32_t *out);
+static int write_insn(uintptr_t addr, uint32_t value);
+
+static int ensure_mech_hooks(uintptr_t base) {
+    if (g_mech_ready != 0) return g_mech_ready == 1;
+    g_il2cpp_base = base;
+    uintptr_t start = base + MECH_BASE_VA;
+    size_t bytes = (size_t)(MECH_END_VA - MECH_BASE_VA);
+    if (!is_range_perms(start, bytes, 1)) {
+        LOGE("mech cave 0x%lx (+%zu) not in r-x mapping", (unsigned long)start, bytes);
+        g_mech_ready = -1;
+        return 0;
+    }
+    /* Verify all 3 original hook words before touching anything */
+    uint32_t w1 = 0, w2 = 0, w3 = 0;
+    if (read_insn(base + MECH_HOOK_FIXED_VA, &w1) != 0 ||
+        read_insn(base + MECH_HOOK_HIT_VA,   &w2) != 0 ||
+        read_insn(base + MECH_HOOK_MELEE_VA, &w3) != 0 ||
+        (w1 != MECH_HOOK_FIXED_ORIG && w1 != MECH_HOOK_FIXED_PAT) ||
+        (w2 != MECH_HOOK_HIT_ORIG   && w2 != MECH_HOOK_HIT_PAT) ||
+        (w3 != MECH_HOOK_MELEE_ORIG && w3 != MECH_HOOK_MELEE_PAT)) {
+        LOGE("mech hook word verify failed: 0x%08x 0x%08x 0x%08x", w1, w2, w3);
+        g_mech_ready = -1;
+        return 0;
+    }
+    long ps = sysconf(_SC_PAGESIZE);
+    if (ps <= 0) ps = 4096;
+    uintptr_t page = start & ~(uintptr_t)(ps - 1);
+    uintptr_t end_page = (start + bytes + (uintptr_t)ps - 1) & ~(uintptr_t)(ps - 1);
+    size_t span = (size_t)(end_page - page);
+    if (mprotect((void *)page, span, PROT_READ | PROT_WRITE | PROT_EXEC) != 0 &&
+        mprotect((void *)page, span, PROT_READ | PROT_WRITE) != 0) {
+        LOGE("mech cave mprotect failed");
+        g_mech_ready = -1;
+        return 0;
+    }
+    uintptr_t fn_fixed = (uintptr_t)&tac_on_fixed_update;
+    uintptr_t fn_hit   = (uintptr_t)&tac_on_zombie_hit;
+    uintptr_t fn_melee = (uintptr_t)&tac_on_melee_hit;
+    memcpy((void *)(base + MECH_FN_FIXED_VA), &fn_fixed, sizeof(fn_fixed));
+    memcpy((void *)(base + MECH_FN_HIT_VA),   &fn_hit,   sizeof(fn_hit));
+    memcpy((void *)(base + MECH_FN_MELEE_VA), &fn_melee, sizeof(fn_melee));
+    memcpy((void *)(base + MECH_FIXED_TRAMP_VA), g_mech_fixed_tramp, sizeof(g_mech_fixed_tramp));
+    memcpy((void *)(base + MECH_HIT_TRAMP_VA),   g_mech_hit_tramp,   sizeof(g_mech_hit_tramp));
+    memcpy((void *)(base + MECH_MELEE_TRAMP_VA), g_mech_melee_tramp, sizeof(g_mech_melee_tramp));
+    __builtin___clear_cache((char *)start, (char *)(start + bytes));
+    mprotect((void *)page, span, PROT_READ | PROT_EXEC);
+
+    if (write_insn(base + MECH_HOOK_FIXED_VA, MECH_HOOK_FIXED_PAT) != 0 ||
+        write_insn(base + MECH_HOOK_HIT_VA,   MECH_HOOK_HIT_PAT)   != 0 ||
+        write_insn(base + MECH_HOOK_MELEE_VA, MECH_HOOK_MELEE_PAT) != 0) {
+        LOGE("mech hook patch write failed");
+        g_mech_ready = -1;
+        return 0;
+    }
+    LOGI("custom weapon mechanics engine active (3 C hooks @ 0x%lx)", (unsigned long)start);
+    g_mech_ready = 1;
+    return 1;
+}
 
 JNIEXPORT void JNICALL Java_com_mod_tac_ModApp_nativeAddGold(JNIEnv *env, jclass clazz, jint amount) {
     (void)env; (void)clazz;
@@ -851,6 +1231,7 @@ static void *patch_thread(void *arg) {
                     feat[3] = 0;
                 }
                 int ext_ok = ensure_ext_caves(base);
+                ensure_mech_hooks(base);
                 if (!ext_ok) {
                     feat[1] = 0;
                     feat[8] = 0;

@@ -457,10 +457,10 @@ def render_banner():
     d.text((54, 232), "68 runtime ARM64 patches  |  37 live toggles  |  Custom Unity AnimationClips", font=font(14), fill=DIM)
 
     d.rounded_rectangle([54, 282, 304, 326], radius=8, fill=(29, 77, 60), outline=GREEN, width=2)
-    d.text((74, 294), "v1.30.1-v15  |  arm64", font=font(17), fill=TXT)
+    d.text((74, 294), "v1.30.1-v16  |  arm64", font=font(17), fill=TXT)
 
-    d.rounded_rectangle([320, 282, 650, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
-    d.text((340, 294), "Native PPU=16 (Zero Mixels)", font=font(17), fill=TXT)
+    d.rounded_rectangle([320, 282, 668, 326], radius=8, fill=(52, 24, 28), outline=RED, width=2)
+    d.text((340, 294), "Custom ARM64 Weapon Mechanics", font=font(17), fill=TXT)
 
     d.text((54, 368), "Developed & maintained by Partypixelparty", font=font(18), fill=AMBER)
 
@@ -506,9 +506,9 @@ def render_menu_preview(audio_count: int):
         y += 6
 
     rx = 516
-    d.text((rx, 42), "Re-TAC v15 Native Polish", font=font(28), fill=TXT)
-    d.text((rx, 82), "All 111 entities unified to true native TAC PPU=16 pixel density", font=f_t, fill=DIM)
-    d.text((rx, 104), "and authentic matte mil-spec colors — zero mixels anywhere.", font=f_t, fill=DIM)
+    d.text((rx, 42), "Re-TAC v16 Custom Mechanics", font=font(27), fill=TXT)
+    d.text((rx, 82), "Real runtime ARM64/C weapon mechanics in libmodtac.so + custom", font=f_t, fill=DIM)
+    d.text((rx, 104), "Unity reload/idle/melee clips + zero vanilla PPtrCurve sprite leaks.", font=f_t, fill=DIM)
     rows = [
         ("Firearms & Bows", 50, (236, 132, 52)),
         ("Melee Weapons", 21, (200, 206, 216)),
@@ -528,12 +528,12 @@ def render_menu_preview(audio_count: int):
         y += 42
 
     d.line([(rx, y + 8), (W - 36, y + 8)], fill=LINE, width=2)
-    d.text((rx, y + 24), "What's New in v15", font=font(20), fill=AMBER)
+    d.text((rx, y + 24), "What's New in v16", font=font(20), fill=AMBER)
     notes = [
-        "ALL 111 entities unified to native PPU=16 pixel density (zero mixels)",
-        "Calibrated matte dark TAC color grading matching vanilla base.apk",
-        "5 original custom-animated Endgame items (7 bespoke Unity clips)",
-        "11 realistic gritty zombies + short 5.6s pixel-art Re-TAC intro",
+        "3 new native ARM64 C hooks powering unique non-vanilla weapon mechanics",
+        "Spin-up overdrive, EMP chain-arc, stasis collapse, void siphon & napalm",
+        "Fixed M202 FLASH & Hawkeye PPtrCurve leaks (0 vanilla sprite reverts!)",
+        "13 bespoke custom-keyframed Unity AnimationClips (Idle + Reload + Melee)",
     ]
     for i, n in enumerate(notes):
         d.text((rx + 10, y + 58 + i * 26), "• " + n, font=f_t, fill=DIM)
@@ -606,7 +606,7 @@ def write_catalog_and_readme(manifest, sprite_rel, audio_count):
 
     catalog = f"""# Re-TAC — Complete 111-Entity Arsenal & Bestiary Catalog
 
-Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v15`) — unified to true native `PPU=16` pixel density (zero mixels) and matte *They Are Coming* color grading.
+Every custom firearm, custom-animated endgame prototype, melee weapon, combat suit, tactical tool, companion, and zombie added by **They Are Coming: Re-TAC** (`v1.30.1-v16`) — unified to true native `PPU=16` pixel density, zero `PPtrCurve` sprite leaks, and powered by custom runtime ARM64/C mechanics in `libmodtac.so`.
 
 > Back to [README.md](../README.md) · Read the full [Re-TAC World Lore Bible](../lore/LORE_BIBLE.md)
 
@@ -676,7 +676,7 @@ Every custom firearm, custom-animated endgame prototype, melee weapon, combat su
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v15-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v16-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
   <img src="https://img.shields.io/badge/Handcrafted%20Content-+111%20Entities-EC8434?style=flat-square" alt="Entities">
   <img src="https://img.shields.io/badge/Animated%20Endgame-5%20Original%20Items-B482F0?style=flat-square" alt="Endgame">
@@ -748,7 +748,7 @@ Every single sprite across all **111 entities** is hand-pixelled from scratch, v
 
 | Category | Count | Highlights |
 | --- | ---: | --- |
-| **Animated Endgame Apex** | **5** | *Hydra-800 Rotary Cannon* (reciprocating drive), *Valkyrie Arc-Bow* (flexing limbs), *Ragnarok Siege Launcher* (weighted heft), *Aetherion Singularity Cannon* (oscillating magnetic rings + 4-stage beam), *Eclipse Void-Blade* (3 custom melee clips + pulsing glow) |
+| **Animated Endgame Apex** | **5** | **Custom ARM64/C mechanics + custom Idle/Reload/Melee clips:** *Hydra-800* (dynamic `1400→3400` RPM spin-up + armor shred), *Valkyrie Arc-Bow* (3-target EMP Chain-Arc + `2.2s` stun), *Ragnarok* (6-target thermobaric shockwave + armor strip + burn), *Aetherion* (beam charge `38→62` + stasis + 5-hit void collapse), *Eclipse Void-Blade* (`+18` Void Siphon armor lifesteal + 2-target ranged crimson shockwave) |
 | **Firearms & Bows (Total)** | **50** | 4 Endgame + 10 TAC Vault + 12 Elite + 24 real-world classics |
 | **Melee Weapons (Total)** | **21** | *Eclipse Void-Blade* + 20 hand-pixelled blades, axes & breaching tools |
 | **Combat Suits** | **12** | *Highway Scavenger Coat, Firefighter Turnout Gear, Ghillie Sniper Suit, SWAT Riot Armor, Paramedic Trauma Rig, Military CBRN Suit, GIGN Tactical Suit, Powered Exo Frame, Altyn Heavy Armor, Nightwatch Ballistic Suit, Bomb Disposal EOD-9, Bastion EOD Juggernaut* |

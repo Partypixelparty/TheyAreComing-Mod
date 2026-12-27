@@ -209,7 +209,7 @@ LORE = {
     },
     "items/exprwm202": {
         "faction": "Military", "origin": "Ordnance Bunker",
-        "desc": "Four-tube olive-drab incendiary rocket launcher. Unleashes heavy explosive warheads that obliterate clustered armored waves.",
+        "desc": "Four-tube incendiary rocket launcher. Rockets ignite clustered infected in a 4-second napalm burn DoT.",
     },
 
     # =========================================================================
@@ -217,23 +217,23 @@ LORE = {
     # =========================================================================
     "items/expeghydra": {
         "faction": "TAC Vault", "origin": "Endgame Prototype",
-        "desc": "Six-barrel underslung industrial rotary cannon with reciprocating drive and heat-blued barrels. Unleashes 2,600 RPM of sustained lead.",
+        "desc": "Six-barrel rotary cannon that dynamically spins up from 1,400 to 3,400 RPM while firing and shreds zombie armor every 3rd hit.",
     },
     "items/expegvalkyrie": {
         "faction": "TAC Vault", "origin": "Endgame Prototype",
-        "desc": "Matte-obsidian electromagnetic warbow with flexing arc limbs. Accelerates tungsten-plasma lances straight through armored waves.",
+        "desc": "Electromagnetic obsidian warbow with flexing limbs. Arrows trigger EMP Chain-Arc lightning across 3 nearby zombies with 2.2s stun.",
     },
     "items/expegragnarok": {
         "faction": "TAC Vault", "origin": "Endgame Prototype",
-        "desc": "Shoulder-fired dual-rail siege launcher armed with an oversized tandem thermobaric warhead built to vaporize heavy bosses.",
+        "desc": "Tandem thermobaric siege launcher. Direct impacts unleash a 6-target overpressure shockwave that strips armor and ignites hordes.",
     },
     "items/expegaetherion": {
         "faction": "TAC Vault", "origin": "Anomaly-00 Apex",
-        "desc": "Vault Site-09's forbidden Anomaly-00 particle beam cannon with oscillating magnetic rings and four-stage overload discharge.",
+        "desc": "Anomaly-00 beam cannon. Sustained fire overcharges damage (38->62), locks targets in stasis, and triggers a 5-hit void collapse.",
     },
     "items/expegeclipse": {
         "faction": "TAC Vault", "origin": "Anomaly-00 Apex",
-        "desc": "Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance.",
+        "desc": "Meteorite-alloy warblade with custom 3-clip stance. Cleaves siphon +18 suit armor and fire a crimson shockwave through 2 zombies.",
     },
 
     # =========================================================================

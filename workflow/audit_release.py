@@ -76,7 +76,17 @@ def check_apk_lore_and_intro():
             assert d["show"] == 1 and d["uad"] == 0, f"Bad item flags for {m['res_key']}"
             lore_ok += 1
         assert lore_ok == 100, f"expected 100 shop items, got {lore_ok}"
-    print(f"OK APK deep audit: ReTaccedIntroActivity + Site-09 Codex + {lore_ok}/100 clean in-game shop lore descriptions verified!")
+        # Verify M202 FLASH & Hawkeye Recon Drone have ZERO vanilla PPtrCurve sprite swaps in the APK!
+        m202 = next(m for m in man if m["res_key"] == "items/exprwm202")
+        m202_ac = UnityPy.load(z.read("assets/bin/Data/" + m202["anim_file"]))
+        m202_exts = [e.path for e in list(m202_ac.files.values())[0].externals]
+        assert "98fddd17dadb7074e8519046d2149fca" not in m202_exts, "M202 still references vanilla MagazineM32 PPtrCurve!"
+        hawk = next(m for m in man if m["res_key"] == "items/exphawkeye")
+        for af in hawk.get("anim_files", []):
+            hac = UnityPy.load(z.read("assets/bin/Data/" + af))
+            hexts = [e.path for e in list(hac.files.values())[0].externals]
+            assert "853cb0912874d4541929693ded92937a" not in hexts, "Hawkeye still references vanilla DroneWing PPtrCurve!"
+    print(f"OK APK deep audit: ReTaccedIntroActivity + Site-09 Codex + {lore_ok}/100 lore + 0 PPtrCurve leaks verified!")
     return apk
 
 

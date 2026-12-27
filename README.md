@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.30.1--v15-36C98B?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/Version-v1.30.1--v16-36C98B?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/Platform-Android%20arm64--v8a-203B52?style=flat-square" alt="Platform">
   <img src="https://img.shields.io/badge/Handcrafted%20Content-+111%20Entities-EC8434?style=flat-square" alt="Entities">
   <img src="https://img.shields.io/badge/Animated%20Endgame-5%20Original%20Items-B482F0?style=flat-square" alt="Endgame">
@@ -77,7 +77,7 @@ Every single sprite across all **111 entities** is hand-pixelled from scratch, v
 
 | Category | Count | Highlights |
 | --- | ---: | --- |
-| **Animated Endgame Apex** | **5** | *Hydra-800 Rotary Cannon* (reciprocating drive), *Valkyrie Arc-Bow* (flexing limbs), *Ragnarok Siege Launcher* (weighted heft), *Aetherion Singularity Cannon* (oscillating magnetic rings + 4-stage beam), *Eclipse Void-Blade* (3 custom melee clips + pulsing glow) |
+| **Animated Endgame Apex** | **5** | **Custom ARM64/C mechanics + custom Idle/Reload/Melee clips:** *Hydra-800* (dynamic `1400→3400` RPM spin-up + armor shred), *Valkyrie Arc-Bow* (3-target EMP Chain-Arc + `2.2s` stun), *Ragnarok* (6-target thermobaric shockwave + armor strip + burn), *Aetherion* (beam charge `38→62` + stasis + 5-hit void collapse), *Eclipse Void-Blade* (`+18` Void Siphon armor lifesteal + 2-target ranged crimson shockwave) |
 | **Firearms & Bows (Total)** | **50** | 4 Endgame + 10 TAC Vault + 12 Elite + 24 real-world classics |
 | **Melee Weapons (Total)** | **21** | *Eclipse Void-Blade* + 20 hand-pixelled blades, axes & breaching tools |
 | **Combat Suits** | **12** | *Highway Scavenger Coat, Firefighter Turnout Gear, Ghillie Sniper Suit, SWAT Riot Armor, Paramedic Trauma Rig, Military CBRN Suit, GIGN Tactical Suit, Powered Exo Frame, Altyn Heavy Armor, Nightwatch Ballistic Suit, Bomb Disposal EOD-9, Bastion EOD Juggernaut* |
@@ -111,11 +111,11 @@ Expand any section below to inspect every entity's final sprite, unlock day, pri
 
 | Sprite | Name | Day | Cost | Stats | Description |
 |:---:|---|:---:|---:|---|---|
-| <img src="docs/images/sprites/items_expeghydra.png" alt="Hydra-800 Rotary Cannon" height="36"> | **Hydra-800 Rotary Cannon** | D25 | $32,000 | DMG **11.5** · CAP **240** · RPM **2600.0** · PEN **210.0** | Six-barrel underslung industrial rotary cannon with reciprocating drive and heat-blued barrels. Unleashes 2,600 RPM of sustained lead. |
-| <img src="docs/images/sprites/items_expegvalkyrie.png" alt="Valkyrie Arc-Bow" height="36"> | **Valkyrie Arc-Bow** | D28 | $39,500 | DMG **18.5** · CAP **1** · RPM **165.0** · PEN **420.0** | Matte-obsidian electromagnetic warbow with flexing arc limbs. Accelerates tungsten-plasma lances straight through armored waves. |
-| <img src="docs/images/sprites/items_expegragnarok.png" alt="Ragnarok Siege Launcher" height="36"> | **Ragnarok Siege Launcher** | D30 | $44,000 | DMG **950.0** · CAP **1** · RPM **72.0** · PEN **550.0** | Shoulder-fired dual-rail siege launcher armed with an oversized tandem thermobaric warhead built to vaporize heavy bosses. |
-| <img src="docs/images/sprites/items_expegaetherion.png" alt="Aetherion Singularity Cannon" height="36"> | **Aetherion Singularity Cannon** | D32 | $48,000 | DMG **38.0** · CAP **120** · RPM **480.0** · PEN **650.0** | Vault Site-09's forbidden Anomaly-00 particle beam cannon with oscillating magnetic rings and four-stage overload discharge. |
-| <img src="docs/images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance. |
+| <img src="docs/images/sprites/items_expeghydra.png" alt="Hydra-800 Rotary Cannon" height="36"> | **Hydra-800 Rotary Cannon** | D25 | $32,000 | DMG **11.5** · CAP **240** · RPM **2600.0** · PEN **210.0** | Six-barrel rotary cannon that dynamically spins up from 1,400 to 3,400 RPM while firing and shreds zombie armor every 3rd hit. |
+| <img src="docs/images/sprites/items_expegvalkyrie.png" alt="Valkyrie Arc-Bow" height="36"> | **Valkyrie Arc-Bow** | D28 | $39,500 | DMG **18.5** · CAP **1** · RPM **165.0** · PEN **420.0** | Electromagnetic obsidian warbow with flexing limbs. Arrows trigger EMP Chain-Arc lightning across 3 nearby zombies with 2.2s stun. |
+| <img src="docs/images/sprites/items_expegragnarok.png" alt="Ragnarok Siege Launcher" height="36"> | **Ragnarok Siege Launcher** | D30 | $44,000 | DMG **950.0** · CAP **1** · RPM **72.0** · PEN **550.0** | Tandem thermobaric siege launcher. Direct impacts unleash a 6-target overpressure shockwave that strips armor and ignites hordes. |
+| <img src="docs/images/sprites/items_expegaetherion.png" alt="Aetherion Singularity Cannon" height="36"> | **Aetherion Singularity Cannon** | D32 | $48,000 | DMG **38.0** · CAP **120** · RPM **480.0** · PEN **650.0** | Anomaly-00 beam cannon. Sustained fire overcharges damage (38->62), locks targets in stasis, and triggers a 5-hit void collapse. |
+| <img src="docs/images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Meteorite-alloy warblade with custom 3-clip stance. Cleaves siphon +18 suit armor and fire a crimson shockwave through 2 zombies. |
 
 </details>
 
@@ -147,7 +147,7 @@ Expand any section below to inspect every entity's final sprite, unlock day, pri
 | <img src="docs/images/sprites/items_exprwmg3.png" alt="MG3" height="36"> | **MG3** | D17 | $11,800 | DMG **9.8** · CAP **120** · RPM **1120.0** · PEN **210.0** | Ferocious 7.62 NATO general-purpose machine gun with perforated shroud and 1,120 RPM cyclic rate. Saws entire waves in half. |
 | <img src="docs/images/sprites/items_exprwsvd.png" alt="SVD Dragunov" height="36"> | **SVD Dragunov** | D14 | $7,800 | DMG **28.0** · CAP **10** · RPM **280.0** · PEN **480.0** | Semi-automatic 7.62x54R sniper rifle with skeleton walnut stock and PSO-1 scope. Fast follow-up shots pick off specials from afar. |
 | <img src="docs/images/sprites/items_exprwm200.png" alt="CheyTac M200" height="36"> | **CheyTac M200** | D20 | $26,500 | DMG **62.0** · CAP **7** · RPM **165.0** · PEN **1350.0** | Tan .408 CheyTac Intervention anti-materiel rifle with fluted heavy barrel. Extreme penetration cuts cleanly through boss armor. |
-| <img src="docs/images/sprites/items_exprwm202.png" alt="M202 FLASH" height="36"> | **M202 FLASH** | D19 | $24,000 | DMG **44.0** · CAP **4** · RPM **120.0** · PEN **320.0** | Four-tube olive-drab incendiary rocket launcher. Unleashes heavy explosive warheads that obliterate clustered armored waves. |
+| <img src="docs/images/sprites/items_exprwm202.png" alt="M202 FLASH" height="36"> | **M202 FLASH** | D19 | $24,000 | DMG **44.0** · CAP **4** · RPM **120.0** · PEN **320.0** | Four-tube incendiary rocket launcher. Rockets ignite clustered infected in a 4-second napalm burn DoT. |
 
 </details>
 
@@ -214,7 +214,7 @@ Expand any section below to inspect every entity's final sprite, unlock day, pri
 | <img src="docs/images/sprites/items_exprwsledge.png" alt="Sledgehammer" height="36"> | **Sledgehammer** | D10 | $3,400 | DMG **36.0** · RNG **0.72** · KB **310.0** | Twelve-pound cast-iron octagonal demolition hammer on a long hickory handle. Crushes armor and launches swarms backward. |
 | <img src="docs/images/sprites/items_exprwkatana.png" alt="Shirasaya Katana" height="36"> | **Shirasaya Katana** | D15 | $8,900 | DMG **42.0** · RNG **0.98** · KB **52.0** | Mirror-polished curved steel katana fitted in clean pale magnolia wood. Effortless balance and lethal slashing speed. |
 | <img src="docs/images/sprites/items_exprwnaginata.png" alt="Naginata" height="36"> | **Naginata** | D14 | $6,200 | DMG **34.0** · RNG **1.15** · KB **72.0** | Long lacquered walnut polearm tipped with a curved steel blade. Sweeps crowds back from well behind the front line. |
-| <img src="docs/images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Asymmetrical meteorite-alloy warblade burning with a pulsing crimson-violet containment edge and custom overhead cleave stance. |
+| <img src="docs/images/sprites/items_expegeclipse.png" alt="Eclipse Void-Blade" height="36"> | **Eclipse Void-Blade** | D34 | $46,000 | DMG **72.0** · RNG **1.35** · KB **210.0** | Meteorite-alloy warblade with custom 3-clip stance. Cleaves siphon +18 suit armor and fire a crimson shockwave through 2 zombies. |
 
 </details>
 

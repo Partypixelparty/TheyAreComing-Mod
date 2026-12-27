@@ -519,15 +519,31 @@ class Builder:
         ac["m_TOS"] = tos
         ac_obj.save_typetree(ac)
         h = hexid("anim:" + go_name)
-        # Endgame animated guns: attach custom-keyframed m_DenseClip Idle animation!
         res_suffix = go_name.lower()
+        deps_list = []
+        # 1) Endgame animated guns: attach custom-keyframed m_DenseClip Idle animation!
         custom_idle = EGA.build_gun_idle_clip(self.b, hexid, self.write, res_suffix)
         if custom_idle:
             for e in sf.externals:
                 if e.path == EGA.GUN_IDLE_HEX:
                     e.path = custom_idle
-            self.custom_clip_deps[h] = [(EGA.GUN_IDLE_HEX, custom_idle)]
-            print(f"   + custom animated Idle clip -> {custom_idle[:8]} ({res_suffix})")
+            deps_list.append((EGA.GUN_IDLE_HEX, custom_idle))
+            print(f"   + custom Idle clip   -> {custom_idle[:8]} ({res_suffix})")
+        # 2) M202 FLASH (fixes vanilla MagazineM32 PPtrCurve leak!) + 4 Endgame guns custom Reload clips!
+        if res_suffix in ("exprwm202", "expeghydra", "expegvalkyrie", "expegragnarok", "expegaetherion"):
+            orig_aud_src = self.b.load(EGA.MAG_PIR_HEX)[1].externals[0].path
+            rel_aud_hex, _, _ = self.build_audio_clip(orig_aud_src, "mag_click", go_name, slot_idx=8)
+            rel_pair = EGA.build_gun_reload_clip(self.b, hexid, self.write, res_suffix, rel_aud_hex)
+            if rel_pair:
+                orig_rel_hex, new_rel_hex = rel_pair
+                for e in sf.externals:
+                    if e.path == orig_rel_hex:
+                        e.path = new_rel_hex
+                deps_list.append((orig_rel_hex, new_rel_hex))
+                deps_list.append((orig_aud_src, rel_aud_hex))
+                print(f"   + custom Reload clip -> {new_rel_hex[:8]} ({res_suffix}, 0 PPtrCurves)")
+        if deps_list:
+            self.custom_clip_deps[h] = deps_list
         self.write(h, sf.save())
         return h
 
@@ -558,6 +574,14 @@ class Builder:
             deps_list = list(clip_remap.items()) + [(orig_swing_audio, atk_aud_hex)]
             self.custom_clip_deps[h] = deps_list
             print(f"   + 3 custom Eclipse Void-Blade clips + swing SFX wired -> {h[:8]}")
+        # Hawkeye Recon Drone: replace DroneWing PPtrCurve clip (fixes vanilla 6cef6c6e rotor leak!)
+        if go_name.lower() == "exphawkeye" and orig_anim_hex.startswith("4856cff0"):
+            orig_w, new_w = EGA.build_hawkeye_wing_clip(self.b, hexid, self.write)
+            for e in sf.externals:
+                if e.path == orig_w:
+                    e.path = new_w
+            self.custom_clip_deps[h] = [(orig_w, new_w)]
+            print(f"   + custom HawkeyeWingSpin clip -> {new_w[:8]} (0 PPtrCurves)")
         self.write(h, sf.save())
         return h
 
@@ -1329,6 +1353,27 @@ def main():
                 assert kind not in ("AudioClip", "AnimatorController"), (
                     f"VANILLA ASSET LEAK on {rk}: {kind} '{nm}' ({e.path})"
                 )
+        # HARD PPTR-CURVE LEAK GUARD: verify ZERO used AnimatorController clips swap sprites to a vanilla atlas!
+        van_atlases = {C.WEAPON_ATLAS_ORIG, C.TOOLS_ATLAS_ORIG, C.PLAYERBODY_ATLAS_ORIG, C.DOGCLAF_ATLAS_ORIG}
+        for af in m.get("anim_files", [m["anim_file"]] if "anim_file" in m else []):
+            aenv = C.UnityPy.load(os.path.join(OUT_DATA, af))
+            asf = list(aenv.files.values())[0]
+            ac_tt = [o for o in aenv.objects if o.type.name == "AnimatorController"][0].read_typetree()
+            is_gun_ac = any("Magazine" in nm for _, nm in ac_tt.get("m_TOS", []))
+            if not is_gun_ac:
+                for ae in asf.externals:
+                    if len(ae.path) != 32: continue
+                    cp_path = os.path.join(OUT_DATA, ae.path)
+                    ce = C.UnityPy.load(cp_path) if os.path.exists(cp_path) else B.b.load(ae.path)[0]
+                    clip_sf = list(ce.files.values())[0]
+                    for co in ce.objects:
+                        if co.type.name == "AnimationClip":
+                            pm = co.read_typetree()["m_ClipBindingConstant"].get("pptrCurveMapping", [])
+                            if pm and any(ce2.path in van_atlases for ce2 in clip_sf.externals):
+                                raise AssertionError(f"PPTR VANILLA SPRITE LEAK on {rk} clip {ae.path}!")
+            else:
+                if suf == "exprwm202":
+                    assert EGA.MAG_M32_HEX not in [ae.path for ae in asf.externals], "M202 still refs MagazineM32!"
 
     counts = {}
     for m in B.manifest:

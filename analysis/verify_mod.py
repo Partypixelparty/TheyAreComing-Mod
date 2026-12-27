@@ -126,6 +126,18 @@ def main():
         assert p_va == site and p_pat == exp_b, f"patch {idx} ({name}) mismatch vs cave!"
     print(f"OK ext caves (dmg/gold/zspd/wave/burst/main/ipre/ipost/ireload/multi1/multi2): verified @ {gen_all_caves.EXT_BASE:#x}..{ext_end:#x}")
 
+    # Verify custom weapon mechanics trampolines & 3 hook sites against gen_mech_caves.py
+    import gen_mech_caves
+    mech_tramps = gen_mech_caves.build_mech_tramps()
+    for name, (_, exp_ws) in mech_tramps.items():
+        mc = re.search(rf"static const uint32_t g_mech_{name}_tramp\[[A-Z0-9_]+\] = \{{(.*?)\}};", c_src, re.S).group(1)
+        act_ws = [int(x, 16) for x in re.findall(r"0x([0-9A-Fa-f]+)u", mc)]
+        assert act_ws == exp_ws, f"g_mech_{name}_tramp mismatch vs gen_mech_caves.py!"
+    for name, va, exp_orig, target in gen_mech_caves.HOOK_SITES:
+        act_orig = struct.unpack_from("<I", so, va2off(va))[0]
+        assert act_orig == exp_orig, f"mech hook {name} orig mismatch @ {va:#x}"
+    print(f"OK custom mechanics C hooks (fixed/hit/melee): verified @ {gen_mech_caves.MECH_BASE:#x}..{gen_mech_caves.MECH_END_VA:#x}")
+
     if "--check-apk" in sys.argv:
         mod_so = open(BUILT_MOD_SO, "rb").read()
         check_elf_align(mod_so, "libmodtac.so")
